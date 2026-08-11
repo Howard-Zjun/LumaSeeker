@@ -11,6 +11,8 @@
 		390B17EC302B325C00B7136F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 390B17E4302B325C00B7136F /* LaunchScreen.storyboard */; };
 		390B17EE302B325C00B7136F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B17E0302B325C00B7136F /* AppDelegate.swift */; };
 		390B17F2302B32A700B7136F /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B17F1302B32A700B7136F /* HomeViewController.swift */; };
+		390B17F4302B580800B7136F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 390B17F3302B580800B7136F /* Localizable.xcstrings */; };
+		390B17F6302B582200B7136F /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 390B17F5302B582200B7136F /* InfoPlist.xcstrings */; };
 		B6FDFBF6661F8AAD87D58FE1 /* Pods_LightChaser.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */; };
 /* End PBXBuildFile section */
 
@@ -21,6 +23,8 @@
 		390B17E2302B325C00B7136F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		390B17E3302B325C00B7136F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		390B17F1302B32A700B7136F /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
+		390B17F3302B580800B7136F /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		390B17F5302B582200B7136F /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.release.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.release.xcconfig"; sourceTree = "<group>"; };
 		A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LightChaser.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABEDFF5F015EC15AB404A3DC /* Pods-LightChaser.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.debug.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.debug.xcconfig"; sourceTree = "<group>"; };
@@ -59,13 +63,23 @@
 		390B17E9302B325C00B7136F /* LightChaser */ = {
 			isa = PBXGroup;
 			children = (
+				390B17F7302B582700B7136F /* Resource */,
 				390B17E0302B325C00B7136F /* AppDelegate.swift */,
-				390B17E1302B325C00B7136F /* Assets.xcassets */,
 				390B17E2302B325C00B7136F /* Info.plist */,
 				390B17E4302B325C00B7136F /* LaunchScreen.storyboard */,
 				390B17F1302B32A700B7136F /* HomeViewController.swift */,
 			);
 			path = LightChaser;
+			sourceTree = "<group>";
+		};
+		390B17F7302B582700B7136F /* Resource */ = {
+			isa = PBXGroup;
+			children = (
+				390B17E1302B325C00B7136F /* Assets.xcassets */,
+				390B17F3302B580800B7136F /* Localizable.xcstrings */,
+				390B17F5302B582200B7136F /* InfoPlist.xcstrings */,
+			);
+			path = Resource;
 			sourceTree = "<group>";
 		};
 		89F50EC7EC5E271F19E26193 /* Pods */ = {
@@ -74,7 +88,6 @@
 				ABEDFF5F015EC15AB404A3DC /* Pods-LightChaser.debug.xcconfig */,
 				3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -129,6 +142,7 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
 			);
 			mainGroup = 390B17BF302B324600B7136F;
 			minimizedProjectReferenceProxies = 1;
@@ -149,6 +163,8 @@
 			files = (
 				390B17EA302B325C00B7136F /* Assets.xcassets in Resources */,
 				390B17EC302B325C00B7136F /* LaunchScreen.storyboard in Resources */,
+				390B17F6302B582200B7136F /* InfoPlist.xcstrings in Resources */,
+				390B17F4302B580800B7136F /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -163,9 +179,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-LightChaser/Pods-LightChaser-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-LightChaser/Pods-LightChaser-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -231,6 +251,7 @@
 				DEVELOPMENT_TEAM = C6TTF7VT5L;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LightChaser/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LightGather;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -263,6 +284,7 @@
 				DEVELOPMENT_TEAM = C6TTF7VT5L;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LightChaser/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LightGather;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -344,6 +366,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -401,6 +424,7 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
