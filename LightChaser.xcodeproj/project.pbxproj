@@ -13,6 +13,10 @@
 		390B17F2302B32A700B7136F /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B17F1302B32A700B7136F /* HomeViewController.swift */; };
 		390B17F4302B580800B7136F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 390B17F3302B580800B7136F /* Localizable.xcstrings */; };
 		390B17F6302B582200B7136F /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 390B17F5302B582200B7136F /* InfoPlist.xcstrings */; };
+		390B17FA302B693900B7136F /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B17F9302B693900B7136F /* Colors.swift */; };
+		390B1803302B700000B7136F /* ImageAnalysisViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1800302B700000B7136F /* ImageAnalysisViewController.swift */; };
+		390B1804302B700000B7136F /* ColorAdjustmentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1801302B700000B7136F /* ColorAdjustmentViewController.swift */; };
+		390B1805302B700000B7136F /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1802302B700000B7136F /* SettingsViewController.swift */; };
 		B6FDFBF6661F8AAD87D58FE1 /* Pods_LightChaser.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */; };
 /* End PBXBuildFile section */
 
@@ -25,6 +29,10 @@
 		390B17F1302B32A700B7136F /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
 		390B17F3302B580800B7136F /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		390B17F5302B582200B7136F /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		390B17F9302B693900B7136F /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		390B1800302B700000B7136F /* ImageAnalysisViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisViewController.swift; sourceTree = "<group>"; };
+		390B1801302B700000B7136F /* ColorAdjustmentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorAdjustmentViewController.swift; sourceTree = "<group>"; };
+		390B1802302B700000B7136F /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.release.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.release.xcconfig"; sourceTree = "<group>"; };
 		A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LightChaser.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABEDFF5F015EC15AB404A3DC /* Pods-LightChaser.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.debug.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.debug.xcconfig"; sourceTree = "<group>"; };
@@ -63,11 +71,15 @@
 		390B17E9302B325C00B7136F /* LightChaser */ = {
 			isa = PBXGroup;
 			children = (
+				390B17F8302B692A00B7136F /* Common */,
 				390B17F7302B582700B7136F /* Resource */,
 				390B17E0302B325C00B7136F /* AppDelegate.swift */,
 				390B17E2302B325C00B7136F /* Info.plist */,
 				390B17E4302B325C00B7136F /* LaunchScreen.storyboard */,
 				390B17F1302B32A700B7136F /* HomeViewController.swift */,
+				390B1800302B700000B7136F /* ImageAnalysisViewController.swift */,
+				390B1801302B700000B7136F /* ColorAdjustmentViewController.swift */,
+				390B1802302B700000B7136F /* SettingsViewController.swift */,
 			);
 			path = LightChaser;
 			sourceTree = "<group>";
@@ -80,6 +92,14 @@
 				390B17F5302B582200B7136F /* InfoPlist.xcstrings */,
 			);
 			path = Resource;
+			sourceTree = "<group>";
+		};
+		390B17F8302B692A00B7136F /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				390B17F9302B693900B7136F /* Colors.swift */,
+			);
+			path = Common;
 			sourceTree = "<group>";
 		};
 		89F50EC7EC5E271F19E26193 /* Pods */ = {
@@ -222,7 +242,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				390B17EE302B325C00B7136F /* AppDelegate.swift in Sources */,
+				390B17FA302B693900B7136F /* Colors.swift in Sources */,
 				390B17F2302B32A700B7136F /* HomeViewController.swift in Sources */,
+				390B1803302B700000B7136F /* ImageAnalysisViewController.swift in Sources */,
+				390B1804302B700000B7136F /* ColorAdjustmentViewController.swift in Sources */,
+				390B1805302B700000B7136F /* SettingsViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -249,6 +273,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = C6TTF7VT5L;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LightChaser/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LightGather;
@@ -282,6 +307,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = C6TTF7VT5L;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LightChaser/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LightGather;
@@ -359,7 +385,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -418,7 +444,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;

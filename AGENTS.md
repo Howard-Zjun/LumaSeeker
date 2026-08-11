@@ -21,6 +21,7 @@ This is a single-context repository: use root `CONTEXT.md` and `docs/adr/`. See 
 
 - Declare and configure UIKit controls with `private lazy var`. Keep control initialization, view hierarchy setup, and constraint setup in separate methods.
 - Use SnapKit to define view layout constraints.
+- Define reusable semantic UI colors in `LightChaser/Common/Colors.swift` and reference those tokens for shared backgrounds, confirmation buttons, and dialog text. Keep only one-off, local colors—such as a single gradient—at the point of use.
 - Implement protocol conformances in dedicated `extension` blocks, declaring the conformance on the extension, for example `extension VideoViewController: UITableViewDataSource`.
 - Place interaction handlers, including tap actions, gesture callbacks, and notification handlers, in dedicated `extension` blocks. Split extensions by event type or responsibility; do not accumulate them in the main view controller body.
 - Use MVVM with RxSwift and RxCocoa for data binding between views and view models.

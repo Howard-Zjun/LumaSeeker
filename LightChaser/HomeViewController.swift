@@ -7,23 +7,60 @@
 
 import UIKit
 
-class HomeViewController: UIViewController {
+final class HomeViewController: UITabBarController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        configureTabBarAppearance()
+        configureTabs()
     }
-    
 
-    /*
-    // MARK: - Navigation
+    private func configureTabBarAppearance() {
+        let appearance = UITabBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = .mainBackground
 
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+        let itemAppearance = appearance.stackedLayoutAppearance
+        itemAppearance.selected.iconColor = .tabBarSelectedItemColor
+        itemAppearance.selected.titleTextAttributes = [.foregroundColor: UIColor.tabBarSelectedItemColor]
+        itemAppearance.normal.iconColor = .tabBarUnselectedItemColor
+        itemAppearance.normal.titleTextAttributes = [.foregroundColor: UIColor.tabBarUnselectedItemColor]
+
+        tabBar.standardAppearance = appearance
+        tabBar.scrollEdgeAppearance = appearance
     }
-    */
 
+    private func configureTabs() {
+        viewControllers = [
+            makeNavigationController(
+                rootViewController: ImageAnalysisViewController(),
+                title: "图片解析",
+                imageName: "photo.on.rectangle.angled"
+            ),
+            makeNavigationController(
+                rootViewController: ColorAdjustmentViewController(),
+                title: "颜色调控",
+                imageName: "slider.horizontal.3"
+            ),
+            makeNavigationController(
+                rootViewController: SettingsViewController(),
+                title: "设置",
+                imageName: "gearshape"
+            )
+        ]
+    }
+
+    private func makeNavigationController(
+        rootViewController: UIViewController,
+        title: String,
+        imageName: String
+    ) -> UINavigationController {
+        let navigationController = UINavigationController(rootViewController: rootViewController)
+        navigationController.tabBarItem = UITabBarItem(
+            title: title,
+            image: UIImage(systemName: imageName),
+            selectedImage: nil
+        )
+        return navigationController
+    }
 }
