@@ -14,6 +14,8 @@
 		390B17F4302B580800B7136F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 390B17F3302B580800B7136F /* Localizable.xcstrings */; };
 		390B17F6302B582200B7136F /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 390B17F5302B582200B7136F /* InfoPlist.xcstrings */; };
 		390B17FA302B693900B7136F /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B17F9302B693900B7136F /* Colors.swift */; };
+		390B17FD302B7A3800B7136F /* ImageAnalysisViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B17FC302B7A3800B7136F /* ImageAnalysisViewModel.swift */; };
+		390B17FF302B7A4800B7136F /* AsyncActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B17FE302B7A4800B7136F /* AsyncActivity.swift */; };
 		390B1803302B700000B7136F /* ImageAnalysisViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1800302B700000B7136F /* ImageAnalysisViewController.swift */; };
 		390B1804302B700000B7136F /* ColorAdjustmentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1801302B700000B7136F /* ColorAdjustmentViewController.swift */; };
 		390B1805302B700000B7136F /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1802302B700000B7136F /* SettingsViewController.swift */; };
@@ -30,6 +32,8 @@
 		390B17F3302B580800B7136F /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		390B17F5302B582200B7136F /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		390B17F9302B693900B7136F /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		390B17FC302B7A3800B7136F /* ImageAnalysisViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisViewModel.swift; sourceTree = "<group>"; };
+		390B17FE302B7A4800B7136F /* AsyncActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AsyncActivity.swift; sourceTree = "<group>"; };
 		390B1800302B700000B7136F /* ImageAnalysisViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisViewController.swift; sourceTree = "<group>"; };
 		390B1801302B700000B7136F /* ColorAdjustmentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorAdjustmentViewController.swift; sourceTree = "<group>"; };
 		390B1802302B700000B7136F /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
@@ -73,6 +77,7 @@
 			children = (
 				390B17F8302B692A00B7136F /* Common */,
 				390B17F7302B582700B7136F /* Resource */,
+				390B17FB302B7A2500B7136F /* ImageAnalysis */,
 				390B17E0302B325C00B7136F /* AppDelegate.swift */,
 				390B17E2302B325C00B7136F /* Info.plist */,
 				390B17E4302B325C00B7136F /* LaunchScreen.storyboard */,
@@ -97,9 +102,18 @@
 		390B17F8302B692A00B7136F /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				390B17FE302B7A4800B7136F /* AsyncActivity.swift */,
 				390B17F9302B693900B7136F /* Colors.swift */,
 			);
 			path = Common;
+			sourceTree = "<group>";
+		};
+		390B17FB302B7A2500B7136F /* ImageAnalysis */ = {
+			isa = PBXGroup;
+			children = (
+				390B17FC302B7A3800B7136F /* ImageAnalysisViewModel.swift */,
+			);
+			path = ImageAnalysis;
 			sourceTree = "<group>";
 		};
 		89F50EC7EC5E271F19E26193 /* Pods */ = {
@@ -242,7 +256,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				390B17EE302B325C00B7136F /* AppDelegate.swift in Sources */,
+				390B17FF302B7A4800B7136F /* AsyncActivity.swift in Sources */,
 				390B17FA302B693900B7136F /* Colors.swift in Sources */,
+				390B17FD302B7A3800B7136F /* ImageAnalysisViewModel.swift in Sources */,
 				390B17F2302B32A700B7136F /* HomeViewController.swift in Sources */,
 				390B1803302B700000B7136F /* ImageAnalysisViewController.swift in Sources */,
 				390B1804302B700000B7136F /* ColorAdjustmentViewController.swift in Sources */,
