@@ -34,7 +34,6 @@ This is a single-context repository: use root `CONTEXT.md` and `docs/adr/`. See 
 - Prefer small, local changes over broad refactors.
 - Before introducing a new abstraction, follow the implementation pattern in the nearest similar file.
 - Keep edits scoped to the user request. Avoid opportunistic cleanup in unrelated files.
-- For changes involving custom drawing, alpha, blur, masks, or gradients, validate the visual result with a rendered screen when a runnable simulator build is available.
 - For simple color or spacing changes, keep the edit local and avoid introducing a new abstraction.
 
 ### Avoid

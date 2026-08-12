@@ -16,9 +16,13 @@
 		390B17FA302B693900B7136F /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B17F9302B693900B7136F /* Colors.swift */; };
 		390B17FD302B7A3800B7136F /* ImageAnalysisViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B17FC302B7A3800B7136F /* ImageAnalysisViewModel.swift */; };
 		390B17FF302B7A4800B7136F /* AsyncActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B17FE302B7A4800B7136F /* AsyncActivity.swift */; };
+		390B1801302B809400B7136F /* LoadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1800302B809400B7136F /* LoadView.swift */; };
 		390B1803302B700000B7136F /* ImageAnalysisViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1800302B700000B7136F /* ImageAnalysisViewController.swift */; };
+		390B1803302B85D300B7136F /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1802302B85D300B7136F /* Account.swift */; };
 		390B1804302B700000B7136F /* ColorAdjustmentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1801302B700000B7136F /* ColorAdjustmentViewController.swift */; };
 		390B1805302B700000B7136F /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1802302B700000B7136F /* SettingsViewController.swift */; };
+		3964BDB1302C17E4006C980D /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDB0302C17E4006C980D /* App.swift */; };
+		3964BDB3302C2F42006C980D /* ImageAnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDB2302C2F42006C980D /* ImageAnalysisView.swift */; };
 		B6FDFBF6661F8AAD87D58FE1 /* Pods_LightChaser.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */; };
 /* End PBXBuildFile section */
 
@@ -35,8 +39,12 @@
 		390B17FC302B7A3800B7136F /* ImageAnalysisViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisViewModel.swift; sourceTree = "<group>"; };
 		390B17FE302B7A4800B7136F /* AsyncActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AsyncActivity.swift; sourceTree = "<group>"; };
 		390B1800302B700000B7136F /* ImageAnalysisViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisViewController.swift; sourceTree = "<group>"; };
+		390B1800302B809400B7136F /* LoadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadView.swift; sourceTree = "<group>"; };
 		390B1801302B700000B7136F /* ColorAdjustmentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorAdjustmentViewController.swift; sourceTree = "<group>"; };
 		390B1802302B700000B7136F /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
+		390B1802302B85D300B7136F /* Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Account.swift; sourceTree = "<group>"; };
+		3964BDB0302C17E4006C980D /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		3964BDB2302C2F42006C980D /* ImageAnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisView.swift; sourceTree = "<group>"; };
 		3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.release.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.release.xcconfig"; sourceTree = "<group>"; };
 		A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LightChaser.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABEDFF5F015EC15AB404A3DC /* Pods-LightChaser.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.debug.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.debug.xcconfig"; sourceTree = "<group>"; };
@@ -82,7 +90,6 @@
 				390B17E2302B325C00B7136F /* Info.plist */,
 				390B17E4302B325C00B7136F /* LaunchScreen.storyboard */,
 				390B17F1302B32A700B7136F /* HomeViewController.swift */,
-				390B1800302B700000B7136F /* ImageAnalysisViewController.swift */,
 				390B1801302B700000B7136F /* ColorAdjustmentViewController.swift */,
 				390B1802302B700000B7136F /* SettingsViewController.swift */,
 			);
@@ -102,8 +109,11 @@
 		390B17F8302B692A00B7136F /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				390B1800302B809400B7136F /* LoadView.swift */,
 				390B17FE302B7A4800B7136F /* AsyncActivity.swift */,
 				390B17F9302B693900B7136F /* Colors.swift */,
+				390B1802302B85D300B7136F /* Account.swift */,
+				3964BDB0302C17E4006C980D /* App.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -112,6 +122,8 @@
 			isa = PBXGroup;
 			children = (
 				390B17FC302B7A3800B7136F /* ImageAnalysisViewModel.swift */,
+				390B1800302B700000B7136F /* ImageAnalysisViewController.swift */,
+				3964BDB2302C2F42006C980D /* ImageAnalysisView.swift */,
 			);
 			path = ImageAnalysis;
 			sourceTree = "<group>";
@@ -257,9 +269,13 @@
 			files = (
 				390B17EE302B325C00B7136F /* AppDelegate.swift in Sources */,
 				390B17FF302B7A4800B7136F /* AsyncActivity.swift in Sources */,
+				3964BDB1302C17E4006C980D /* App.swift in Sources */,
 				390B17FA302B693900B7136F /* Colors.swift in Sources */,
+				390B1801302B809400B7136F /* LoadView.swift in Sources */,
 				390B17FD302B7A3800B7136F /* ImageAnalysisViewModel.swift in Sources */,
+				390B1803302B85D300B7136F /* Account.swift in Sources */,
 				390B17F2302B32A700B7136F /* HomeViewController.swift in Sources */,
+				3964BDB3302C2F42006C980D /* ImageAnalysisView.swift in Sources */,
 				390B1803302B700000B7136F /* ImageAnalysisViewController.swift in Sources */,
 				390B1804302B700000B7136F /* ColorAdjustmentViewController.swift in Sources */,
 				390B1805302B700000B7136F /* SettingsViewController.swift in Sources */,
