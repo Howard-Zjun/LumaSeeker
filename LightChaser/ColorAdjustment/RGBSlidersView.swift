@@ -7,6 +7,7 @@ import RxRelay
 import RxSwift
 import SnapKit
 import UIKit
+import MyBaseExtension
 
 final class RGBSlidersView: UIView {
 
@@ -14,6 +15,7 @@ final class RGBSlidersView: UIView {
         let red: Int
         let green: Int
         let blue: Int
+        let brightness: CGFloat
     }
 
     private let rgbValueRelay = PublishRelay<RGBValue>()
@@ -24,9 +26,17 @@ final class RGBSlidersView: UIView {
     private lazy var redSliderView = makeSliderView(title: "R", color: .systemRed)
     private lazy var greenSliderView = makeSliderView(title: "G", color: .systemGreen)
     private lazy var blueSliderView = makeSliderView(title: "B", color: .systemBlue)
+    private lazy var brightnessSliderView = ColorValueSliderView(
+        title: "亮度",
+        minimumValue: 0,
+        maximumValue: 1,
+        value: 1,
+        tintColor: .label,
+        valueTextFormatter: { "\(Int(($0 * 100).rounded()))%" }
+    )
 
     private lazy var stackView: UIStackView = {
-        let stackView = UIStackView(arrangedSubviews: [redSliderView, greenSliderView, blueSliderView])
+        let stackView = UIStackView(arrangedSubviews: [redSliderView, greenSliderView, blueSliderView, brightnessSliderView])
         stackView.axis = .vertical
         stackView.spacing = 24
         return stackView
@@ -37,7 +47,7 @@ final class RGBSlidersView: UIView {
         setupView()
         setupConstraints()
         bindSliderValues()
-        updateRGBValue(RGBValue(red: 128, green: 128, blue: 128))
+        updateRGBValue(RGBValue(red: 128, green: 128, blue: 128, brightness: 1))
     }
     
     private func setupView() {
@@ -59,9 +69,14 @@ final class RGBSlidersView: UIView {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     func updateRGBValue(_ value: RGBValue) {
-        redSliderView.updateValue(Float(clamp(value.red)))
-        greenSliderView.updateValue(Float(clamp(value.green)))
-        blueSliderView.updateValue(Float(clamp(value.blue)))
+        let clampRed = clamp(value.red)
+        let clampGreen = clamp(value.green)
+        let clampBlue = clamp(value.blue)
+        redSliderView.updateValue(Float(clampRed))
+        greenSliderView.updateValue(Float(clampGreen))
+        blueSliderView.updateValue(Float(clampBlue))
+        brightnessSliderView.updateValue(Float(clamp(value.brightness)))
+        brightnessSliderView.updateGradientColors([.black, .init(r: clampRed, g: clampGreen, b: clampBlue, a: 1)])
         updateSliderGradients()
     }
 
@@ -77,7 +92,12 @@ final class RGBSlidersView: UIView {
     }
 
     private func bindSliderValues() {
-        Observable.merge(redSliderView.valueObservable, greenSliderView.valueObservable, blueSliderView.valueObservable)
+        Observable.merge(
+            redSliderView.valueObservable,
+            greenSliderView.valueObservable,
+            blueSliderView.valueObservable,
+            brightnessSliderView.valueObservable
+        )
             .subscribe(onNext: { [weak self] _ in
                 guard let self else { return }
                 updateSliderGradients()
@@ -90,7 +110,8 @@ final class RGBSlidersView: UIView {
         RGBValue(
             red: Int(redSliderView.value.rounded()),
             green: Int(greenSliderView.value.rounded()),
-            blue: Int(blueSliderView.value.rounded())
+            blue: Int(blueSliderView.value.rounded()),
+            brightness: CGFloat(brightnessSliderView.value)
         )
     }
 
@@ -121,5 +142,9 @@ final class RGBSlidersView: UIView {
 
     private func clamp(_ value: Int) -> Int {
         min(max(value, 0), 255)
+    }
+
+    private func clamp(_ value: CGFloat) -> CGFloat {
+        min(max(value, 0), 1)
     }
 }

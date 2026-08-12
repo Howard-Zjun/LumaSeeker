@@ -175,7 +175,8 @@ final class ColorAdjustmentView: UIView {
 
         rgbSlidersView.rgbValueObservable
             .subscribe(onNext: { [weak self] value in
-                self?.updateColorValue(ColorValue(red: value.red, green: value.green, blue: value.blue))
+                guard let self else { return }
+                updateColorValue(ColorValue(rgbValue: value))
             })
             .disposed(by: disposeBag)
     }
@@ -187,7 +188,7 @@ final class ColorAdjustmentView: UIView {
         colorHEXLabel.text = value.hexText
         colorWheelView.updateColorWheelValue(value.colorWheelValue)
         colorBoxView.updateColorBoxValue(value.colorBoxValue)
-        rgbSlidersView.updateRGBValue(value.rgbValue)
+        rgbSlidersView.updateRGBValue(value.rgbValue0_255)
     }
 
     private func renderSelectedMode() {
@@ -214,27 +215,40 @@ extension ColorAdjustmentView {
 extension ColorAdjustmentView {
 
     struct ColorValue {
-        let color: UIColor
+        let hue: CGFloat
+        let saturation: CGFloat
+        let brightness: CGFloat
+
+        var color: UIColor {
+            UIColor(hue: hue, saturation: saturation, brightness: brightness, alpha: 1)
+        }
 
         var colorWheelValue: ColorWheelView.ColorWheelValue {
-            let hsb = hsbComponents
             return ColorWheelView.ColorWheelValue(
-                hue: hsb.hue,
-                saturation: hsb.saturation,
-                brightness: hsb.brightness
+                hue: hue,
+                saturation: saturation,
+                brightness: brightness
             )
         }
 
         var colorBoxValue: ColorBoxView.ColorBoxValue {
-            let hsb = hsbComponents
             return ColorBoxView.ColorBoxValue(
-                hue: hsb.hue,
-                saturation: hsb.saturation,
-                brightness: hsb.brightness
+                hue: hue,
+                saturation: saturation,
+                brightness: brightness
             )
         }
 
-        var rgbValue: RGBSlidersView.RGBValue {
+        var rgbValue0_1: (red: CGFloat, green: CGFloat, blue: CGFloat, brightness: CGFloat)  {
+            var red: CGFloat = 0
+            var green: CGFloat = 0
+            var blue: CGFloat = 0
+            var alpha: CGFloat = 0
+            color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+            return (red, green, blue, brightness)
+        }
+        
+        var rgbValue0_255: RGBSlidersView.RGBValue {
             var red: CGFloat = 0
             var green: CGFloat = 0
             var blue: CGFloat = 0
@@ -243,45 +257,53 @@ extension ColorAdjustmentView {
             return RGBSlidersView.RGBValue(
                 red: Int((red * 255).rounded()),
                 green: Int((green * 255).rounded()),
-                blue: Int((blue * 255).rounded())
+                blue: Int((blue * 255).rounded()),
+                brightness: brightness
             )
         }
 
         var rgbText: String {
-            let value = rgbValue
+            let value = rgbValue0_255
             return "RGB  \(value.red), \(value.green), \(value.blue)"
         }
 
         var hexText: String {
-            let value = rgbValue
+            let value = rgbValue0_255
             return String(format: "HEX  #%02X%02X%02X", value.red, value.green, value.blue)
         }
 
         init(hue: CGFloat, saturation: CGFloat, brightness: CGFloat) {
-            color = UIColor(
-                hue: Self.clamp(hue),
-                saturation: Self.clamp(saturation),
-                brightness: Self.clamp(brightness),
-                alpha: 1
-            )
+            self.hue = Self.clamp(hue)
+            self.saturation = Self.clamp(saturation)
+            self.brightness = Self.clamp(brightness)
         }
 
         init(red: Int, green: Int, blue: Int) {
-            color = UIColor(
-                red: CGFloat(Self.clamp(red)) / 255,
-                green: CGFloat(Self.clamp(green)) / 255,
-                blue: CGFloat(Self.clamp(blue)) / 255,
-                alpha: 1
-            )
+            self.init(rgbValue: RGBSlidersView.RGBValue(red: red, green: green, blue: blue, brightness: 1))
         }
 
-        private var hsbComponents: (hue: CGFloat, saturation: CGFloat, brightness: CGFloat) {
-            var hue: CGFloat = 0
-            var saturation: CGFloat = 0
-            var brightness: CGFloat = 0
+        init(rgbValue: RGBSlidersView.RGBValue) {
+            let color = UIColor(
+                red: CGFloat(Self.clamp(rgbValue.red)) / 255,
+                green: CGFloat(Self.clamp(rgbValue.green)) / 255,
+                blue: CGFloat(Self.clamp(rgbValue.blue)) / 255,
+                alpha: 1
+            )
+
+            var convertedHue: CGFloat = 0
+            var convertedSaturation: CGFloat = 0
+            var ignoredBrightness: CGFloat = 0
             var alpha: CGFloat = 0
-            color.getHue(&hue, saturation: &saturation, brightness: &brightness, alpha: &alpha)
-            return (hue, saturation, brightness)
+            color.getHue(
+                &convertedHue,
+                saturation: &convertedSaturation,
+                brightness: &ignoredBrightness,
+                alpha: &alpha
+            )
+
+            hue = convertedHue
+            saturation = convertedSaturation
+            brightness = Self.clamp(rgbValue.brightness)
         }
 
         private static func clamp(_ value: CGFloat) -> CGFloat {

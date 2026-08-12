@@ -161,6 +161,9 @@ final class ColorWheelView: UIView {
     }
 
     private func updateIndicatorPosition() {
+        brightnessMaskView.alpha = 1 - brightness
+        guard brightness > 0 else { return }
+
         let wheelFrame = imageView.frame
         guard wheelFrame.width > 0 else { return }
 
@@ -172,7 +175,6 @@ final class ColorWheelView: UIView {
         )
         indicatorView.center = position
         indicatorView.backgroundColor = UIColor(hue: hue, saturation: saturation, brightness: brightness, alpha: 1)
-        brightnessMaskView.alpha = 1 - brightness
     }
 
     private var currentValue: ColorWheelValue {
