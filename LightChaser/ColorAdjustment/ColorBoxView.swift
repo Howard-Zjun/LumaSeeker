@@ -49,6 +49,7 @@ final class ColorBoxView: UIView {
         let view = UIView()
         view.layer.cornerRadius = 4
         view.clipsToBounds = true
+        view.isUserInteractionEnabled = false
         return view
     }()
 
@@ -187,6 +188,7 @@ final class ColorBoxView: UIView {
 
     private func makeIndicatorView(size: CGFloat) -> UIView {
         let view = UIView()
+        view.isUserInteractionEnabled = false
         view.layer.cornerRadius = size / 2
         view.layer.borderWidth = 2
         view.layer.borderColor = UIColor.white.cgColor
