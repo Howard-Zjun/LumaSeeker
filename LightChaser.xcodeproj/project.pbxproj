@@ -28,6 +28,8 @@
 		3964BDBA302C5613006C980D /* ColorWheelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDB9302C5613006C980D /* ColorWheelView.swift */; };
 		3964BDBC302C561D006C980D /* ColorBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDBB302C561D006C980D /* ColorBoxView.swift */; };
 		3964BDBE302C5626006C980D /* RGBSlidersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDBD302C5626006C980D /* RGBSlidersView.swift */; };
+		3964BDC0302C659E006C980D /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDBF302C659E006C980D /* WebViewController.swift */; };
+		3964BDC3302C703E006C980D /* SettingsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDC2302C703E006C980D /* SettingsCell.swift */; };
 		B6FDFBF6661F8AAD87D58FE1 /* Pods_LightChaser.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */; };
 /* End PBXBuildFile section */
 
@@ -55,6 +57,8 @@
 		3964BDB9302C5613006C980D /* ColorWheelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorWheelView.swift; sourceTree = "<group>"; };
 		3964BDBB302C561D006C980D /* ColorBoxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorBoxView.swift; sourceTree = "<group>"; };
 		3964BDBD302C5626006C980D /* RGBSlidersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RGBSlidersView.swift; sourceTree = "<group>"; };
+		3964BDBF302C659E006C980D /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
+		3964BDC2302C703E006C980D /* SettingsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsCell.swift; sourceTree = "<group>"; };
 		3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.release.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.release.xcconfig"; sourceTree = "<group>"; };
 		A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LightChaser.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABEDFF5F015EC15AB404A3DC /* Pods-LightChaser.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.debug.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.debug.xcconfig"; sourceTree = "<group>"; };
@@ -99,9 +103,11 @@
 				3964BDB4302C54EC006C980D /* ColorAdjustment */,
 				390B17E0302B325C00B7136F /* AppDelegate.swift */,
 				390B17E2302B325C00B7136F /* Info.plist */,
+				3964BDC1302C700C006C980D /* Settings */,
 				390B17E4302B325C00B7136F /* LaunchScreen.storyboard */,
 				390B17F1302B32A700B7136F /* HomeViewController.swift */,
 				390B1802302B700000B7136F /* SettingsViewController.swift */,
+				390B1801302B700000B7136F /* ColorAdjustmentViewController.swift */,
 			);
 			path = LightChaser;
 			sourceTree = "<group>";
@@ -124,6 +130,7 @@
 				390B17F9302B693900B7136F /* Colors.swift */,
 				390B1802302B85D300B7136F /* Account.swift */,
 				3964BDB0302C17E4006C980D /* App.swift */,
+				3964BDBF302C659E006C980D /* WebViewController.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -149,6 +156,15 @@
 				3964BDBD302C5626006C980D /* RGBSlidersView.swift */,
 			);
 			path = ColorAdjustment;
+            sourceTree = "<group>";
+        };
+		3964BDC1302C700C006C980D /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				390B1802302B700000B7136F /* SettingsViewController.swift */,
+				3964BDC2302C703E006C980D /* SettingsCell.swift */,
+			);
+			path = Settings;
 			sourceTree = "<group>";
 		};
 		89F50EC7EC5E271F19E26193 /* Pods */ = {
@@ -291,6 +307,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3964BDBC302C561D006C980D /* ColorBoxView.swift in Sources */,
+				3964BDC3302C703E006C980D /* SettingsCell.swift in Sources */,
 				390B17EE302B325C00B7136F /* AppDelegate.swift in Sources */,
 				390B17FF302B7A4800B7136F /* AsyncActivity.swift in Sources */,
 				3964BDB1302C17E4006C980D /* App.swift in Sources */,
@@ -306,6 +323,7 @@
 				390B1803302B700000B7136F /* ImageAnalysisViewController.swift in Sources */,
 				3964BDBA302C5613006C980D /* ColorWheelView.swift in Sources */,
 				390B1804302B700000B7136F /* ColorAdjustmentViewController.swift in Sources */,
+				3964BDC0302C659E006C980D /* WebViewController.swift in Sources */,
 				390B1805302B700000B7136F /* SettingsViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
