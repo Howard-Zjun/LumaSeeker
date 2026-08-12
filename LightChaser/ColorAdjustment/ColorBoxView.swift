@@ -90,9 +90,9 @@ final class ColorBoxView: UIView {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     func updateColorBoxValue(_ value: ColorBoxValue) {
-        hue = clamp(value.hue)
-        saturation = clamp(value.saturation)
-        brightness = clamp(value.brightness)
+        hue = value.hue.clamp0_1
+        saturation = value.saturation.clamp0_1
+        brightness = value.brightness.clamp0_1
         updateAppearance()
     }
 
@@ -156,8 +156,8 @@ final class ColorBoxView: UIView {
         let bounds = saturationBrightnessView.bounds
         guard bounds.width > 0, bounds.height > 0 else { return }
 
-        saturation = clamp(location.x / bounds.width)
-        brightness = clamp(1 - location.y / bounds.height)
+        saturation = (location.x / bounds.width).clamp0_1
+        brightness = (1 - location.y / bounds.height).clamp0_1
         updateAppearance()
         colorValueRelay.accept(currentValue)
     }
@@ -166,7 +166,7 @@ final class ColorBoxView: UIView {
         let width = hueTouchContainerView.bounds.width
         guard width > 0 else { return }
 
-        hue = clamp(location.x / width)
+        hue = (location.x / width).clamp0_1
         updateAppearance()
         colorValueRelay.accept(currentValue)
     }
@@ -201,9 +201,6 @@ final class ColorBoxView: UIView {
         ColorBoxValue(hue: hue, saturation: saturation, brightness: brightness)
     }
 
-    private func clamp(_ value: CGFloat) -> CGFloat {
-        min(max(value, 0), 1)
-    }
 }
 
 extension ColorBoxView {

@@ -273,9 +273,9 @@ extension ColorAdjustmentView {
         }
 
         init(hue: CGFloat, saturation: CGFloat, brightness: CGFloat) {
-            self.hue = Self.clamp(hue)
-            self.saturation = Self.clamp(saturation)
-            self.brightness = Self.clamp(brightness)
+            self.hue = hue.clamp0_1
+            self.saturation = saturation.clamp0_1
+            self.brightness = brightness.clamp0_1
         }
 
         init(red: Int, green: Int, blue: Int) {
@@ -284,9 +284,9 @@ extension ColorAdjustmentView {
 
         init(rgbValue: RGBSlidersView.RGBValue) {
             let color = UIColor(
-                red: CGFloat(Self.clamp(rgbValue.red)) / 255,
-                green: CGFloat(Self.clamp(rgbValue.green)) / 255,
-                blue: CGFloat(Self.clamp(rgbValue.blue)) / 255,
+                red: CGFloat(rgbValue.red.clamp0_255) / 255,
+                green: CGFloat(rgbValue.green.clamp0_255) / 255,
+                blue: CGFloat(rgbValue.blue.clamp0_255) / 255,
                 alpha: 1
             )
 
@@ -303,15 +303,7 @@ extension ColorAdjustmentView {
 
             hue = convertedHue
             saturation = convertedSaturation
-            brightness = Self.clamp(rgbValue.brightness)
-        }
-
-        private static func clamp(_ value: CGFloat) -> CGFloat {
-            min(max(value, 0), 1)
-        }
-
-        private static func clamp(_ value: Int) -> Int {
-            min(max(value, 0), 255)
+            brightness = rgbValue.brightness.clamp0_1
         }
     }
 

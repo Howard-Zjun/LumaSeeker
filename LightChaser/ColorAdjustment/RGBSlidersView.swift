@@ -69,14 +69,14 @@ final class RGBSlidersView: UIView {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     func updateRGBValue(_ value: RGBValue) {
-        let clampRed = clamp(value.red)
-        let clampGreen = clamp(value.green)
-        let clampBlue = clamp(value.blue)
-        redSliderView.updateValue(Float(clampRed))
-        greenSliderView.updateValue(Float(clampGreen))
-        blueSliderView.updateValue(Float(clampBlue))
-        brightnessSliderView.updateValue(Float(clamp(value.brightness)))
-        brightnessSliderView.updateGradientColors([.black, .init(r: clampRed, g: clampGreen, b: clampBlue, a: 1)])
+        let constrainedRed = value.red.clamp0_255
+        let constrainedGreen = value.green.clamp0_255
+        let constrainedBlue = value.blue.clamp0_255
+        redSliderView.updateValue(Float(constrainedRed))
+        greenSliderView.updateValue(Float(constrainedGreen))
+        blueSliderView.updateValue(Float(constrainedBlue))
+        brightnessSliderView.updateValue(Float(value.brightness.clamp0_1))
+        brightnessSliderView.updateGradientColors([.black, .init(r: constrainedRed, g: constrainedGreen, b: constrainedBlue, a: 1)])
         updateSliderGradients()
     }
 
@@ -133,18 +133,11 @@ final class RGBSlidersView: UIView {
 
     private func color(red: Int, green: Int, blue: Int) -> UIColor {
         UIColor(
-            red: CGFloat(clamp(red)) / 255,
-            green: CGFloat(clamp(green)) / 255,
-            blue: CGFloat(clamp(blue)) / 255,
+            red: CGFloat(red.clamp0_255) / 255,
+            green: CGFloat(green.clamp0_255) / 255,
+            blue: CGFloat(blue.clamp0_255) / 255,
             alpha: 1
         )
     }
 
-    private func clamp(_ value: Int) -> Int {
-        min(max(value, 0), 255)
-    }
-
-    private func clamp(_ value: CGFloat) -> CGFloat {
-        min(max(value, 0), 1)
-    }
 }
