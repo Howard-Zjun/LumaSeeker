@@ -13,6 +13,5 @@ final class ColorAdjustmentViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationItem.title = "颜色调控"
     }
 }
