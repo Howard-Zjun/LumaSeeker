@@ -106,8 +106,6 @@
 				3964BDC1302C700C006C980D /* Settings */,
 				390B17E4302B325C00B7136F /* LaunchScreen.storyboard */,
 				390B17F1302B32A700B7136F /* HomeViewController.swift */,
-				390B1802302B700000B7136F /* SettingsViewController.swift */,
-				390B1801302B700000B7136F /* ColorAdjustmentViewController.swift */,
 			);
 			path = LightChaser;
 			sourceTree = "<group>";
