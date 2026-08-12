@@ -101,6 +101,38 @@ final class ImageAnalysisView: UIView {
         return stackView
     }()
 
+    private var isFloatingImportMenuExpanded = false
+    private var floatingImportMenuAutoCollapseWorkItem: DispatchWorkItem?
+    private var floatingImportMenuDragOrigin = CGAffineTransform.identity
+
+    private lazy var floatingImportMenuContainerView: UIView = {
+        let view = UIView()
+        view.backgroundColor = .secondarySystemBackground
+        view.layer.cornerRadius = 28
+        view.clipsToBounds = true
+        return view
+    }()
+
+    private lazy var floatingImportMenuButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setTitle("导入", for: .normal)
+        button.setTitleColor(.label, for: .normal)
+        button.titleLabel?.font = .preferredFont(forTextStyle: .subheadline)
+        return button
+    }()
+
+    private lazy var floatingImportPhotoButton = makeFloatingImportButton(title: "照片导入", imageName: "photo.on.rectangle")
+    private lazy var floatingCapturePhotoButton = makeFloatingImportButton(title: "拍摄导入", imageName: "camera")
+
+    private lazy var floatingImportOptionsStackView: UIStackView = {
+        let stackView = UIStackView(arrangedSubviews: [floatingImportPhotoButton, floatingCapturePhotoButton])
+        stackView.axis = .horizontal
+        stackView.spacing = 12
+        stackView.distribution = .fillEqually
+        stackView.isHidden = true
+        return stackView
+    }()
+
     override init(frame: CGRect = .zero) {
         super.init(frame: frame)
         setupView()
@@ -142,7 +174,10 @@ final class ImageAnalysisView: UIView {
         addSubview(imageView)
         addSubview(statusLabel)
         addSubview(resultScrollView)
+        addSubview(floatingImportMenuContainerView)
         resultScrollView.addSubview(resultStackView)
+        floatingImportMenuContainerView.addSubview(floatingImportMenuButton)
+        floatingImportMenuContainerView.addSubview(floatingImportOptionsStackView)
 
         resultStackView.addArrangedSubview(makeSection(title: "选中色块", content: selectedColorContentView))
         resultStackView.addArrangedSubview(makeSection(title: "主要色系", content: mainColorsStackView))
@@ -183,11 +218,40 @@ final class ImageAnalysisView: UIView {
             make.edges.equalTo(resultScrollView.contentLayoutGuide).inset(UIEdgeInsets(top: 0, left: 24, bottom: 24, right: 24))
             make.width.equalTo(resultScrollView.frameLayoutGuide).offset(-48)
         }
+        floatingImportMenuContainerView.snp.makeConstraints { make in
+            make.trailing.equalTo(safeAreaLayoutGuide).inset(20)
+            make.bottom.equalTo(safeAreaLayoutGuide).inset(20)
+            make.size.equalTo(56)
+        }
+        floatingImportMenuButton.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
+        }
+        floatingImportOptionsStackView.snp.makeConstraints { make in
+            make.edges.equalToSuperview().inset(12)
+        }
     }
 
     private func bindActions() {
         importPhotoButton.rx.tap.bind(to: importPhotoTapRelay).disposed(by: disposeBag)
         capturePhotoButton.rx.tap.bind(to: capturePhotoTapRelay).disposed(by: disposeBag)
+        floatingImportMenuButton.rx.tap
+            .bind(with: self) { owner, _ in owner.toggleFloatingImportMenu() }
+            .disposed(by: disposeBag)
+        floatingImportPhotoButton.rx.tap
+            .bind(with: self) { owner, _ in
+                owner.collapseFloatingImportMenu()
+                owner.importPhotoTapRelay.accept(())
+            }
+            .disposed(by: disposeBag)
+        floatingCapturePhotoButton.rx.tap
+            .bind(with: self) { owner, _ in
+                owner.collapseFloatingImportMenu()
+                owner.capturePhotoTapRelay.accept(())
+            }
+            .disposed(by: disposeBag)
+        floatingImportMenuContainerView.addGestureRecognizer(
+            UIPanGestureRecognizer(target: self, action: #selector(didPanFloatingImportMenu(_:)))
+        )
     }
 
     private func makeImportButton(title: String, imageName: String) -> UIButton {
@@ -197,6 +261,22 @@ final class ImageAnalysisView: UIView {
         configuration.imagePadding = 8
         configuration.imagePlacement = .top
         configuration.contentInsets = NSDirectionalEdgeInsets(top: 18, leading: 12, bottom: 18, trailing: 12)
+        return UIButton(configuration: configuration)
+    }
+
+    private func makeFloatingImportButton(title: String, imageName: String) -> UIButton {
+        var configuration = UIButton.Configuration.plain()
+        configuration.title = title
+        configuration.image = UIImage(systemName: imageName)
+        configuration.imagePlacement = .top
+        configuration.imagePadding = 6
+        configuration.imageColorTransformer = UIConfigurationColorTransformer { _ in .label }
+        configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
+            var attributes = attributes
+            attributes.foregroundColor = .secondaryLabel
+            attributes.font = .preferredFont(forTextStyle: .caption1)
+            return attributes
+        }
         return UIButton(configuration: configuration)
     }
 
@@ -311,6 +391,60 @@ final class ImageAnalysisView: UIView {
             Int((green * 255).rounded()),
             Int((blue * 255).rounded())
         )
+    }
+}
+
+private extension ImageAnalysisView {
+    func toggleFloatingImportMenu() {
+        isFloatingImportMenuExpanded ? collapseFloatingImportMenu() : expandFloatingImportMenu()
+    }
+
+    func expandFloatingImportMenu() {
+        isFloatingImportMenuExpanded = true
+        floatingImportMenuButton.isHidden = true
+        floatingImportOptionsStackView.isHidden = false
+        floatingImportMenuContainerView.snp.updateConstraints { make in
+            make.width.equalTo(200)
+            make.height.equalTo(100)
+        }
+        UIView.animate(withDuration: 0.2) { self.layoutIfNeeded() }
+        scheduleFloatingImportMenuAutoCollapse()
+    }
+
+    func collapseFloatingImportMenu() {
+        floatingImportMenuAutoCollapseWorkItem?.cancel()
+        floatingImportMenuAutoCollapseWorkItem = nil
+        isFloatingImportMenuExpanded = false
+        floatingImportMenuButton.isHidden = false
+        floatingImportOptionsStackView.isHidden = true
+        floatingImportMenuContainerView.snp.updateConstraints { make in
+            make.size.equalTo(56)
+        }
+        UIView.animate(withDuration: 0.2) { self.layoutIfNeeded() }
+    }
+
+    func scheduleFloatingImportMenuAutoCollapse() {
+        floatingImportMenuAutoCollapseWorkItem?.cancel()
+        let workItem = DispatchWorkItem { [weak self] in self?.collapseFloatingImportMenu() }
+        floatingImportMenuAutoCollapseWorkItem = workItem
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5, execute: workItem)
+    }
+
+    @objc func didPanFloatingImportMenu(_ gestureRecognizer: UIPanGestureRecognizer) {
+        switch gestureRecognizer.state {
+        case .began:
+            floatingImportMenuDragOrigin = floatingImportMenuContainerView.transform
+            floatingImportMenuAutoCollapseWorkItem?.cancel()
+        case .changed:
+            let translation = gestureRecognizer.translation(in: self)
+            floatingImportMenuContainerView.transform = floatingImportMenuDragOrigin.translatedBy(x: translation.x, y: translation.y)
+        case .ended, .cancelled, .failed:
+            if isFloatingImportMenuExpanded {
+                scheduleFloatingImportMenuAutoCollapse()
+            }
+        default:
+            break
+        }
     }
 }
 
