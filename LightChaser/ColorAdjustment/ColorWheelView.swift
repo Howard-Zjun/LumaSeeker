@@ -47,23 +47,16 @@ final class ColorWheelView: UIView {
         return view
     }()
 
-    private lazy var brightnessTitleLabel: UILabel = {
-        let label = UILabel()
-        label.text = "亮度"
-        label.font = .preferredFont(forTextStyle: .subheadline)
-        label.textColor = .secondaryLabel
-        return label
-    }()
+    private lazy var brightnessSliderView = ColorValueSliderView(
+        title: "亮度",
+        minimumValue: 0,
+        maximumValue: 1,
+        value: 1,
+        tintColor: .label,
+        valueTextFormatter: { "\(Int(($0 * 100).rounded()))%" }
+    )
 
-    private lazy var brightnessSlider: UISlider = {
-        let slider = UISlider()
-        slider.minimumValue = 0
-        slider.maximumValue = 1
-        slider.value = 1
-        slider.tintColor = .label
-        slider.addTarget(self, action: #selector(didChangeBrightness(_:)), for: .valueChanged)
-        return slider
-    }()
+    private let disposeBag = DisposeBag()
 
     private var hue: CGFloat = 0
     private var saturation: CGFloat = 0
@@ -71,14 +64,23 @@ final class ColorWheelView: UIView {
 
     override init(frame: CGRect = .zero) {
         super.init(frame: frame)
+        setupView()
+        setupConstraints()
+        setupGestures()
+        bindBrightnessSlider()
+    }
+    
+    private func setupView() {
         addSubview(imageView)
         imageView.addSubview(brightnessMaskView)
         addSubview(indicatorView)
-        addSubview(brightnessTitleLabel)
-        addSubview(brightnessSlider)
+        addSubview(brightnessSliderView)
+    }
+    
+    private func setupConstraints() {
         imageView.snp.makeConstraints { make in
             make.top.equalToSuperview().inset(24)
-            make.leading.trailing.equalToSuperview().inset(24)
+            make.leading.trailing.equalToSuperview().inset(10)
             make.height.equalTo(imageView.snp.width)
         }
         brightnessMaskView.snp.makeConstraints { make in
@@ -87,17 +89,13 @@ final class ColorWheelView: UIView {
         indicatorView.snp.makeConstraints { make in
             make.size.equalTo(28)
         }
-        brightnessTitleLabel.snp.makeConstraints { make in
+        brightnessSliderView.snp.makeConstraints { make in
             make.top.equalTo(imageView.snp.bottom).offset(20)
             make.leading.equalTo(imageView)
+            make.trailing.equalTo(imageView)
+            make.height.equalTo(24)
             make.bottom.lessThanOrEqualToSuperview().inset(24)
         }
-        brightnessSlider.snp.makeConstraints { make in
-            make.centerY.equalTo(brightnessTitleLabel)
-            make.leading.equalTo(brightnessTitleLabel.snp.trailing).offset(12)
-            make.trailing.equalTo(imageView)
-        }
-        setupGestures()
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
@@ -106,7 +104,8 @@ final class ColorWheelView: UIView {
         hue = min(max(value.hue, 0), 1)
         saturation = min(max(value.saturation, 0), 1)
         brightness = min(max(value.brightness, 0), 1)
-        brightnessSlider.value = Float(brightness)
+        brightnessSliderView.updateValue(Float(brightness))
+        brightnessSliderView.updateGradientColors([.black, .init(hue: hue, saturation: saturation, brightness: 1, alpha: 1)])
         updateIndicatorPosition()
     }
 
@@ -121,6 +120,17 @@ final class ColorWheelView: UIView {
         let panGesture = UIPanGestureRecognizer(target: self, action: #selector(didPanColorWheel(_:)))
         addGestureRecognizer(tapGesture)
         addGestureRecognizer(panGesture)
+    }
+
+    private func bindBrightnessSlider() {
+        brightnessSliderView.valueObservable
+            .subscribe(onNext: { [weak self] value in
+                guard let self else { return }
+                brightness = CGFloat(value)
+                updateIndicatorPosition()
+                colorValueRelay.accept(currentValue)
+            })
+            .disposed(by: disposeBag)
     }
 
     private func makeImageMaskLayer() -> CALayer? {
@@ -183,9 +193,4 @@ extension ColorWheelView {
         }
     }
 
-    @objc private func didChangeBrightness(_ sender: UISlider) {
-        brightness = CGFloat(sender.value)
-        updateIndicatorPosition()
-        colorValueRelay.accept(currentValue)
-    }
 }

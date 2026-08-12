@@ -117,7 +117,8 @@ final class ColorBoxView: UIView {
 
     private func setupConstraints() {
         saturationBrightnessView.snp.makeConstraints { make in
-            make.top.leading.trailing.equalToSuperview().inset(28)
+            make.top.equalToSuperview().inset(28)
+            make.leading.trailing.equalToSuperview().inset(10)
             make.height.equalTo(saturationBrightnessView.snp.width)
         }
         hueTouchContainerView.snp.makeConstraints { make in

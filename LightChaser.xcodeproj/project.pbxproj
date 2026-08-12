@@ -21,6 +21,7 @@
 		390B1803302B85D300B7136F /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1802302B85D300B7136F /* Account.swift */; };
 		390B1804302B700000B7136F /* ColorAdjustmentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1801302B700000B7136F /* ColorAdjustmentViewController.swift */; };
 		390B1805302B700000B7136F /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1802302B700000B7136F /* SettingsViewController.swift */; };
+		390E32AE302CBFBD00F89609 /* ColorValueSliderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390E32AD302CBFBD00F89609 /* ColorValueSliderView.swift */; };
 		3964BDB1302C17E4006C980D /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDB0302C17E4006C980D /* App.swift */; };
 		3964BDB3302C2F42006C980D /* ImageAnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDB2302C2F42006C980D /* ImageAnalysisView.swift */; };
 		3964BDB6302C551F006C980D /* ColorAdjustmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDB5302C551F006C980D /* ColorAdjustmentView.swift */; };
@@ -50,6 +51,7 @@
 		390B1801302B700000B7136F /* ColorAdjustmentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorAdjustmentViewController.swift; sourceTree = "<group>"; };
 		390B1802302B700000B7136F /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		390B1802302B85D300B7136F /* Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Account.swift; sourceTree = "<group>"; };
+		390E32AD302CBFBD00F89609 /* ColorValueSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorValueSliderView.swift; sourceTree = "<group>"; };
 		3964BDB0302C17E4006C980D /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		3964BDB2302C2F42006C980D /* ImageAnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisView.swift; sourceTree = "<group>"; };
 		3964BDB5302C551F006C980D /* ColorAdjustmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorAdjustmentView.swift; sourceTree = "<group>"; };
@@ -152,10 +154,11 @@
 				3964BDB9302C5613006C980D /* ColorWheelView.swift */,
 				3964BDBB302C561D006C980D /* ColorBoxView.swift */,
 				3964BDBD302C5626006C980D /* RGBSlidersView.swift */,
+				390E32AD302CBFBD00F89609 /* ColorValueSliderView.swift */,
 			);
 			path = ColorAdjustment;
-            sourceTree = "<group>";
-        };
+			sourceTree = "<group>";
+		};
 		3964BDC1302C700C006C980D /* Settings */ = {
 			isa = PBXGroup;
 			children = (
@@ -311,6 +314,7 @@
 				3964BDB1302C17E4006C980D /* App.swift in Sources */,
 				3964BDBE302C5626006C980D /* RGBSlidersView.swift in Sources */,
 				3964BDB8302C552C006C980D /* ColorAdjustmentViewModel.swift in Sources */,
+				390E32AE302CBFBD00F89609 /* ColorValueSliderView.swift in Sources */,
 				390B17FA302B693900B7136F /* Colors.swift in Sources */,
 				3964BDB6302C551F006C980D /* ColorAdjustmentView.swift in Sources */,
 				390B1801302B809400B7136F /* LoadView.swift in Sources */,
