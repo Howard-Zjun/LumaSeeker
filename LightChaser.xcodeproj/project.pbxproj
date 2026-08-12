@@ -23,6 +23,7 @@
 		390B1805302B700000B7136F /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390B1802302B700000B7136F /* SettingsViewController.swift */; };
 		3964BDB1302C17E4006C980D /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDB0302C17E4006C980D /* App.swift */; };
 		3964BDB3302C2F42006C980D /* ImageAnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDB2302C2F42006C980D /* ImageAnalysisView.swift */; };
+		3964BDC0302C659E006C980D /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDBF302C659E006C980D /* WebViewController.swift */; };
 		B6FDFBF6661F8AAD87D58FE1 /* Pods_LightChaser.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */; };
 /* End PBXBuildFile section */
 
@@ -45,6 +46,7 @@
 		390B1802302B85D300B7136F /* Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Account.swift; sourceTree = "<group>"; };
 		3964BDB0302C17E4006C980D /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		3964BDB2302C2F42006C980D /* ImageAnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisView.swift; sourceTree = "<group>"; };
+		3964BDBF302C659E006C980D /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
 		3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.release.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.release.xcconfig"; sourceTree = "<group>"; };
 		A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LightChaser.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		ABEDFF5F015EC15AB404A3DC /* Pods-LightChaser.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.debug.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.debug.xcconfig"; sourceTree = "<group>"; };
@@ -114,6 +116,7 @@
 				390B17F9302B693900B7136F /* Colors.swift */,
 				390B1802302B85D300B7136F /* Account.swift */,
 				3964BDB0302C17E4006C980D /* App.swift */,
+				3964BDBF302C659E006C980D /* WebViewController.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -278,6 +281,7 @@
 				3964BDB3302C2F42006C980D /* ImageAnalysisView.swift in Sources */,
 				390B1803302B700000B7136F /* ImageAnalysisViewController.swift in Sources */,
 				390B1804302B700000B7136F /* ColorAdjustmentViewController.swift in Sources */,
+				3964BDC0302C659E006C980D /* WebViewController.swift in Sources */,
 				390B1805302B700000B7136F /* SettingsViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
