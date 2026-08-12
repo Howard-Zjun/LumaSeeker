@@ -14,8 +14,11 @@ final class ImageAnalysisViewModel: NSObject {
     private let selectedImageRelay = PublishRelay<UIImage>()
     var selectedImageObservable: Observable<UIImage> { selectedImageRelay.asObservable() }
     
-    private let activityRelay = PublishRelay<EventActivity<ImageAnalysisEvent>>()
-    var activityObservable: Observable<EventActivity<ImageAnalysisEvent>> { activityRelay.asObservable() }
+    private let analyzingColorResultRelay = PublishRelay<ImageAnalysisResult>()
+    var analyzingColorResultObservable: Observable<ImageAnalysisResult> { analyzingColorResultRelay.asObservable() }
+    
+    private let eventRelay = PublishRelay<EventActivity<ImageAnalysisEvent>>()
+    var eventObservable: Observable<EventActivity<ImageAnalysisEvent>> { eventRelay.asObservable() }
 
     enum ColorExtractionMethod {
         case fixedBuckets
@@ -24,22 +27,20 @@ final class ImageAnalysisViewModel: NSObject {
 
     func analyze(image: UIImage, method: ColorExtractionMethod) {
         selectedImageRelay.accept(image)
-        activityRelay.accept(.init(activity: .inProgress, event: .analyzing))
+        eventRelay.accept(.init(activity: .inProgress, event: .analyzing))
 
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             let colors = self?.extractMainColors(from: image, method: method) ?? []
-            let tendency = self?.makeColorTendency(from: colors) ?? "暂时无法判断这张照片的色彩倾向。"
 
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
 
                 guard !colors.isEmpty else {
-                    self.activityRelay.accept(EventActivity(activity: .failure, event: .failed))
                     return
                 }
 
-                let result = ImageAnalysisResult(mainColors: colors, colorTendency: tendency)
-                self.activityRelay.accept(EventActivity(activity: .success, event: .completed(result)))
+                let result = ImageAnalysisResult(mainColors: colors)
+                self.analyzingColorResultRelay.accept(result)
             }
         }
     }
@@ -95,38 +96,6 @@ final class ImageAnalysisViewModel: NSObject {
         return samples
     }
 
-    private func makeColorTendency(from colors: [UIColor]) -> String {
-        let components = colors.compactMap { color -> (CGFloat, CGFloat, CGFloat)? in
-            var red: CGFloat = 0
-            var green: CGFloat = 0
-            var blue: CGFloat = 0
-            guard color.getRed(&red, green: &green, blue: &blue, alpha: nil) else { return nil }
-            return (red, green, blue)
-        }
-
-        guard !components.isEmpty else { return "暂时无法判断这张照片的色彩倾向。" }
-
-        let count = CGFloat(components.count)
-        let red = components.reduce(0) { $0 + $1.0 } / count
-        let green = components.reduce(0) { $0 + $1.1 } / count
-        let blue = components.reduce(0) { $0 + $1.2 } / count
-        let brightness = (red + green + blue) / 3
-        let saturation = max(red, green, blue) - min(red, green, blue)
-        let temperature = red - blue
-
-        let temperatureDescription: String
-        if temperature > 0.12 {
-            temperatureDescription = "偏暖"
-        } else if temperature < -0.12 {
-            temperatureDescription = "偏冷"
-        } else {
-            temperatureDescription = "中性"
-        }
-
-        let brightnessDescription = brightness > 0.65 ? "明亮" : brightness < 0.35 ? "偏暗" : "明暗均衡"
-        let saturationDescription = saturation > 0.35 ? "饱和度较高" : "饱和度柔和"
-        return "整体\(temperatureDescription)，\(brightnessDescription)，\(saturationDescription)。"
-    }
 }
 
 private extension ImageAnalysisViewModel {
@@ -210,13 +179,10 @@ extension ImageAnalysisViewModel {
     
     enum ImageAnalysisEvent: AsyncEvent {
         case analyzing
-        case completed(ImageAnalysisResult)
-        case failed
     }
     
     struct ImageAnalysisResult {
         let mainColors: [UIColor]
-        let colorTendency: String
     }
 }
 private struct ColorBucket: Hashable {

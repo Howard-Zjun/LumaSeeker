@@ -81,8 +81,25 @@ final class ImageAnalysisView: UIView {
     }()
 
     private lazy var mainColorsStackView = makeColorStackView()
-    private lazy var paletteStackView = makeColorStackView()
-    private lazy var colorTendencyLabel = makeDetailLabel(text: "")
+    private lazy var selectedColorSwatchView = makeSelectedColorSwatchView()
+    private lazy var selectedColorRGBLabel = makeColorValueLabel(text: "")
+    private lazy var selectedColorHEXLabel = makeColorValueLabel(text: "")
+
+    private lazy var selectedColorInfoStackView: UIStackView = {
+        let stackView = UIStackView(arrangedSubviews: [selectedColorRGBLabel, selectedColorHEXLabel])
+        stackView.axis = .vertical
+        stackView.spacing = 4
+        stackView.alignment = .leading
+        return stackView
+    }()
+
+    private lazy var selectedColorContentView: UIStackView = {
+        let stackView = UIStackView(arrangedSubviews: [selectedColorSwatchView, selectedColorInfoStackView])
+        stackView.axis = .horizontal
+        stackView.spacing = 12
+        stackView.alignment = .center
+        return stackView
+    }()
 
     override init(frame: CGRect = .zero) {
         super.init(frame: frame)
@@ -107,10 +124,8 @@ final class ImageAnalysisView: UIView {
     }
 
     func displayResult(_ result: ImageAnalysisViewModel.ImageAnalysisResult) {
-        statusLabel.text = "分析完成"
-        renderColors(result.mainColors, in: mainColorsStackView)
-        renderColors(result.mainColors, in: paletteStackView)
-        colorTendencyLabel.text = result.colorTendency
+        statusLabel.text = nil
+        renderMainColors(result.mainColors)
         resultScrollView.isHidden = false
     }
 
@@ -129,13 +144,8 @@ final class ImageAnalysisView: UIView {
         addSubview(resultScrollView)
         resultScrollView.addSubview(resultStackView)
 
+        resultStackView.addArrangedSubview(makeSection(title: "选中色块", content: selectedColorContentView))
         resultStackView.addArrangedSubview(makeSection(title: "主要色系", content: mainColorsStackView))
-        resultStackView.addArrangedSubview(makeSection(title: "调色板", content: paletteStackView))
-        resultStackView.addArrangedSubview(makeSection(title: "相近色", detail: "尚未选择指定颜色。"))
-        resultStackView.addArrangedSubview(makeSection(title: "场景识别", detail: "待场景识别能力接入。"))
-        resultStackView.addArrangedSubview(makeSection(title: "色彩倾向", content: colorTendencyLabel))
-        resultStackView.addArrangedSubview(makeSection(title: "指定颜色", detail: "尚未选择指定颜色。"))
-        resultStackView.addArrangedSubview(makeSection(title: "色觉辅助", detail: "待色觉辅助能力接入。"))
     }
 
     private func setupConstraints() {
@@ -218,46 +228,108 @@ final class ImageAnalysisView: UIView {
         return stackView
     }
 
-    private func makeSection(title: String, detail: String) -> UIView {
-        makeSection(title: title, content: makeDetailLabel(text: detail))
-    }
-
-    private func renderColors(_ colors: [UIColor], in stackView: UIStackView) {
-        stackView.arrangedSubviews.forEach {
-            stackView.removeArrangedSubview($0)
+    private func renderMainColors(_ colors: [UIColor]) {
+        mainColorsStackView.arrangedSubviews.forEach {
+            mainColorsStackView.removeArrangedSubview($0)
             $0.removeFromSuperview()
         }
-        colors.forEach { stackView.addArrangedSubview(makeColorRow(color: $0)) }
+
+        let displayedColors = Array(colors.prefix(App.account.displayAnalysisColorMaxCount))
+        displayedColors
+            .chunked(into: 5)
+            .forEach { colorRow in
+                let rowStackView = UIStackView(arrangedSubviews: colorRow.map { makeMainColorCard(color: $0) })
+                rowStackView.axis = .horizontal
+                rowStackView.alignment = .top
+                rowStackView.distribution = .fillEqually
+                rowStackView.spacing = 8
+                mainColorsStackView.addArrangedSubview(rowStackView)
+            }
+
+        mainColorsStackView.axis = .vertical
+        mainColorsStackView.spacing = 12
+        updateSelectedColor(displayedColors.first)
     }
 
-    private func makeColorRow(color: UIColor) -> UIView {
-        let swatch = UIView()
+    private func makeMainColorCard(color: UIColor) -> UIView {
+        let swatch = UIButton(type: .custom)
         swatch.backgroundColor = color
-        swatch.layer.cornerRadius = 18
+        swatch.layer.cornerRadius = 8
         swatch.layer.borderWidth = 1
         swatch.layer.borderColor = UIColor.separator.cgColor
-        swatch.snp.makeConstraints { make in make.size.equalTo(36) }
+        swatch.addTarget(self, action: #selector(didTapMainColor(_:)), for: .touchUpInside)
+        swatch.accessibilityLabel = colorDescription(for: color)
+        swatch.snp.makeConstraints { make in
+            make.height.equalTo(52)
+        }
+        return swatch
+    }
 
+    private func makeSelectedColorSwatchView() -> UIView {
+        let view = UIView()
+        view.layer.cornerRadius = 10
+        view.layer.borderWidth = 1
+        view.layer.borderColor = UIColor.separator.cgColor
+        view.snp.makeConstraints { make in
+            make.size.equalTo(64)
+        }
+        return view
+    }
+
+    private func makeColorValueLabel(text: String) -> UILabel {
         let label = UILabel()
-        label.font = .preferredFont(forTextStyle: .footnote)
+        label.text = text
+        label.font = .preferredFont(forTextStyle: .caption2)
         label.textColor = .secondaryLabel
-        label.text = colorDescription(for: color)
-
-        let row = UIStackView(arrangedSubviews: [swatch, label])
-        row.axis = .horizontal
-        row.spacing = 10
-        row.alignment = .center
-        return row
+        label.textAlignment = .center
+        label.adjustsFontSizeToFitWidth = true
+        label.minimumScaleFactor = 0.7
+        return label
     }
 
     private func colorDescription(for color: UIColor) -> String {
+        "\(rgbDescription(for: color))  \(hexDescription(for: color))"
+    }
+
+    private func rgbDescription(for color: UIColor) -> String {
+        let components = colorComponents(for: color)
+        return "RGB(\(components.red), \(components.green), \(components.blue))"
+    }
+
+    private func hexDescription(for color: UIColor) -> String {
+        let components = colorComponents(for: color)
+        return "#\(String(format: "%02X%02X%02X", components.red, components.green, components.blue))"
+    }
+
+    private func colorComponents(for color: UIColor) -> (red: Int, green: Int, blue: Int) {
         var red: CGFloat = 0
         var green: CGFloat = 0
         var blue: CGFloat = 0
-        guard color.getRed(&red, green: &green, blue: &blue, alpha: nil) else { return "" }
-        let redValue = Int((red * 255).rounded())
-        let greenValue = Int((green * 255).rounded())
-        let blueValue = Int((blue * 255).rounded())
-        return "RGB(\(redValue), \(greenValue), \(blueValue))  #\(String(format: "%02X%02X%02X", redValue, greenValue, blueValue))"
+        guard color.getRed(&red, green: &green, blue: &blue, alpha: nil) else { return (0, 0, 0) }
+        return (
+            Int((red * 255).rounded()),
+            Int((green * 255).rounded()),
+            Int((blue * 255).rounded())
+        )
+    }
+}
+
+private extension ImageAnalysisView {
+    @objc func didTapMainColor(_ sender: UIButton) {
+        updateSelectedColor(sender.backgroundColor)
+    }
+
+    func updateSelectedColor(_ color: UIColor?) {
+        selectedColorSwatchView.backgroundColor = color
+        selectedColorRGBLabel.text = color.map { rgbDescription(for: $0) } ?? ""
+        selectedColorHEXLabel.text = color.map { hexDescription(for: $0) } ?? ""
+    }
+}
+
+private extension Array {
+    func chunked(into size: Int) -> [[Element]] {
+        stride(from: 0, to: count, by: size).map { startIndex in
+            Array(self[startIndex..<Swift.min(startIndex + size, count)])
+        }
     }
 }

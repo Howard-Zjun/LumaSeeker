@@ -37,25 +37,22 @@ final class ImageAnalysisViewController: UIViewController {
             .bind(with: self) { owner, image in owner.imageAnalysisView.displaySelectedImage(image) }
             .disposed(by: disposeBag)
 
-        viewModel.activityObservable
+        viewModel.eventObservable
             .observe(on: MainScheduler.instance)
-            .bind(with: self) { owner, activity in owner.render(activity: activity) }
+            .bind(with: self) { owner, activity in owner.renderLoadView(activity: activity) }
+            .disposed(by: disposeBag)
+
+        viewModel.analyzingColorResultObservable
+            .observe(on: MainScheduler.instance)
+            .bind(with: self) { owner, result in
+                App.loadView.dismiss()
+                owner.imageAnalysisView.displayResult(result)
+            }
             .disposed(by: disposeBag)
     }
 
-    private func render(activity: EventActivity<ImageAnalysisViewModel.ImageAnalysisEvent>) {
-        switch activity.activity {
-        case .inProgress:
-            App.loadView.show()
-            imageAnalysisView.displayAnalyzing()
-        case .success:
-            App.loadView.dismiss()
-            guard case let .completed(result) = activity.event else { return }
-            imageAnalysisView.displayResult(result)
-        case .failure:
-            App.loadView.dismiss()
-            imageAnalysisView.displayFailure()
-        }
+    private func renderLoadView(activity: EventActivity<ImageAnalysisViewModel.ImageAnalysisEvent>) {
+        App.loadView.show()
     }
 }
 
