@@ -10,6 +10,6 @@ import UIKit
 struct App {
 
     static let loadView = LoadView()
-    
+
     static let account = Account()
 }

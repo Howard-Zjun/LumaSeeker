@@ -13,10 +13,10 @@ final class ImageAnalysisViewModel: NSObject {
 
     private let selectedImageRelay = PublishRelay<UIImage>()
     var selectedImageObservable: Observable<UIImage> { selectedImageRelay.asObservable() }
-    
+
     private let analyzingColorResultRelay = PublishRelay<ImageAnalysisResult>()
     var analyzingColorResultObservable: Observable<ImageAnalysisResult> { analyzingColorResultRelay.asObservable() }
-    
+
     private let eventRelay = PublishRelay<EventActivity<ImageAnalysisEvent>>()
     var eventObservable: Observable<EventActivity<ImageAnalysisEvent>> { eventRelay.asObservable() }
 
@@ -58,7 +58,7 @@ final class ImageAnalysisViewModel: NSObject {
 
     private var sampleWidth: Int { 128 }
     private var sampleHeight: Int { 128 }
-    
+
     private func makeColorSamples(from image: UIImage) -> [ColorSample] {
         guard let cgImage = image.cgImage else { return [] }
 
@@ -99,7 +99,7 @@ final class ImageAnalysisViewModel: NSObject {
 }
 
 private extension ImageAnalysisViewModel {
-    
+
     func extractBucketColors(from samples: [ColorSample]) -> [UIColor] {
         var buckets: [ColorBucket: ColorAccumulator] = [:]
         for sample in samples {
@@ -176,11 +176,11 @@ private extension ImageAnalysisViewModel {
 }
 
 extension ImageAnalysisViewModel {
-    
+
     enum ImageAnalysisEvent: AsyncEvent {
         case analyzing
     }
-    
+
     struct ImageAnalysisResult {
         let mainColors: [UIColor]
     }
