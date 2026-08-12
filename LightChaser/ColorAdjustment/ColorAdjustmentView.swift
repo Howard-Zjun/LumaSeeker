@@ -155,11 +155,10 @@ final class ColorAdjustmentView: UIView {
         colorWheelView.colorValueObservable
             .subscribe(onNext: { [weak self] value in
                 guard let self else { return }
-                let colorBoxValue = self.currentColorValue.colorBoxValue
                 self.updateColorValue(ColorValue(
                     hue: value.hue,
                     saturation: value.saturation,
-                    brightness: colorBoxValue.brightness
+                    brightness: value.brightness
                 ))
             })
             .disposed(by: disposeBag)
@@ -219,7 +218,11 @@ extension ColorAdjustmentView {
 
         var colorWheelValue: ColorWheelView.ColorWheelValue {
             let hsb = hsbComponents
-            return ColorWheelView.ColorWheelValue(hue: hsb.hue, saturation: hsb.saturation)
+            return ColorWheelView.ColorWheelValue(
+                hue: hsb.hue,
+                saturation: hsb.saturation,
+                brightness: hsb.brightness
+            )
         }
 
         var colorBoxValue: ColorBoxView.ColorBoxValue {

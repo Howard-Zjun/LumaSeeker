@@ -7,12 +7,14 @@ import RxRelay
 import RxSwift
 import SnapKit
 import UIKit
+import MyBaseExtension
 
 final class ColorWheelView: UIView {
 
     struct ColorWheelValue: Equatable {
         let hue: CGFloat
         let saturation: CGFloat
+        let brightness: CGFloat
     }
 
     private let colorValueRelay = PublishRelay<ColorWheelValue>()
@@ -23,6 +25,13 @@ final class ColorWheelView: UIView {
         imageView.contentMode = .scaleAspectFit
         imageView.isUserInteractionEnabled = true
         return imageView
+    }()
+
+    private lazy var brightnessMaskView: UIView = {
+        let view = UIView()
+        view.backgroundColor = .black
+        view.isUserInteractionEnabled = false
+        return view
     }()
 
     private lazy var indicatorView: UIView = {
@@ -38,20 +47,55 @@ final class ColorWheelView: UIView {
         return view
     }()
 
+    private lazy var brightnessTitleLabel: UILabel = {
+        let label = UILabel()
+        label.text = "亮度"
+        label.font = .preferredFont(forTextStyle: .subheadline)
+        label.textColor = .secondaryLabel
+        return label
+    }()
+
+    private lazy var brightnessSlider: UISlider = {
+        let slider = UISlider()
+        slider.minimumValue = 0
+        slider.maximumValue = 1
+        slider.value = 1
+        slider.tintColor = .label
+        slider.addTarget(self, action: #selector(didChangeBrightness(_:)), for: .valueChanged)
+        return slider
+    }()
+
     private var hue: CGFloat = 0
     private var saturation: CGFloat = 0
+    private var brightness: CGFloat = 1
 
     override init(frame: CGRect = .zero) {
         super.init(frame: frame)
         addSubview(imageView)
+        imageView.addSubview(brightnessMaskView)
         addSubview(indicatorView)
+        addSubview(brightnessTitleLabel)
+        addSubview(brightnessSlider)
         imageView.snp.makeConstraints { make in
-            make.center.equalToSuperview()
+            make.top.equalToSuperview().inset(24)
             make.leading.trailing.equalToSuperview().inset(24)
             make.height.equalTo(imageView.snp.width)
         }
+        brightnessMaskView.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
+        }
         indicatorView.snp.makeConstraints { make in
             make.size.equalTo(28)
+        }
+        brightnessTitleLabel.snp.makeConstraints { make in
+            make.top.equalTo(imageView.snp.bottom).offset(20)
+            make.leading.equalTo(imageView)
+            make.bottom.lessThanOrEqualToSuperview().inset(24)
+        }
+        brightnessSlider.snp.makeConstraints { make in
+            make.centerY.equalTo(brightnessTitleLabel)
+            make.leading.equalTo(brightnessTitleLabel.snp.trailing).offset(12)
+            make.trailing.equalTo(imageView)
         }
         setupGestures()
     }
@@ -61,11 +105,14 @@ final class ColorWheelView: UIView {
     func updateColorWheelValue(_ value: ColorWheelValue) {
         hue = min(max(value.hue, 0), 1)
         saturation = min(max(value.saturation, 0), 1)
+        brightness = min(max(value.brightness, 0), 1)
+        brightnessSlider.value = Float(brightness)
         updateIndicatorPosition()
     }
 
     override func layoutSubviews() {
         super.layoutSubviews()
+        brightnessMaskView.layer.cornerRadius = imageView.mHeight * 0.5
         updateIndicatorPosition()
     }
 
@@ -74,6 +121,15 @@ final class ColorWheelView: UIView {
         let panGesture = UIPanGestureRecognizer(target: self, action: #selector(didPanColorWheel(_:)))
         addGestureRecognizer(tapGesture)
         addGestureRecognizer(panGesture)
+    }
+
+    private func makeImageMaskLayer() -> CALayer? {
+        guard let image = UIImage(named: "HSIBg")?.cgImage else { return nil }
+
+        let maskLayer = CALayer()
+        maskLayer.contents = image
+        maskLayer.contentsGravity = .resize
+        return maskLayer
     }
 
     private func updateColor(at location: CGPoint) {
@@ -91,7 +147,7 @@ final class ColorWheelView: UIView {
         hue = angle < 0 ? angle / (2 * .pi) + 1 : angle / (2 * .pi)
         saturation = boundedDistance / radius
         updateIndicatorPosition()
-        colorValueRelay.accept(ColorWheelValue(hue: hue, saturation: saturation))
+        colorValueRelay.accept(currentValue)
     }
 
     private func updateIndicatorPosition() {
@@ -105,7 +161,12 @@ final class ColorWheelView: UIView {
             y: center.y - radius * sin(hue * 2 * .pi)
         )
         indicatorView.center = position
-        indicatorView.backgroundColor = UIColor(hue: hue, saturation: saturation, brightness: 1, alpha: 1)
+        indicatorView.backgroundColor = UIColor(hue: hue, saturation: saturation, brightness: brightness, alpha: 1)
+        brightnessMaskView.alpha = 1 - brightness
+    }
+
+    private var currentValue: ColorWheelValue {
+        ColorWheelValue(hue: hue, saturation: saturation, brightness: brightness)
     }
 }
 
@@ -118,7 +179,13 @@ extension ColorWheelView {
     @objc private func didPanColorWheel(_ gesture: UIPanGestureRecognizer) {
         updateColor(at: gesture.location(in: self))
         if gesture.state == .ended {
-            colorValueRelay.accept(ColorWheelValue(hue: hue, saturation: saturation))
+            colorValueRelay.accept(currentValue)
         }
+    }
+
+    @objc private func didChangeBrightness(_ sender: UISlider) {
+        brightness = CGFloat(sender.value)
+        updateIndicatorPosition()
+        colorValueRelay.accept(currentValue)
     }
 }
