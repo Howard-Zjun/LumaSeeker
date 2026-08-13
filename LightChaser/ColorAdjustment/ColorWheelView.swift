@@ -23,7 +23,7 @@ final class ColorWheelView: UIView {
         static let brightnessSliderTopMargin: CGFloat = 20
         static let brightnessSliderHeight: CGFloat = 24
     }
-    
+
     private let colorValueRelay = PublishRelay<ColorWheelValue>()
     var colorValueObservable: Observable<ColorWheelValue> { colorValueRelay.asObservable() }
 

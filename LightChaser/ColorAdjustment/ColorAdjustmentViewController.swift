@@ -11,7 +11,7 @@ import MyBaseExtension
 final class ColorAdjustmentViewController: UIViewController {
 
     private let viewModel = ColorAdjustmentViewModel()
-    
+
     private let colorAdjustmentView = ColorAdjustmentView()
 
     private let disposeBag = DisposeBag()

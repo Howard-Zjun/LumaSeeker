@@ -22,7 +22,7 @@ final class ColorBoxView: UIView {
         static let hueTouchContainerTopMargin: CGFloat = 16
         static let hueTouchContainerHeight: CGFloat = 20
     }
-    
+
     private let colorValueRelay = PublishRelay<ColorBoxValue>()
 
     var colorValueObservable: Observable<ColorBoxValue> { colorValueRelay.asObservable() }

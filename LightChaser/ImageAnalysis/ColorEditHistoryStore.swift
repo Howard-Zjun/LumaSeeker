@@ -19,7 +19,7 @@ final class ColorEditHistoryStore: NSObject {
     var history: [ColorValue] { historyRelay.value }
 
     static var `default`: ColorEditHistoryStore = .init()
-    
+
     private override init() {
         fileManager = .default
         historyRelay = BehaviorRelay(value: [])
@@ -29,7 +29,7 @@ final class ColorEditHistoryStore: NSObject {
 
     func append(_ colors: [ColorValue]) {
         guard !colors.isEmpty else { return }
-        let history = colors + historyRelay.value 
+        let history = colors + historyRelay.value
         historyRelay.accept(history)
         save(history)
     }

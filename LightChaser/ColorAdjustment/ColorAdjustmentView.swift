@@ -15,7 +15,7 @@ final class ColorAdjustmentView: UIView {
         static let horizontalMargin: CGFloat = 24
         static let modeContainerWidth: CGFloat = 72
     }
-    
+
     private lazy var currentColorTitleLabel = makeLabel(text: "颜色效果", font: .preferredFont(forTextStyle: .title2))
 
     private lazy var colorPreviewView: UIView = {

@@ -15,7 +15,7 @@ protocol ImageAnalysisViewDelegate: AnyObject {
 final class ImageAnalysisView: UIView {
 
     weak var delegate: ImageAnalysisViewDelegate?
-    
+
     private let disposeBag = DisposeBag()
 
     private let importPhotoTapRelay = PublishRelay<Void>()

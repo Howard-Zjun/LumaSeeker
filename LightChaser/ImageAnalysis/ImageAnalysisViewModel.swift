@@ -10,33 +10,33 @@ import RxSwift
 import UIKit
 
 final class ImageAnalysisViewModel: NSObject {
-    
+
     private let colorEditHistoryStore: ColorEditHistoryStore = .default
-    
+
     private let selectedImageRelay = PublishRelay<UIImage>()
     var selectedImageObservable: Observable<UIImage> { selectedImageRelay.asObservable() }
-    
+
     private let analyzingColorResultRelay = BehaviorRelay<ImageAnalysisResult?>(value: nil)
     var analyzingColorResultObservable: Observable<ImageAnalysisResult> { analyzingColorResultRelay.compactMap { $0 }.asObservable() }
-    
+
     private let eventRelay = PublishRelay<EventActivity<ImageAnalysisEvent>>()
     var eventObservable: Observable<EventActivity<ImageAnalysisEvent>> { eventRelay.asObservable() }
-    
+
     private let selectedColorRelay = BehaviorRelay<ColorValue?>(value: nil)
     var selectedColorObservable: Observable<ColorValue> { selectedColorRelay.compactMap { $0 }.asObservable() }
     var selectedColor: ColorValue? { selectedColorRelay.value }
-    
+
     var colorEditHistoryObservable: Observable<[ColorValue]> { colorEditHistoryStore.historyObservable }
-    
+
     enum ColorExtractionMethod {
         case fixedBuckets
         case kMeans
     }
-    
+
     func setSelectedColor(_ color: ColorValue) {
         selectedColorRelay.accept(color)
     }
-    
+
     func selectMainColor(at index: Int) {
         guard let result = analyzingColorResultRelay.value,
               result.mainColors.indices.contains(index) else {
@@ -44,7 +44,7 @@ final class ImageAnalysisViewModel: NSObject {
         }
         setSelectedColor(result.mainColors[index])
     }
-    
+
     func appendHistoryEditColor(_ color: ColorValue) {
         colorEditHistoryStore.append([color])
     }
