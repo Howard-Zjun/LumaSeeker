@@ -107,11 +107,10 @@ final class ImageAnalysisView: UIView {
     }()
 
     private lazy var editSelectedColorButton: UIButton = {
-        let button = makeActionButton(title: "去编辑 →")
+        let button = makeActionButton(title: "编辑")
         button.isHidden = true
         return button
     }()
-    private lazy var historyColorsStackView = makeColorStackView()
 
     private var isFloatingImportMenuExpanded = false
     private var floatingImportMenuAutoCollapseWorkItem: DispatchWorkItem?
@@ -183,10 +182,6 @@ final class ImageAnalysisView: UIView {
         editSelectedColorButton.isHidden = false
     }
 
-    func displayHistory(_ colors: [ColorValue]) {
-        renderHistory(colors)
-    }
-
     private func setupView() {
         backgroundColor = .mainBackground
         addSubview(descriptionLabel)
@@ -205,7 +200,6 @@ final class ImageAnalysisView: UIView {
         mainColorsSectionView.isHidden = true
         resultStackView.addArrangedSubview(selectedColorSectionView)
         resultStackView.addArrangedSubview(mainColorsSectionView)
-        resultStackView.addArrangedSubview(makeSection(title: "编辑历史记录", content: historyColorsStackView))
     }
 
     private func setupConstraints() {
@@ -379,26 +373,6 @@ final class ImageAnalysisView: UIView {
         mainColorsSectionView.isHidden = !hasColors
     }
 
-    private func renderHistory(_ colors: [ColorValue]) {
-        historyColorsStackView.arrangedSubviews.forEach {
-            historyColorsStackView.removeArrangedSubview($0)
-            $0.removeFromSuperview()
-        }
-
-        guard !colors.isEmpty else {
-            historyColorsStackView.addArrangedSubview(makeDetailLabel(text: "暂无编辑记录"))
-            return
-        }
-
-        colors.chunked(into: 5).forEach { colorRow in
-            let rowStackView = UIStackView(arrangedSubviews: colorRow.map { makeHistoryColorCard(colorValue: $0) })
-            rowStackView.axis = .horizontal
-            rowStackView.distribution = .fillEqually
-            rowStackView.spacing = 8
-            historyColorsStackView.addArrangedSubview(rowStackView)
-        }
-    }
-
     private func makeMainColorCard(color: ColorValue, index: Int) -> UIView {
         let swatch = UIButton(type: .custom)
         swatch.backgroundColor = color.color
@@ -410,19 +384,6 @@ final class ImageAnalysisView: UIView {
         swatch.accessibilityLabel = colorDescription(for: color)
         swatch.snp.makeConstraints { make in
             make.height.equalTo(52)
-        }
-        return swatch
-    }
-
-    private func makeHistoryColorCard(colorValue: ColorValue) -> UIView {
-        let swatch = UIView()
-        swatch.backgroundColor = colorValue.color
-        swatch.layer.cornerRadius = 8
-        swatch.layer.borderWidth = 1
-        swatch.layer.borderColor = UIColor.separator.cgColor
-        swatch.accessibilityLabel = colorDescription(for: colorValue)
-        swatch.snp.makeConstraints { make in
-            make.height.equalTo(36)
         }
         return swatch
     }

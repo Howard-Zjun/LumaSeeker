@@ -79,8 +79,8 @@ final class ColorWheelView: UIView {
     
     private func setupConstraints() {
         imageView.snp.makeConstraints { make in
-            make.top.equalToSuperview().inset(24)
-            make.leading.trailing.equalToSuperview().inset(10)
+            make.top.equalToSuperview().inset(15)
+            make.leading.trailing.equalToSuperview().inset(15)
             make.height.equalTo(imageView.snp.width)
         }
         brightnessMaskView.snp.makeConstraints { make in
@@ -94,7 +94,7 @@ final class ColorWheelView: UIView {
             make.leading.equalTo(imageView)
             make.trailing.equalTo(imageView)
             make.height.equalTo(24)
-            make.bottom.lessThanOrEqualToSuperview().inset(24)
+            make.bottom.lessThanOrEqualToSuperview().inset(15)
         }
     }
 

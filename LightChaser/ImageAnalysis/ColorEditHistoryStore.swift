@@ -16,9 +16,7 @@ final class ColorEditHistoryStore: NSObject {
 
     private let historyRelay: BehaviorRelay<[ColorValue]>
     var historyObservable: Observable<[ColorValue]> { historyRelay.asObservable() }
-
-    private let editingColorRelay = BehaviorRelay<ColorValue?>(value: nil)
-    var editingColorObservable: Observable<ColorValue> { editingColorRelay.compactMap { $0 }.asObservable() }
+    var history: [ColorValue] { historyRelay.value }
 
     static var `default`: ColorEditHistoryStore = .init()
     
@@ -31,13 +29,9 @@ final class ColorEditHistoryStore: NSObject {
 
     func append(_ colors: [ColorValue]) {
         guard !colors.isEmpty else { return }
-        let history = colors + historyRelay.value
+        let history = colors + historyRelay.value 
         historyRelay.accept(history)
         save(history)
-    }
-
-    func selectForEditing(_ color: ColorValue) {
-        editingColorRelay.accept(color)
     }
 
     private func loadHistory() -> [ColorValue] {

@@ -24,10 +24,6 @@ final class ImageAnalysisViewController: UIViewController {
         bindViewModel()
     }
 
-    deinit {
-        NotificationCenter.default.removeObserver(self)
-    }
-    
     private func bindViewModel() {
         imageAnalysisView.importPhotoTapObservable
             .bind(with: self) { owner, _ in owner.presentPhotoPicker() }
@@ -50,11 +46,6 @@ final class ImageAnalysisViewController: UIViewController {
             .bind(with: self) { owner, color in owner.imageAnalysisView.displaySelectedColor(color) }
             .disposed(by: disposeBag)
 
-        viewModel.colorEditHistoryObservable
-            .observe(on: MainScheduler.instance)
-            .bind(with: self) { owner, colors in owner.imageAnalysisView.displayHistory(colors) }
-            .disposed(by: disposeBag)
-
         viewModel.selectedImageObservable
             .observe(on: MainScheduler.instance)
             .bind(with: self) { owner, image in owner.imageAnalysisView.displaySelectedImage(image) }
@@ -72,12 +63,6 @@ final class ImageAnalysisViewController: UIViewController {
                 owner.imageAnalysisView.displayResult(result)
             }
             .disposed(by: disposeBag)
-        
-        NotificationCenter.default.addObserver(forName: .saveColor, object: nil, queue: .main) { [weak self] notification in
-            guard let self else { return }
-            guard let colorValue = notification.userInfo?["colorValue"] as? ColorValue else { return }
-            viewModel.appendHistoryEditColor(colorValue)
-        }
     }
 
     private func renderLoadView(activity: EventActivity<ImageAnalysisViewModel.ImageAnalysisEvent>) {

@@ -33,7 +33,7 @@ final class ColorAdjustmentView: UIView {
     private let saveColorTapRelay = PublishRelay<ColorValue>()
     var saveColorTapObservable: Observable<ColorValue> { saveColorTapRelay.asObservable() }
 
-    private lazy var saveColorButton = makeActionButton(title: "← 保存")
+    private lazy var saveColorButton = makeActionButton(title: "保存")
 
     private lazy var modeContainerView: UIView = {
         let view = UIView()
@@ -56,6 +56,22 @@ final class ColorAdjustmentView: UIView {
         view.layer.cornerRadius = 16
         view.clipsToBounds = true
         return view
+    }()
+
+    private lazy var historyTitleLabel = makeLabel(text: "编辑历史记录", font: .preferredFont(forTextStyle: .headline))
+
+    private lazy var historyCollectionView: UICollectionView = {
+        let layout = UICollectionViewFlowLayout()
+        layout.scrollDirection = .vertical
+        layout.minimumLineSpacing = 12
+        layout.minimumInteritemSpacing = 12
+        layout.itemSize = CGSize(width: 56, height: 56)
+
+        let collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        collectionView.backgroundColor = .clear
+        collectionView.showsVerticalScrollIndicator = false
+        collectionView.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "HistoryColorCell")
+        return collectionView
     }()
 
     private lazy var colorWheelView = ColorWheelView()
@@ -89,6 +105,8 @@ final class ColorAdjustmentView: UIView {
         addSubview(saveColorButton)
         addSubview(modeContainerView)
         addSubview(contentContainerView)
+        addSubview(historyTitleLabel)
+        addSubview(historyCollectionView)
         modeContainerView.addSubview(modeStackView)
         contentContainerView.addSubview(colorWheelView)
         contentContainerView.addSubview(colorBoxView)
@@ -126,9 +144,19 @@ final class ColorAdjustmentView: UIView {
         }
         contentContainerView.snp.makeConstraints { make in
             make.top.equalTo(modeContainerView)
-            make.bottom.equalTo(safeAreaLayoutGuide).inset(24)
+            make.height.equalTo(310)
             make.leading.equalTo(modeContainerView.snp.trailing).offset(16)
             make.trailing.equalToSuperview().inset(24)
+        }
+        historyTitleLabel.snp.makeConstraints { make in
+            make.top.equalTo(contentContainerView.snp.bottom).offset(24)
+            make.leading.equalToSuperview().inset(24)
+        }
+        historyCollectionView.snp.makeConstraints { make in
+            make.top.equalTo(historyTitleLabel.snp.bottom).offset(12)
+            make.leading.trailing.equalToSuperview().inset(24)
+            make.bottom.equalTo(safeAreaLayoutGuide).inset(24)
+            make.height.greaterThanOrEqualTo(56)
         }
         [colorWheelView, colorBoxView, rgbSlidersView].forEach { controlView in
             controlView.snp.makeConstraints { make in
@@ -218,6 +246,14 @@ final class ColorAdjustmentView: UIView {
 
     func displayColor(_ color: ColorValue) {
         updateColorValue(color)
+    }
+
+    func reloadHistory() {
+        historyCollectionView.reloadData()
+    }
+
+    func setHistoryDataSource(_ dataSource: UICollectionViewDataSource) {
+        historyCollectionView.dataSource = dataSource
     }
 
     private func renderSelectedMode() {

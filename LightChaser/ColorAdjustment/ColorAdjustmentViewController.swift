@@ -6,14 +6,16 @@
 import RxSwift
 import UIKit
 import RxCocoa
+import MyBaseExtension
 
 final class ColorAdjustmentViewController: UIViewController {
 
     private let viewModel = ColorAdjustmentViewModel()
     
     private let colorAdjustmentView = ColorAdjustmentView()
-    
+
     private let disposeBag = DisposeBag()
+    private var setColorToEditObserver: NSObjectProtocol?
 
     override func loadView() {
         view = colorAdjustmentView
@@ -21,24 +23,66 @@ final class ColorAdjustmentViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        colorAdjustmentView.setHistoryDataSource(self)
         bindViewModel()
     }
 
-    deinit {
-        NotificationCenter.default.removeObserver(self)
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: animated)
     }
-    
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        navigationController?.setNavigationBarHidden(false, animated: animated)
+    }
+
+    deinit {
+        guard let setColorToEditObserver else { return }
+        NotificationCenter.default.removeObserver(setColorToEditObserver)
+    }
+
     private func bindViewModel() {
         colorAdjustmentView.saveColorTapObservable
             .bind(with: self) { owner, color in
-                NotificationCenter.default.post(name: .saveColor, object: nil, userInfo: ["colorValue" : color])
+                owner.viewModel.save(color)
                 owner.tabBarController?.selectedIndex = 0
             }
             .disposed(by: disposeBag)
-        NotificationCenter.default.addObserver(forName: .setColorToEdit, object: nil, queue: .main) { [weak self] notification in
-            guard let self else { return }
-            guard let colorValue = notification.userInfo?["colorValue"] as? ColorValue else { return }
-            colorAdjustmentView.displayColor(colorValue)
+
+        viewModel.colorEditHistoryObservable
+            .observe(on: MainScheduler.instance)
+            .bind(with: self) { owner, _ in owner.colorAdjustmentView.reloadHistory() }
+            .disposed(by: disposeBag)
+
+        setColorToEditObserver = NotificationCenter.default.addObserver(
+            forName: .setColorToEdit,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            guard let color = notification.userInfo?["colorValue"] as? ColorValue else { return }
+            self?.colorAdjustmentView.displayColor(color)
         }
+    }
+}
+
+extension ColorAdjustmentViewController: UICollectionViewDataSource {
+
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        viewModel.colorEditHistoryCount
+    }
+
+    func collectionView(
+        _ collectionView: UICollectionView,
+        cellForItemAt indexPath: IndexPath
+    ) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "HistoryColorCell", for: indexPath)
+        guard let color = viewModel.colorEditHistory(at: indexPath.item) else { return cell }
+        cell.contentView.backgroundColor = color.color
+        cell.contentView.layer.cornerRadius = 10
+        cell.contentView.layer.borderWidth = 1
+        cell.contentView.layer.borderColor = UIColor.separator.cgColor
+        cell.accessibilityLabel = "\(color.rgbText) \(color.hexText)"
+        return cell
     }
 }
