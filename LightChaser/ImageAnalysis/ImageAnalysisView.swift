@@ -30,28 +30,22 @@ final class ImageAnalysisView: UIView {
     private lazy var importContainerView: UIView = {
         let view = UIView()
         view.backgroundColor = .contentBackground
-        view.layer.cornerRadius = 12
+        view.layer.cornerRadius = 15
+        view.layer.borderColor = UIColor.detailTextColor.cgColor
+        view.layer.borderWidth = 1
         return view
     }()
 
-    private lazy var importDividerLabel: UILabel = {
-        let label = UILabel()
-        label.text = "//"
-        label.font = .preferredFont(forTextStyle: .title2)
-        label.textColor = .tertiaryLabel
-        return label
-    }()
-
-    private lazy var importPhotoButton = makeImportButton(title: "照片导入", imageName: "photo.on.rectangle")
-    private lazy var capturePhotoButton = makeImportButton(title: "拍摄导入", imageName: "camera")
-
-    private lazy var importButtonsStackView: UIStackView = {
-        let stackView = UIStackView(arrangedSubviews: [importPhotoButton, importDividerLabel, capturePhotoButton])
-        stackView.axis = .horizontal
-        stackView.spacing = 12
-        stackView.alignment = .center
-        return stackView
-    }()
+    private lazy var importPhotoButton = makeImportButton(
+        title: "照片导入",
+        imageName: "photo.on.rectangle",
+        backgroundImageName: "Photo Import"
+    )
+    private lazy var capturePhotoButton = makeImportButton(
+        title: "拍摄导入",
+        imageName: "camera",
+        backgroundImageName: "Camera Import"
+    )
 
     private lazy var imageView: UIImageView = {
         let imageView = UIImageView()
@@ -170,7 +164,8 @@ final class ImageAnalysisView: UIView {
         backgroundColor = .mainBackground
         addSubview(descriptionLabel)
         addSubview(importContainerView)
-        importContainerView.addSubview(importButtonsStackView)
+        importContainerView.addSubview(importPhotoButton)
+        importContainerView.addSubview(capturePhotoButton)
         addSubview(imageView)
         addSubview(statusLabel)
         addSubview(resultScrollView)
@@ -191,17 +186,15 @@ final class ImageAnalysisView: UIView {
         importContainerView.snp.makeConstraints { make in
             make.top.equalTo(descriptionLabel.snp.bottom).offset(5)
             make.leading.trailing.equalToSuperview().inset(24)
-            make.height.equalTo(importContainerView.snp.width).multipliedBy(0.44)
-        }
-        importButtonsStackView.snp.makeConstraints { make in
-            make.center.equalToSuperview()
-            make.leading.trailing.equalToSuperview().inset(20)
+            make.height.equalTo(152)
         }
         importPhotoButton.snp.makeConstraints { make in
-            make.width.equalTo(capturePhotoButton)
+            make.leading.top.bottom.equalToSuperview().inset(5)
+            make.trailing.equalTo(importContainerView.snp.centerX).offset(9)
         }
-        importDividerLabel.snp.makeConstraints { make in
-            make.width.equalTo(28)
+        capturePhotoButton.snp.makeConstraints { make in
+            make.trailing.top.bottom.equalToSuperview().inset(5)
+            make.leading.equalTo(importContainerView.snp.centerX).offset(-9)
         }
         imageView.snp.makeConstraints { make in
             make.edges.equalTo(importContainerView)
@@ -254,13 +247,23 @@ final class ImageAnalysisView: UIView {
         )
     }
 
-    private func makeImportButton(title: String, imageName: String) -> UIButton {
-        var configuration = UIButton.Configuration.filled()
+    private func makeImportButton(title: String, imageName: String, backgroundImageName: String) -> UIButton {
+        var configuration = UIButton.Configuration.plain()
+        configuration.cornerStyle = .fixed
         configuration.title = title
         configuration.image = UIImage(systemName: imageName)
         configuration.imagePadding = 8
         configuration.imagePlacement = .top
+        configuration.imageColorTransformer = UIConfigurationColorTransformer { _ in .detailTextColor }
+        configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
+            var attributes = attributes
+            attributes.foregroundColor = .detailTextColor
+            return attributes
+        }
         configuration.contentInsets = NSDirectionalEdgeInsets(top: 18, leading: 12, bottom: 18, trailing: 12)
+        configuration.background.image = UIImage(named: backgroundImageName)
+        configuration.background.imageContentMode = .scaleToFill
+        configuration.background.cornerRadius = 0
         return UIButton(configuration: configuration)
     }
 
