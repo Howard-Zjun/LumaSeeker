@@ -20,7 +20,7 @@ final class ImageAnalysisView: UIView {
 
     private lazy var descriptionLabel: UILabel = {
         let label = UILabel()
-        label.text = "选择一张照片，汇总查看主要色系、调色板与色彩倾向。"
+        label.text = "选择一张照片，汇总查看主要色系。"
         label.font = .preferredFont(forTextStyle: .body)
         label.textColor = .detailTextColor
         label.numberOfLines = 0

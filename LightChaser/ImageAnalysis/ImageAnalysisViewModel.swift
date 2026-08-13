@@ -118,7 +118,7 @@ private extension ImageAnalysisViewModel {
 
 private extension ImageAnalysisViewModel {
     func extractKMeansColors(from samples: [ColorSample]) -> [UIColor] {
-        let clusterCount = min(5, samples.count)
+        let clusterCount = min(Account.maxLevelDisplayAnalysisColorMaxCount, samples.count)
         guard clusterCount > 0 else { return [] }
 
         var centroids = makeInitialCentroids(from: samples, count: clusterCount)
