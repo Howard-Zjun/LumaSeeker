@@ -51,7 +51,7 @@ final class ImageAnalysisViewModel: NSObject {
 }
 
 extension ImageAnalysisViewModel {
-    
+
     func analyze(image: UIImage, method: ColorExtractionMethod) {
         selectedImageRelay.accept(image)
         eventRelay.accept(.init(activity: .inProgress, event: .analyzing))
