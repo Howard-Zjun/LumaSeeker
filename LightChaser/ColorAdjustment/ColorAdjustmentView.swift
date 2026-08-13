@@ -7,9 +7,15 @@ import RxCocoa
 import RxSwift
 import SnapKit
 import UIKit
+import MyBaseExtension
 
 final class ColorAdjustmentView: UIView {
 
+    private enum Layout {
+        static let horizontalMargin: CGFloat = 24
+        static let modeContainerWidth: CGFloat = 72
+    }
+    
     private lazy var currentColorTitleLabel = makeLabel(text: "颜色效果", font: .preferredFont(forTextStyle: .title2))
 
     private lazy var colorPreviewView: UIView = {
@@ -116,7 +122,7 @@ final class ColorAdjustmentView: UIView {
     private func setupConstraints() {
         currentColorTitleLabel.snp.makeConstraints { make in
             make.top.equalTo(safeAreaLayoutGuide).offset(24)
-            make.leading.equalToSuperview().inset(24)
+            make.leading.equalToSuperview().inset(Layout.horizontalMargin)
         }
         colorPreviewView.snp.makeConstraints { make in
             make.top.equalTo(currentColorTitleLabel.snp.bottom).offset(12)
@@ -135,8 +141,8 @@ final class ColorAdjustmentView: UIView {
         }
         modeContainerView.snp.makeConstraints { make in
             make.top.equalTo(colorPreviewView.snp.bottom).offset(24)
-            make.leading.equalToSuperview().inset(24)
-            make.width.equalTo(72)
+            make.leading.equalToSuperview().inset(Layout.horizontalMargin)
+            make.width.equalTo(Layout.modeContainerWidth)
             make.height.equalTo(156)
         }
         modeStackView.snp.makeConstraints { make in
@@ -144,17 +150,21 @@ final class ColorAdjustmentView: UIView {
         }
         contentContainerView.snp.makeConstraints { make in
             make.top.equalTo(modeContainerView)
-            make.height.equalTo(310)
-            make.leading.equalTo(modeContainerView.snp.trailing).offset(16)
-            make.trailing.equalToSuperview().inset(24)
+            let leadingMargin: CGFloat = 16
+            let contentWidth = UIScreen.main.bounds.width - 2 * Layout.horizontalMargin - Layout.modeContainerWidth - leadingMargin
+            let colorWheelMaxHeight = contentWidth - ColorWheelView.Layout.horizontalMargin * 2 + ColorWheelView.Layout.verticalMargin * 2 + ColorWheelView.Layout.brightnessSliderTopMargin + ColorWheelView.Layout.brightnessSliderHeight
+            let colorBoxMaxHeight = contentWidth - ColorBoxView.Layout.horizontalMargin * 2 + ColorBoxView.Layout.verticalMargin * 2 + ColorBoxView.Layout.hueTouchContainerTopMargin + ColorBoxView.Layout.hueTouchContainerHeight
+            make.height.equalTo(max(colorWheelMaxHeight, colorBoxMaxHeight))
+            make.leading.equalTo(modeContainerView.snp.trailing).offset(leadingMargin)
+            make.trailing.equalToSuperview().inset(Layout.horizontalMargin)
         }
         historyTitleLabel.snp.makeConstraints { make in
             make.top.equalTo(contentContainerView.snp.bottom).offset(24)
-            make.leading.equalToSuperview().inset(24)
+            make.leading.equalToSuperview().inset(Layout.horizontalMargin)
         }
         historyCollectionView.snp.makeConstraints { make in
             make.top.equalTo(historyTitleLabel.snp.bottom).offset(12)
-            make.leading.trailing.equalToSuperview().inset(24)
+            make.leading.trailing.equalToSuperview().inset(Layout.horizontalMargin)
             make.bottom.equalTo(safeAreaLayoutGuide).inset(24)
             make.height.greaterThanOrEqualTo(56)
         }

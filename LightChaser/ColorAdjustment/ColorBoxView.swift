@@ -16,6 +16,13 @@ final class ColorBoxView: UIView {
         let brightness: CGFloat
     }
 
+    enum Layout {
+        static let horizontalMargin: CGFloat = 15
+        static let verticalMargin: CGFloat = 15
+        static let hueTouchContainerTopMargin: CGFloat = 16
+        static let hueTouchContainerHeight: CGFloat = 20
+    }
+    
     private let colorValueRelay = PublishRelay<ColorBoxValue>()
 
     var colorValueObservable: Observable<ColorBoxValue> { colorValueRelay.asObservable() }
@@ -118,15 +125,15 @@ final class ColorBoxView: UIView {
 
     private func setupConstraints() {
         saturationBrightnessView.snp.makeConstraints { make in
-            make.top.equalToSuperview().inset(15)
-            make.leading.trailing.equalToSuperview().inset(15)
+            make.top.equalToSuperview().inset(Layout.verticalMargin)
+            make.leading.trailing.equalToSuperview().inset(Layout.horizontalMargin)
             make.height.equalTo(saturationBrightnessView.snp.width)
         }
         hueTouchContainerView.snp.makeConstraints { make in
-            make.top.equalTo(saturationBrightnessView.snp.bottom).offset(16)
+            make.top.equalTo(saturationBrightnessView.snp.bottom).offset(Layout.hueTouchContainerTopMargin)
             make.leading.trailing.equalTo(saturationBrightnessView)
-            make.height.equalTo(20)
-            make.bottom.lessThanOrEqualToSuperview().inset(15)
+            make.height.equalTo(Layout.hueTouchContainerHeight)
+            make.bottom.lessThanOrEqualToSuperview().inset(Layout.verticalMargin)
         }
         hueSliderView.snp.makeConstraints { make in
             make.centerY.equalTo(hueTouchContainerView)

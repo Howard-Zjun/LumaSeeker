@@ -17,6 +17,13 @@ final class ColorWheelView: UIView {
         let brightness: CGFloat
     }
 
+    enum Layout {
+        static let horizontalMargin: CGFloat = 15
+        static let verticalMargin: CGFloat = 15
+        static let brightnessSliderTopMargin: CGFloat = 20
+        static let brightnessSliderHeight: CGFloat = 24
+    }
+    
     private let colorValueRelay = PublishRelay<ColorWheelValue>()
     var colorValueObservable: Observable<ColorWheelValue> { colorValueRelay.asObservable() }
 
@@ -79,8 +86,8 @@ final class ColorWheelView: UIView {
     
     private func setupConstraints() {
         imageView.snp.makeConstraints { make in
-            make.top.equalToSuperview().inset(15)
-            make.leading.trailing.equalToSuperview().inset(15)
+            make.top.equalToSuperview().inset(Layout.verticalMargin)
+            make.leading.trailing.equalToSuperview().inset(Layout.horizontalMargin)
             make.height.equalTo(imageView.snp.width)
         }
         brightnessMaskView.snp.makeConstraints { make in
@@ -90,11 +97,11 @@ final class ColorWheelView: UIView {
             make.size.equalTo(28)
         }
         brightnessSliderView.snp.makeConstraints { make in
-            make.top.equalTo(imageView.snp.bottom).offset(20)
+            make.top.equalTo(imageView.snp.bottom).offset(Layout.brightnessSliderTopMargin)
             make.leading.equalTo(imageView)
             make.trailing.equalTo(imageView)
-            make.height.equalTo(24)
-            make.bottom.lessThanOrEqualToSuperview().inset(15)
+            make.height.equalTo(Layout.brightnessSliderHeight)
+            make.bottom.lessThanOrEqualToSuperview().inset(Layout.verticalMargin)
         }
     }
 
