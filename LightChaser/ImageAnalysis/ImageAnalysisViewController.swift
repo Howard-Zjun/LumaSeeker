@@ -36,8 +36,14 @@ final class ImageAnalysisViewController: UIViewController {
         imageAnalysisView.editSelectedColorTapObservable
             .bind(with: self) { owner, _ in
                 guard let colorValue = owner.viewModel.selectedColor else { return }
+                guard let tabBarController = owner.tabBarController,
+                      let navigationController = tabBarController.viewControllers?[1] as? UINavigationController,
+                      let colorAdjustmentViewController = navigationController.viewControllers.first as? ColorAdjustmentViewController else {
+                    return
+                }
+                _ = colorAdjustmentViewController.view
                 NotificationCenter.default.post(name: .setColorToEdit, object: nil, userInfo: ["colorValue" : colorValue])
-                owner.tabBarController?.selectedIndex = 1
+                tabBarController.selectedIndex = 1
             }
             .disposed(by: disposeBag)
 
