@@ -16,7 +16,7 @@ extension UIColor {
     static let tabBarSelectedItemColor = hex_000000_080
     static let tabBarUnselectedItemColor = hex_000000_050
     static let loadBackground = hex_000000_050
-    static let contentBackground = hex_000000_010
+    static let contentBackground = UIColor.secondarySystemBackground
 }
 
 private extension UIColor {

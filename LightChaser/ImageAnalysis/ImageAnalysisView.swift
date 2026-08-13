@@ -22,14 +22,14 @@ final class ImageAnalysisView: UIView {
         let label = UILabel()
         label.text = "选择一张照片，汇总查看主要色系、调色板与色彩倾向。"
         label.font = .preferredFont(forTextStyle: .body)
-        label.textColor = .secondaryLabel
+        label.textColor = .detailTextColor
         label.numberOfLines = 0
         return label
     }()
 
     private lazy var importContainerView: UIView = {
         let view = UIView()
-        view.backgroundColor = .secondarySystemBackground
+        view.backgroundColor = .contentBackground
         view.layer.cornerRadius = 12
         return view
     }()
@@ -55,7 +55,7 @@ final class ImageAnalysisView: UIView {
 
     private lazy var imageView: UIImageView = {
         let imageView = UIImageView()
-        imageView.backgroundColor = .secondarySystemBackground
+        imageView.backgroundColor = .contentBackground
         imageView.contentMode = .scaleAspectFit
         imageView.layer.cornerRadius = 12
         imageView.clipsToBounds = true
@@ -107,7 +107,7 @@ final class ImageAnalysisView: UIView {
 
     private lazy var floatingImportMenuContainerView: UIView = {
         let view = UIView()
-        view.backgroundColor = .secondarySystemBackground
+        view.backgroundColor = .contentBackground
         view.layer.cornerRadius = 28
         view.clipsToBounds = true
         return view
@@ -273,7 +273,7 @@ final class ImageAnalysisView: UIView {
         configuration.imageColorTransformer = UIConfigurationColorTransformer { _ in .label }
         configuration.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
             var attributes = attributes
-            attributes.foregroundColor = .secondaryLabel
+            attributes.foregroundColor = .titleTextColor
             attributes.font = .preferredFont(forTextStyle: .caption1)
             return attributes
         }
@@ -360,7 +360,7 @@ final class ImageAnalysisView: UIView {
         let label = UILabel()
         label.text = text
         label.font = .preferredFont(forTextStyle: .caption2)
-        label.textColor = .secondaryLabel
+        label.textColor = .detailTextColor
         label.textAlignment = .center
         label.adjustsFontSizeToFitWidth = true
         label.minimumScaleFactor = 0.7

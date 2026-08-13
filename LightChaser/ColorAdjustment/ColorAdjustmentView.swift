@@ -31,7 +31,7 @@ final class ColorAdjustmentView: UIView {
 
     private lazy var modeContainerView: UIView = {
         let view = UIView()
-        view.backgroundColor = .secondarySystemBackground
+        view.backgroundColor = .contentBackground
         view.layer.cornerRadius = 16
         return view
     }()
@@ -46,7 +46,7 @@ final class ColorAdjustmentView: UIView {
 
     private lazy var contentContainerView: UIView = {
         let view = UIView()
-        view.backgroundColor = .secondarySystemBackground
+        view.backgroundColor = .contentBackground
         view.layer.cornerRadius = 16
         view.clipsToBounds = true
         return view

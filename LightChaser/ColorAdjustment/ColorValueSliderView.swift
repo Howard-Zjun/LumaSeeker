@@ -45,7 +45,7 @@ final class ColorValueSliderView: UIView {
     private lazy var valueLabel: UILabel = {
         let label = UILabel()
         label.font = .preferredFont(forTextStyle: .subheadline)
-        label.textColor = .secondaryLabel
+        label.textColor = .detailTextColor
         label.textAlignment = .right
         label.adjustsFontSizeToFitWidth = true
         return label
