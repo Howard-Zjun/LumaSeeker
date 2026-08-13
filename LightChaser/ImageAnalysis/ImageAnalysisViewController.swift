@@ -20,9 +20,14 @@ final class ImageAnalysisViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        imageAnalysisView.delegate = self
         bindViewModel()
     }
 
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+    }
+    
     private func bindViewModel() {
         imageAnalysisView.importPhotoTapObservable
             .bind(with: self) { owner, _ in owner.presentPhotoPicker() }
@@ -30,6 +35,24 @@ final class ImageAnalysisViewController: UIViewController {
 
         imageAnalysisView.capturePhotoTapObservable
             .bind(with: self) { owner, _ in owner.presentCameraPicker() }
+            .disposed(by: disposeBag)
+
+        imageAnalysisView.editSelectedColorTapObservable
+            .bind(with: self) { owner, _ in
+                guard let colorValue = owner.viewModel.selectedColor else { return }
+                NotificationCenter.default.post(name: .setColorToEdit, object: nil, userInfo: ["colorValue" : colorValue])
+                owner.tabBarController?.selectedIndex = 1
+            }
+            .disposed(by: disposeBag)
+
+        viewModel.selectedColorObservable
+            .observe(on: MainScheduler.instance)
+            .bind(with: self) { owner, color in owner.imageAnalysisView.displaySelectedColor(color) }
+            .disposed(by: disposeBag)
+
+        viewModel.colorEditHistoryObservable
+            .observe(on: MainScheduler.instance)
+            .bind(with: self) { owner, colors in owner.imageAnalysisView.displayHistory(colors) }
             .disposed(by: disposeBag)
 
         viewModel.selectedImageObservable
@@ -49,10 +72,23 @@ final class ImageAnalysisViewController: UIViewController {
                 owner.imageAnalysisView.displayResult(result)
             }
             .disposed(by: disposeBag)
+        
+        NotificationCenter.default.addObserver(forName: .saveColor, object: nil, queue: .main) { [weak self] notification in
+            guard let self else { return }
+            guard let colorValue = notification.userInfo?["colorValue"] as? ColorValue else { return }
+            viewModel.appendHistoryEditColor(colorValue)
+        }
     }
 
     private func renderLoadView(activity: EventActivity<ImageAnalysisViewModel.ImageAnalysisEvent>) {
         App.loadView.show()
+    }
+}
+
+extension ImageAnalysisViewController: ImageAnalysisViewDelegate {
+
+    func imageAnalysisView(_ imageAnalysisView: ImageAnalysisView, didSelectMainColorAt index: Int) {
+        viewModel.selectMainColor(at: index)
     }
 }
 

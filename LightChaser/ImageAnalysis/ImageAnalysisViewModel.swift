@@ -10,21 +10,48 @@ import RxSwift
 import UIKit
 
 final class ImageAnalysisViewModel: NSObject {
-
+    
+    private let colorEditHistoryStore: ColorEditHistoryStore = .default
+    
     private let selectedImageRelay = PublishRelay<UIImage>()
     var selectedImageObservable: Observable<UIImage> { selectedImageRelay.asObservable() }
-
-    private let analyzingColorResultRelay = PublishRelay<ImageAnalysisResult>()
-    var analyzingColorResultObservable: Observable<ImageAnalysisResult> { analyzingColorResultRelay.asObservable() }
-
+    
+    private let analyzingColorResultRelay = BehaviorRelay<ImageAnalysisResult?>(value: nil)
+    var analyzingColorResultObservable: Observable<ImageAnalysisResult> { analyzingColorResultRelay.compactMap { $0 }.asObservable() }
+    
     private let eventRelay = PublishRelay<EventActivity<ImageAnalysisEvent>>()
     var eventObservable: Observable<EventActivity<ImageAnalysisEvent>> { eventRelay.asObservable() }
-
+    
+    private let selectedColorRelay = BehaviorRelay<ColorValue?>(value: nil)
+    var selectedColorObservable: Observable<ColorValue> { selectedColorRelay.compactMap { $0 }.asObservable() }
+    var selectedColor: ColorValue? { selectedColorRelay.value }
+    
+    var colorEditHistoryObservable: Observable<[ColorValue]> { colorEditHistoryStore.historyObservable }
+    
     enum ColorExtractionMethod {
         case fixedBuckets
         case kMeans
     }
+    
+    func setSelectedColor(_ color: ColorValue) {
+        selectedColorRelay.accept(color)
+    }
+    
+    func selectMainColor(at index: Int) {
+        guard let result = analyzingColorResultRelay.value,
+              result.mainColors.indices.contains(index) else {
+            return
+        }
+        setSelectedColor(result.mainColors[index])
+    }
+    
+    func appendHistoryEditColor(_ color: ColorValue) {
+        colorEditHistoryStore.append([color])
+    }
+}
 
+extension ImageAnalysisViewModel {
+    
     func analyze(image: UIImage, method: ColorExtractionMethod) {
         selectedImageRelay.accept(image)
         eventRelay.accept(.init(activity: .inProgress, event: .analyzing))
@@ -39,13 +66,13 @@ final class ImageAnalysisViewModel: NSObject {
                     return
                 }
 
-                let result = ImageAnalysisResult(mainColors: colors)
-                self.analyzingColorResultRelay.accept(result)
+                self.setSelectedColor(colors[0])
+                self.analyzingColorResultRelay.accept(ImageAnalysisResult(mainColors: colors))
             }
         }
     }
 
-    private func extractMainColors(from image: UIImage, method: ColorExtractionMethod) -> [UIColor] {
+    private func extractMainColors(from image: UIImage, method: ColorExtractionMethod) -> [ColorValue] {
         let samples = makeColorSamples(from: image)
 
         switch method {
@@ -100,7 +127,7 @@ final class ImageAnalysisViewModel: NSObject {
 
 private extension ImageAnalysisViewModel {
 
-    func extractBucketColors(from samples: [ColorSample]) -> [UIColor] {
+    func extractBucketColors(from samples: [ColorSample]) -> [ColorValue] {
         var buckets: [ColorBucket: ColorAccumulator] = [:]
         for sample in samples {
             let bucket = ColorBucket(red: sample.red / 32, green: sample.green / 32, blue: sample.blue / 32)
@@ -112,12 +139,12 @@ private extension ImageAnalysisViewModel {
         return buckets.values
             .sorted { $0.count > $1.count }
             .prefix(Account.maxLevelDisplayAnalysisColorMaxCount)
-            .map(\.color)
+            .map(\.colorValue)
     }
 }
 
 private extension ImageAnalysisViewModel {
-    func extractKMeansColors(from samples: [ColorSample]) -> [UIColor] {
+    func extractKMeansColors(from samples: [ColorSample]) -> [ColorValue] {
         let clusterCount = min(Account.maxLevelDisplayAnalysisColorMaxCount, samples.count)
         guard clusterCount > 0 else { return [] }
 
@@ -156,7 +183,7 @@ private extension ImageAnalysisViewModel {
         return finalClusters
             .filter { $0.count > 0 }
             .sorted { $0.count > $1.count }
-            .map(\.color)
+            .map(\.colorValue)
     }
 
     func makeInitialCentroids(from samples: [ColorSample], count: Int) -> [ColorSample] {
@@ -182,7 +209,7 @@ extension ImageAnalysisViewModel {
     }
 
     struct ImageAnalysisResult {
-        let mainColors: [UIColor]
+        let mainColors: [ColorValue]
     }
 }
 private struct ColorBucket: Hashable {
@@ -230,13 +257,10 @@ private struct ColorAccumulator {
         )
     }
 
-    var color: UIColor {
+    var colorValue: ColorValue {
         let sample = averageSample
-        return UIColor(
-            red: CGFloat(sample.red) / 255,
-            green: CGFloat(sample.green) / 255,
-            blue: CGFloat(sample.blue) / 255,
-            alpha: 1
-        )
+        return .init(red: Int(sample.red),
+                     green: Int(sample.green),
+                     blue: Int(sample.blue))
     }
 }

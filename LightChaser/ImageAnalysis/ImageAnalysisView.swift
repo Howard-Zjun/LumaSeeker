@@ -8,15 +8,24 @@ import RxSwift
 import SnapKit
 import UIKit
 
+protocol ImageAnalysisViewDelegate: AnyObject {
+    func imageAnalysisView(_ imageAnalysisView: ImageAnalysisView, didSelectMainColorAt index: Int)
+}
+
 final class ImageAnalysisView: UIView {
 
-    private let importPhotoTapRelay = PublishRelay<Void>()
-    private let capturePhotoTapRelay = PublishRelay<Void>()
-
+    weak var delegate: ImageAnalysisViewDelegate?
+    
     private let disposeBag = DisposeBag()
 
+    private let importPhotoTapRelay = PublishRelay<Void>()
     var importPhotoTapObservable: Observable<Void> { importPhotoTapRelay.asObservable() }
+
+    private let capturePhotoTapRelay = PublishRelay<Void>()
     var capturePhotoTapObservable: Observable<Void> { capturePhotoTapRelay.asObservable() }
+
+    private let editSelectedColorTapRelay = PublishRelay<Void>()
+    var editSelectedColorTapObservable: Observable<Void> { editSelectedColorTapRelay.asObservable() }
 
     private lazy var descriptionLabel: UILabel = {
         let label = UILabel()
@@ -63,7 +72,6 @@ final class ImageAnalysisView: UIView {
         let scrollView = UIScrollView()
         scrollView.alwaysBounceVertical = true
         scrollView.showsVerticalScrollIndicator = true
-        scrollView.isHidden = true
         return scrollView
     }()
 
@@ -73,6 +81,9 @@ final class ImageAnalysisView: UIView {
         stackView.spacing = 16
         return stackView
     }()
+
+    private lazy var selectedColorSectionView = makeSection(title: "选中色块", content: selectedColorContentView)
+    private lazy var mainColorsSectionView = makeSection(title: "主要色系", content: mainColorsStackView)
 
     private lazy var mainColorsStackView = makeColorStackView()
     private lazy var selectedColorSwatchView = makeSelectedColorSwatchView()
@@ -88,12 +99,19 @@ final class ImageAnalysisView: UIView {
     }()
 
     private lazy var selectedColorContentView: UIStackView = {
-        let stackView = UIStackView(arrangedSubviews: [selectedColorSwatchView, selectedColorInfoStackView])
+        let stackView = UIStackView(arrangedSubviews: [selectedColorSwatchView, selectedColorInfoStackView, editSelectedColorButton])
         stackView.axis = .horizontal
         stackView.spacing = 12
         stackView.alignment = .center
         return stackView
     }()
+
+    private lazy var editSelectedColorButton: UIButton = {
+        let button = makeActionButton(title: "去编辑 →")
+        button.isHidden = true
+        return button
+    }()
+    private lazy var historyColorsStackView = makeColorStackView()
 
     private var isFloatingImportMenuExpanded = false
     private var floatingImportMenuAutoCollapseWorkItem: DispatchWorkItem?
@@ -146,7 +164,6 @@ final class ImageAnalysisView: UIView {
 
     func displayAnalyzing() {
         statusLabel.text = "正在分析照片…"
-        resultScrollView.isHidden = true
     }
 
     func displayResult(_ result: ImageAnalysisViewModel.ImageAnalysisResult) {
@@ -157,7 +174,17 @@ final class ImageAnalysisView: UIView {
 
     func displayFailure() {
         statusLabel.text = "无法分析这张照片，请重新选择。"
-        resultScrollView.isHidden = true
+    }
+
+    func displaySelectedColor(_ color: ColorValue) {
+        selectedColorSwatchView.backgroundColor = color.color
+        selectedColorRGBLabel.text = color.rgbText
+        selectedColorHEXLabel.text = color.hexText
+        editSelectedColorButton.isHidden = false
+    }
+
+    func displayHistory(_ colors: [ColorValue]) {
+        renderHistory(colors)
     }
 
     private func setupView() {
@@ -174,8 +201,11 @@ final class ImageAnalysisView: UIView {
         floatingImportMenuContainerView.addSubview(floatingImportMenuButton)
         floatingImportMenuContainerView.addSubview(floatingImportOptionsStackView)
 
-        resultStackView.addArrangedSubview(makeSection(title: "选中色块", content: selectedColorContentView))
-        resultStackView.addArrangedSubview(makeSection(title: "主要色系", content: mainColorsStackView))
+        selectedColorSectionView.isHidden = true
+        mainColorsSectionView.isHidden = true
+        resultStackView.addArrangedSubview(selectedColorSectionView)
+        resultStackView.addArrangedSubview(mainColorsSectionView)
+        resultStackView.addArrangedSubview(makeSection(title: "编辑历史记录", content: historyColorsStackView))
     }
 
     private func setupConstraints() {
@@ -227,6 +257,9 @@ final class ImageAnalysisView: UIView {
     private func bindActions() {
         importPhotoButton.rx.tap.bind(to: importPhotoTapRelay).disposed(by: disposeBag)
         capturePhotoButton.rx.tap.bind(to: capturePhotoTapRelay).disposed(by: disposeBag)
+        editSelectedColorButton.rx.tap
+            .bind(to: editSelectedColorTapRelay)
+            .disposed(by: disposeBag)
         floatingImportMenuButton.rx.tap
             .bind(with: self) { owner, _ in owner.toggleFloatingImportMenu() }
             .disposed(by: disposeBag)
@@ -290,6 +323,13 @@ final class ImageAnalysisView: UIView {
         return stackView
     }
 
+    private func makeActionButton(title: String) -> UIButton {
+        var configuration = UIButton.Configuration.filled()
+        configuration.title = title
+        configuration.cornerStyle = .medium
+        return UIButton(configuration: configuration)
+    }
+
     private func makeDetailLabel(text: String) -> UILabel {
         let label = UILabel()
         label.text = text
@@ -311,7 +351,7 @@ final class ImageAnalysisView: UIView {
         return stackView
     }
 
-    private func renderMainColors(_ colors: [UIColor]) {
+    private func renderMainColors(_ colors: [ColorValue]) {
         mainColorsStackView.arrangedSubviews.forEach {
             mainColorsStackView.removeArrangedSubview($0)
             $0.removeFromSuperview()
@@ -320,8 +360,11 @@ final class ImageAnalysisView: UIView {
         let displayedColors = Array(colors.prefix(App.account.displayAnalysisColorMaxCount))
         displayedColors
             .chunked(into: 5)
-            .forEach { colorRow in
-                let rowStackView = UIStackView(arrangedSubviews: colorRow.map { makeMainColorCard(color: $0) })
+            .enumerated()
+            .forEach { rowIndex, colorRow in
+                let rowStackView = UIStackView(arrangedSubviews: colorRow.enumerated().map { columnIndex, color in
+                    makeMainColorCard(color: color, index: rowIndex * 5 + columnIndex)
+                })
                 rowStackView.axis = .horizontal
                 rowStackView.alignment = .top
                 rowStackView.distribution = .fillEqually
@@ -331,19 +374,55 @@ final class ImageAnalysisView: UIView {
 
         mainColorsStackView.axis = .vertical
         mainColorsStackView.spacing = 12
-        updateSelectedColor(displayedColors.first)
+        let hasColors = !displayedColors.isEmpty
+        selectedColorSectionView.isHidden = !hasColors
+        mainColorsSectionView.isHidden = !hasColors
     }
 
-    private func makeMainColorCard(color: UIColor) -> UIView {
+    private func renderHistory(_ colors: [ColorValue]) {
+        historyColorsStackView.arrangedSubviews.forEach {
+            historyColorsStackView.removeArrangedSubview($0)
+            $0.removeFromSuperview()
+        }
+
+        guard !colors.isEmpty else {
+            historyColorsStackView.addArrangedSubview(makeDetailLabel(text: "暂无编辑记录"))
+            return
+        }
+
+        colors.chunked(into: 5).forEach { colorRow in
+            let rowStackView = UIStackView(arrangedSubviews: colorRow.map { makeHistoryColorCard(colorValue: $0) })
+            rowStackView.axis = .horizontal
+            rowStackView.distribution = .fillEqually
+            rowStackView.spacing = 8
+            historyColorsStackView.addArrangedSubview(rowStackView)
+        }
+    }
+
+    private func makeMainColorCard(color: ColorValue, index: Int) -> UIView {
         let swatch = UIButton(type: .custom)
-        swatch.backgroundColor = color
+        swatch.backgroundColor = color.color
         swatch.layer.cornerRadius = 8
         swatch.layer.borderWidth = 1
         swatch.layer.borderColor = UIColor.separator.cgColor
         swatch.addTarget(self, action: #selector(didTapMainColor(_:)), for: .touchUpInside)
+        swatch.tag = index
         swatch.accessibilityLabel = colorDescription(for: color)
         swatch.snp.makeConstraints { make in
             make.height.equalTo(52)
+        }
+        return swatch
+    }
+
+    private func makeHistoryColorCard(colorValue: ColorValue) -> UIView {
+        let swatch = UIView()
+        swatch.backgroundColor = colorValue.color
+        swatch.layer.cornerRadius = 8
+        swatch.layer.borderWidth = 1
+        swatch.layer.borderColor = UIColor.separator.cgColor
+        swatch.accessibilityLabel = colorDescription(for: colorValue)
+        swatch.snp.makeConstraints { make in
+            make.height.equalTo(36)
         }
         return swatch
     }
@@ -370,30 +449,8 @@ final class ImageAnalysisView: UIView {
         return label
     }
 
-    private func colorDescription(for color: UIColor) -> String {
-        "\(rgbDescription(for: color))  \(hexDescription(for: color))"
-    }
-
-    private func rgbDescription(for color: UIColor) -> String {
-        let components = colorComponents(for: color)
-        return "RGB(\(components.red), \(components.green), \(components.blue))"
-    }
-
-    private func hexDescription(for color: UIColor) -> String {
-        let components = colorComponents(for: color)
-        return "#\(String(format: "%02X%02X%02X", components.red, components.green, components.blue))"
-    }
-
-    private func colorComponents(for color: UIColor) -> (red: Int, green: Int, blue: Int) {
-        var red: CGFloat = 0
-        var green: CGFloat = 0
-        var blue: CGFloat = 0
-        guard color.getRed(&red, green: &green, blue: &blue, alpha: nil) else { return (0, 0, 0) }
-        return (
-            Int((red * 255).rounded()),
-            Int((green * 255).rounded()),
-            Int((blue * 255).rounded())
-        )
+    private func colorDescription(for color: ColorValue) -> String {
+        "\(color.rgbText)  \(color.hexText)"
     }
 }
 
@@ -453,13 +510,7 @@ private extension ImageAnalysisView {
 
 private extension ImageAnalysisView {
     @objc func didTapMainColor(_ sender: UIButton) {
-        updateSelectedColor(sender.backgroundColor)
-    }
-
-    func updateSelectedColor(_ color: UIColor?) {
-        selectedColorSwatchView.backgroundColor = color
-        selectedColorRGBLabel.text = color.map { rgbDescription(for: $0) } ?? ""
-        selectedColorHEXLabel.text = color.map { hexDescription(for: $0) } ?? ""
+        delegate?.imageAnalysisView(self, didSelectMainColorAt: sender.tag)
     }
 }
 
