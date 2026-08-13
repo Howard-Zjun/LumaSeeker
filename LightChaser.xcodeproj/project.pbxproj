@@ -24,6 +24,9 @@
 		390E32AE302CBFBD00F89609 /* ColorValueSliderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390E32AD302CBFBD00F89609 /* ColorValueSliderView.swift */; };
 		390E32B2302CD72400F89609 /* Int+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390E32B1302CD72400F89609 /* Int+Extension.swift */; };
 		390E32B4302CD73A00F89609 /* CGFloat+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390E32B3302CD73A00F89609 /* CGFloat+Extension.swift */; };
+		3945D4A6302DBD5D00898893 /* ColorEditHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3945D4A5302DBD5D00898893 /* ColorEditHistoryStore.swift */; };
+		3945D4A8302DDD5F00898893 /* Notification+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3945D4A7302DDD5F00898893 /* Notification+Extension.swift */; };
+		3945D4AC302DDFAB00898893 /* ColorValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3945D4AB302DDFAB00898893 /* ColorValue.swift */; };
 		3964BDB1302C17E4006C980D /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDB0302C17E4006C980D /* App.swift */; };
 		3964BDB3302C2F42006C980D /* ImageAnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDB2302C2F42006C980D /* ImageAnalysisView.swift */; };
 		3964BDB6302C551F006C980D /* ColorAdjustmentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDB5302C551F006C980D /* ColorAdjustmentView.swift */; };
@@ -56,6 +59,9 @@
 		390E32AD302CBFBD00F89609 /* ColorValueSliderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorValueSliderView.swift; sourceTree = "<group>"; };
 		390E32B1302CD72400F89609 /* Int+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Int+Extension.swift"; sourceTree = "<group>"; };
 		390E32B3302CD73A00F89609 /* CGFloat+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CGFloat+Extension.swift"; sourceTree = "<group>"; };
+		3945D4A5302DBD5D00898893 /* ColorEditHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorEditHistoryStore.swift; sourceTree = "<group>"; };
+		3945D4A7302DDD5F00898893 /* Notification+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Notification+Extension.swift"; sourceTree = "<group>"; };
+		3945D4AB302DDFAB00898893 /* ColorValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorValue.swift; sourceTree = "<group>"; };
 		3964BDB0302C17E4006C980D /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		3964BDB2302C2F42006C980D /* ImageAnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisView.swift; sourceTree = "<group>"; };
 		3964BDB5302C551F006C980D /* ColorAdjustmentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorAdjustmentView.swift; sourceTree = "<group>"; };
@@ -108,6 +114,7 @@
 				390B17FB302B7A2500B7136F /* ImageAnalysis */,
 				3964BDB4302C54EC006C980D /* ColorAdjustment */,
 				390B17E0302B325C00B7136F /* AppDelegate.swift */,
+				3945D4AB302DDFAB00898893 /* ColorValue.swift */,
 				390B17E2302B325C00B7136F /* Info.plist */,
 				3964BDC1302C700C006C980D /* Settings */,
 				390B17E4302B325C00B7136F /* LaunchScreen.storyboard */,
@@ -137,6 +144,7 @@
 				3964BDBF302C659E006C980D /* WebViewController.swift */,
 				390E32B1302CD72400F89609 /* Int+Extension.swift */,
 				390E32B3302CD73A00F89609 /* CGFloat+Extension.swift */,
+				3945D4A7302DDD5F00898893 /* Notification+Extension.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -147,6 +155,7 @@
 				390B17FC302B7A3800B7136F /* ImageAnalysisViewModel.swift */,
 				390B1800302B700000B7136F /* ImageAnalysisViewController.swift */,
 				3964BDB2302C2F42006C980D /* ImageAnalysisView.swift */,
+				3945D4A5302DBD5D00898893 /* ColorEditHistoryStore.swift */,
 			);
 			path = ImageAnalysis;
 			sourceTree = "<group>";
@@ -316,6 +325,7 @@
 				3964BDBC302C561D006C980D /* ColorBoxView.swift in Sources */,
 				3964BDC3302C703E006C980D /* SettingsCell.swift in Sources */,
 				390E32B2302CD72400F89609 /* Int+Extension.swift in Sources */,
+				3945D4A6302DBD5D00898893 /* ColorEditHistoryStore.swift in Sources */,
 				390B17EE302B325C00B7136F /* AppDelegate.swift in Sources */,
 				390B17FF302B7A4800B7136F /* AsyncActivity.swift in Sources */,
 				3964BDB1302C17E4006C980D /* App.swift in Sources */,
@@ -326,6 +336,7 @@
 				390E32B4302CD73A00F89609 /* CGFloat+Extension.swift in Sources */,
 				3964BDB6302C551F006C980D /* ColorAdjustmentView.swift in Sources */,
 				390B1801302B809400B7136F /* LoadView.swift in Sources */,
+				3945D4A8302DDD5F00898893 /* Notification+Extension.swift in Sources */,
 				390B17FD302B7A3800B7136F /* ImageAnalysisViewModel.swift in Sources */,
 				390B1803302B85D300B7136F /* Account.swift in Sources */,
 				390B17F2302B32A700B7136F /* HomeViewController.swift in Sources */,
@@ -333,6 +344,7 @@
 				390B1803302B700000B7136F /* ImageAnalysisViewController.swift in Sources */,
 				3964BDBA302C5613006C980D /* ColorWheelView.swift in Sources */,
 				390B1804302B700000B7136F /* ColorAdjustmentViewController.swift in Sources */,
+				3945D4AC302DDFAB00898893 /* ColorValue.swift in Sources */,
 				3964BDC0302C659E006C980D /* WebViewController.swift in Sources */,
 				390B1805302B700000B7136F /* SettingsViewController.swift in Sources */,
 			);

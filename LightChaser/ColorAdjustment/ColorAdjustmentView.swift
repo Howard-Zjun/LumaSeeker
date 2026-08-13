@@ -3,11 +3,18 @@
 //  LightChaser
 //
 
+import RxCocoa
 import RxSwift
 import SnapKit
 import UIKit
+import MyBaseExtension
 
 final class ColorAdjustmentView: UIView {
+
+    private enum Layout {
+        static let horizontalMargin: CGFloat = 24
+        static let modeContainerWidth: CGFloat = 72
+    }
 
     private lazy var currentColorTitleLabel = makeLabel(text: "颜色效果", font: .preferredFont(forTextStyle: .title2))
 
@@ -28,6 +35,11 @@ final class ColorAdjustmentView: UIView {
         stackView.alignment = .leading
         return stackView
     }()
+
+    private let saveColorTapRelay = PublishRelay<ColorValue>()
+    var saveColorTapObservable: Observable<ColorValue> { saveColorTapRelay.asObservable() }
+
+    private lazy var saveColorButton = makeActionButton(title: "保存")
 
     private lazy var modeContainerView: UIView = {
         let view = UIView()
@@ -52,6 +64,22 @@ final class ColorAdjustmentView: UIView {
         return view
     }()
 
+    private lazy var historyTitleLabel = makeLabel(text: "编辑历史记录", font: .preferredFont(forTextStyle: .headline))
+
+    private lazy var historyCollectionView: UICollectionView = {
+        let layout = UICollectionViewFlowLayout()
+        layout.scrollDirection = .vertical
+        layout.minimumLineSpacing = 12
+        layout.minimumInteritemSpacing = 12
+        layout.itemSize = CGSize(width: 56, height: 56)
+
+        let collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        collectionView.backgroundColor = .clear
+        collectionView.showsVerticalScrollIndicator = false
+        collectionView.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "HistoryColorCell")
+        return collectionView
+    }()
+
     private lazy var colorWheelView = ColorWheelView()
     private lazy var colorBoxView = ColorBoxView()
     private lazy var rgbSlidersView = RGBSlidersView()
@@ -68,6 +96,7 @@ final class ColorAdjustmentView: UIView {
         setupView()
         setupConstraints()
         bindControlValues()
+        bindActions()
         updateColorValue(ColorValue(red: 128, green: 128, blue: 128))
         renderSelectedMode()
     }
@@ -79,8 +108,11 @@ final class ColorAdjustmentView: UIView {
         addSubview(currentColorTitleLabel)
         addSubview(colorPreviewView)
         addSubview(colorInfoStackView)
+        addSubview(saveColorButton)
         addSubview(modeContainerView)
         addSubview(contentContainerView)
+        addSubview(historyTitleLabel)
+        addSubview(historyCollectionView)
         modeContainerView.addSubview(modeStackView)
         contentContainerView.addSubview(colorWheelView)
         contentContainerView.addSubview(colorBoxView)
@@ -90,7 +122,7 @@ final class ColorAdjustmentView: UIView {
     private func setupConstraints() {
         currentColorTitleLabel.snp.makeConstraints { make in
             make.top.equalTo(safeAreaLayoutGuide).offset(24)
-            make.leading.equalToSuperview().inset(24)
+            make.leading.equalToSuperview().inset(Layout.horizontalMargin)
         }
         colorPreviewView.snp.makeConstraints { make in
             make.top.equalTo(currentColorTitleLabel.snp.bottom).offset(12)
@@ -101,12 +133,16 @@ final class ColorAdjustmentView: UIView {
         colorInfoStackView.snp.makeConstraints { make in
             make.centerY.equalTo(colorPreviewView)
             make.leading.equalTo(colorPreviewView.snp.trailing).offset(12)
-            make.trailing.lessThanOrEqualToSuperview().inset(24)
+            make.trailing.lessThanOrEqualTo(saveColorButton.snp.leading).offset(-12)
+        }
+        saveColorButton.snp.makeConstraints { make in
+            make.centerY.equalTo(colorPreviewView)
+            make.trailing.equalToSuperview().inset(24)
         }
         modeContainerView.snp.makeConstraints { make in
             make.top.equalTo(colorPreviewView.snp.bottom).offset(24)
-            make.leading.equalToSuperview().inset(24)
-            make.width.equalTo(72)
+            make.leading.equalToSuperview().inset(Layout.horizontalMargin)
+            make.width.equalTo(Layout.modeContainerWidth)
             make.height.equalTo(156)
         }
         modeStackView.snp.makeConstraints { make in
@@ -114,9 +150,23 @@ final class ColorAdjustmentView: UIView {
         }
         contentContainerView.snp.makeConstraints { make in
             make.top.equalTo(modeContainerView)
+            let leadingMargin: CGFloat = 16
+            let contentWidth = UIScreen.main.bounds.width - 2 * Layout.horizontalMargin - Layout.modeContainerWidth - leadingMargin
+            let colorWheelMaxHeight = contentWidth - ColorWheelView.Layout.horizontalMargin * 2 + ColorWheelView.Layout.verticalMargin * 2 + ColorWheelView.Layout.brightnessSliderTopMargin + ColorWheelView.Layout.brightnessSliderHeight
+            let colorBoxMaxHeight = contentWidth - ColorBoxView.Layout.horizontalMargin * 2 + ColorBoxView.Layout.verticalMargin * 2 + ColorBoxView.Layout.hueTouchContainerTopMargin + ColorBoxView.Layout.hueTouchContainerHeight
+            make.height.equalTo(max(colorWheelMaxHeight, colorBoxMaxHeight))
+            make.leading.equalTo(modeContainerView.snp.trailing).offset(leadingMargin)
+            make.trailing.equalToSuperview().inset(Layout.horizontalMargin)
+        }
+        historyTitleLabel.snp.makeConstraints { make in
+            make.top.equalTo(contentContainerView.snp.bottom).offset(24)
+            make.leading.equalToSuperview().inset(Layout.horizontalMargin)
+        }
+        historyCollectionView.snp.makeConstraints { make in
+            make.top.equalTo(historyTitleLabel.snp.bottom).offset(12)
+            make.leading.trailing.equalToSuperview().inset(Layout.horizontalMargin)
             make.bottom.equalTo(safeAreaLayoutGuide).inset(24)
-            make.leading.equalTo(modeContainerView.snp.trailing).offset(16)
-            make.trailing.equalToSuperview().inset(24)
+            make.height.greaterThanOrEqualTo(56)
         }
         [colorWheelView, colorBoxView, rgbSlidersView].forEach { controlView in
             controlView.snp.makeConstraints { make in
@@ -146,9 +196,16 @@ final class ColorAdjustmentView: UIView {
 
     private func makeColorValueLabel() -> UILabel {
         let label = UILabel()
-        label.font = .preferredFont(forTextStyle: .subheadline)
+        label.font = .preferredFont(forTextStyle: .caption2)
         label.textColor = .detailTextColor
         return label
+    }
+
+    private func makeActionButton(title: String) -> UIButton {
+        var configuration = UIButton.Configuration.filled()
+        configuration.title = title
+        configuration.cornerStyle = .medium
+        return UIButton(configuration: configuration)
     }
 
     private func bindControlValues() {
@@ -181,6 +238,12 @@ final class ColorAdjustmentView: UIView {
             .disposed(by: disposeBag)
     }
 
+    private func bindActions() {
+        saveColorButton.rx.tap
+            .bind(with: self) { owner, _ in owner.saveColorTapRelay.accept(owner.currentColorValue) }
+            .disposed(by: disposeBag)
+    }
+
     private func updateColorValue(_ value: ColorValue) {
         currentColorValue = value
         colorPreviewView.backgroundColor = value.color
@@ -189,6 +252,18 @@ final class ColorAdjustmentView: UIView {
         colorWheelView.updateColorWheelValue(value.colorWheelValue)
         colorBoxView.updateColorBoxValue(value.colorBoxValue)
         rgbSlidersView.updateRGBValue(value.rgbValue0_255)
+    }
+
+    func displayColor(_ color: ColorValue) {
+        updateColorValue(color)
+    }
+
+    func reloadHistory() {
+        historyCollectionView.reloadData()
+    }
+
+    func setHistoryDataSource(_ dataSource: UICollectionViewDataSource) {
+        historyCollectionView.dataSource = dataSource
     }
 
     private func renderSelectedMode() {
@@ -210,102 +285,10 @@ extension ColorAdjustmentView {
         guard let mode = AdjustmentMode.allCases.first(where: { $0.title == sender.accessibilityIdentifier }) else { return }
         selectedMode = mode
     }
+
 }
 
 extension ColorAdjustmentView {
-
-    struct ColorValue {
-        let hue: CGFloat
-        let saturation: CGFloat
-        let brightness: CGFloat
-
-        var color: UIColor {
-            UIColor(hue: hue, saturation: saturation, brightness: brightness, alpha: 1)
-        }
-
-        var colorWheelValue: ColorWheelView.ColorWheelValue {
-            return ColorWheelView.ColorWheelValue(
-                hue: hue,
-                saturation: saturation,
-                brightness: brightness
-            )
-        }
-
-        var colorBoxValue: ColorBoxView.ColorBoxValue {
-            return ColorBoxView.ColorBoxValue(
-                hue: hue,
-                saturation: saturation,
-                brightness: brightness
-            )
-        }
-
-        var rgbValue0_1: (red: CGFloat, green: CGFloat, blue: CGFloat, brightness: CGFloat)  {
-            var red: CGFloat = 0
-            var green: CGFloat = 0
-            var blue: CGFloat = 0
-            var alpha: CGFloat = 0
-            color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
-            return (red, green, blue, brightness)
-        }
-        
-        var rgbValue0_255: RGBSlidersView.RGBValue {
-            var red: CGFloat = 0
-            var green: CGFloat = 0
-            var blue: CGFloat = 0
-            var alpha: CGFloat = 0
-            color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
-            return RGBSlidersView.RGBValue(
-                red: Int((red * 255).rounded()),
-                green: Int((green * 255).rounded()),
-                blue: Int((blue * 255).rounded()),
-                brightness: brightness
-            )
-        }
-
-        var rgbText: String {
-            let value = rgbValue0_255
-            return "RGB  \(value.red), \(value.green), \(value.blue)"
-        }
-
-        var hexText: String {
-            let value = rgbValue0_255
-            return String(format: "HEX  #%02X%02X%02X", value.red, value.green, value.blue)
-        }
-
-        init(hue: CGFloat, saturation: CGFloat, brightness: CGFloat) {
-            self.hue = hue.clamp0_1
-            self.saturation = saturation.clamp0_1
-            self.brightness = brightness.clamp0_1
-        }
-
-        init(red: Int, green: Int, blue: Int) {
-            self.init(rgbValue: RGBSlidersView.RGBValue(red: red, green: green, blue: blue, brightness: 1))
-        }
-
-        init(rgbValue: RGBSlidersView.RGBValue) {
-            let color = UIColor(
-                red: CGFloat(rgbValue.red.clamp0_255) / 255,
-                green: CGFloat(rgbValue.green.clamp0_255) / 255,
-                blue: CGFloat(rgbValue.blue.clamp0_255) / 255,
-                alpha: 1
-            )
-
-            var convertedHue: CGFloat = 0
-            var convertedSaturation: CGFloat = 0
-            var ignoredBrightness: CGFloat = 0
-            var alpha: CGFloat = 0
-            color.getHue(
-                &convertedHue,
-                saturation: &convertedSaturation,
-                brightness: &ignoredBrightness,
-                alpha: &alpha
-            )
-
-            hue = convertedHue
-            saturation = convertedSaturation
-            brightness = rgbValue.brightness.clamp0_1
-        }
-    }
 
     private enum AdjustmentMode: CaseIterable {
         case wheel

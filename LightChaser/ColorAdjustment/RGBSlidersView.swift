@@ -38,7 +38,7 @@ final class RGBSlidersView: UIView {
     private lazy var stackView: UIStackView = {
         let stackView = UIStackView(arrangedSubviews: [redSliderView, greenSliderView, blueSliderView, brightnessSliderView])
         stackView.axis = .vertical
-        stackView.spacing = 24
+        stackView.distribution = .equalSpacing
         return stackView
     }()
 
@@ -56,7 +56,7 @@ final class RGBSlidersView: UIView {
     
     private func setupConstraints() {
         stackView.snp.makeConstraints { make in
-            make.top.equalToSuperview().inset(24)
+            make.top.bottom.equalToSuperview().inset(24)
             make.leading.trailing.equalToSuperview().inset(10)
         }
         stackView.arrangedSubviews.forEach { sliderView in

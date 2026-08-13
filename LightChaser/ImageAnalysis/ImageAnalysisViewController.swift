@@ -20,6 +20,7 @@ final class ImageAnalysisViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        imageAnalysisView.delegate = self
         bindViewModel()
     }
 
@@ -30,6 +31,25 @@ final class ImageAnalysisViewController: UIViewController {
 
         imageAnalysisView.capturePhotoTapObservable
             .bind(with: self) { owner, _ in owner.presentCameraPicker() }
+            .disposed(by: disposeBag)
+
+        imageAnalysisView.editSelectedColorTapObservable
+            .bind(with: self) { owner, _ in
+                guard let colorValue = owner.viewModel.selectedColor else { return }
+                guard let tabBarController = owner.tabBarController,
+                      let navigationController = tabBarController.viewControllers?[1] as? UINavigationController,
+                      let colorAdjustmentViewController = navigationController.viewControllers.first as? ColorAdjustmentViewController else {
+                    return
+                }
+                _ = colorAdjustmentViewController.view
+                NotificationCenter.default.post(name: .setColorToEdit, object: nil, userInfo: ["colorValue" : colorValue])
+                tabBarController.selectedIndex = 1
+            }
+            .disposed(by: disposeBag)
+
+        viewModel.selectedColorObservable
+            .observe(on: MainScheduler.instance)
+            .bind(with: self) { owner, color in owner.imageAnalysisView.displaySelectedColor(color) }
             .disposed(by: disposeBag)
 
         viewModel.selectedImageObservable
@@ -53,6 +73,13 @@ final class ImageAnalysisViewController: UIViewController {
 
     private func renderLoadView(activity: EventActivity<ImageAnalysisViewModel.ImageAnalysisEvent>) {
         App.loadView.show()
+    }
+}
+
+extension ImageAnalysisViewController: ImageAnalysisViewDelegate {
+
+    func imageAnalysisView(_ imageAnalysisView: ImageAnalysisView, didSelectMainColorAt index: Int) {
+        viewModel.selectMainColor(at: index)
     }
 }
 
