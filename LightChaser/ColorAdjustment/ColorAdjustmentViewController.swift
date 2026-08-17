@@ -19,11 +19,12 @@ final class ColorAdjustmentViewController: UIViewController {
 
     override func loadView() {
         view = colorAdjustmentView
+        colorAdjustmentView.delegate = self
+        colorAdjustmentView.setHistoryDataSource(self)
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        colorAdjustmentView.setHistoryDataSource(self)
         bindViewModel()
     }
 
@@ -43,13 +44,6 @@ final class ColorAdjustmentViewController: UIViewController {
     }
 
     private func bindViewModel() {
-        colorAdjustmentView.saveColorTapObservable
-            .bind(with: self) { owner, color in
-                owner.viewModel.save(color)
-                owner.tabBarController?.selectedIndex = 0
-            }
-            .disposed(by: disposeBag)
-
         viewModel.colorEditHistoryObservable
             .observe(on: MainScheduler.instance)
             .bind(with: self) { owner, _ in owner.colorAdjustmentView.reloadHistory() }
@@ -63,6 +57,14 @@ final class ColorAdjustmentViewController: UIViewController {
             guard let color = notification.userInfo?["colorValue"] as? ColorValue else { return }
             self?.colorAdjustmentView.displayColor(color)
         }
+    }
+}
+
+extension ColorAdjustmentViewController: ColorAdjustmentViewDelegate {
+
+    func colorAdjustmentView(_ colorAdjustmentView: ColorAdjustmentView, didTapSaveColor color: ColorValue) {
+        viewModel.save(color)
+        tabBarController?.selectedIndex = 0
     }
 }
 

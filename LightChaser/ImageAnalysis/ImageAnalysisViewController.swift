@@ -16,37 +16,15 @@ final class ImageAnalysisViewController: UIViewController {
 
     override func loadView() {
         view = imageAnalysisView
+        imageAnalysisView.delegate = self
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        imageAnalysisView.delegate = self
         bindViewModel()
     }
 
     private func bindViewModel() {
-        imageAnalysisView.importPhotoTapObservable
-            .bind(with: self) { owner, _ in owner.presentPhotoPicker() }
-            .disposed(by: disposeBag)
-
-        imageAnalysisView.capturePhotoTapObservable
-            .bind(with: self) { owner, _ in owner.presentCameraPicker() }
-            .disposed(by: disposeBag)
-
-        imageAnalysisView.editSelectedColorTapObservable
-            .bind(with: self) { owner, _ in
-                guard let colorValue = owner.viewModel.selectedColor else { return }
-                guard let tabBarController = owner.tabBarController,
-                      let navigationController = tabBarController.viewControllers?[1] as? UINavigationController,
-                      let colorAdjustmentViewController = navigationController.viewControllers.first as? ColorAdjustmentViewController else {
-                    return
-                }
-                _ = colorAdjustmentViewController.view
-                NotificationCenter.default.post(name: .setColorToEdit, object: nil, userInfo: ["colorValue" : colorValue])
-                tabBarController.selectedIndex = 1
-            }
-            .disposed(by: disposeBag)
-
         viewModel.selectedColorObservable
             .observe(on: MainScheduler.instance)
             .bind(with: self) { owner, color in owner.imageAnalysisView.displaySelectedColor(color) }
@@ -77,6 +55,26 @@ final class ImageAnalysisViewController: UIViewController {
 }
 
 extension ImageAnalysisViewController: ImageAnalysisViewDelegate {
+
+    func imageAnalysisViewDidTapImportPhoto(_ imageAnalysisView: ImageAnalysisView) {
+        presentPhotoPicker()
+    }
+
+    func imageAnalysisViewDidTapCapturePhoto(_ imageAnalysisView: ImageAnalysisView) {
+        presentCameraPicker()
+    }
+
+    func imageAnalysisViewDidTapEditSelectedColor(_ imageAnalysisView: ImageAnalysisView) {
+        guard let colorValue = viewModel.selectedColor else { return }
+        guard let tabBarController,
+              let navigationController = tabBarController.viewControllers?[1] as? UINavigationController,
+              let colorAdjustmentViewController = navigationController.viewControllers.first as? ColorAdjustmentViewController else {
+            return
+        }
+        _ = colorAdjustmentViewController.view
+        NotificationCenter.default.post(name: .setColorToEdit, object: nil, userInfo: ["colorValue" : colorValue])
+        tabBarController.selectedIndex = 1
+    }
 
     func imageAnalysisView(_ imageAnalysisView: ImageAnalysisView, didSelectMainColorAt index: Int) {
         viewModel.selectMainColor(at: index)

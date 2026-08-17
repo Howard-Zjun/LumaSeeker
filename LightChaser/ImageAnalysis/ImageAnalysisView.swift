@@ -3,29 +3,19 @@
 //  LightChaser
 //
 
-import RxCocoa
-import RxSwift
 import SnapKit
 import UIKit
 
 protocol ImageAnalysisViewDelegate: AnyObject {
+    func imageAnalysisViewDidTapImportPhoto(_ imageAnalysisView: ImageAnalysisView)
+    func imageAnalysisViewDidTapCapturePhoto(_ imageAnalysisView: ImageAnalysisView)
+    func imageAnalysisViewDidTapEditSelectedColor(_ imageAnalysisView: ImageAnalysisView)
     func imageAnalysisView(_ imageAnalysisView: ImageAnalysisView, didSelectMainColorAt index: Int)
 }
 
 final class ImageAnalysisView: UIView {
 
     weak var delegate: ImageAnalysisViewDelegate?
-
-    private let disposeBag = DisposeBag()
-
-    private let importPhotoTapRelay = PublishRelay<Void>()
-    var importPhotoTapObservable: Observable<Void> { importPhotoTapRelay.asObservable() }
-
-    private let capturePhotoTapRelay = PublishRelay<Void>()
-    var capturePhotoTapObservable: Observable<Void> { capturePhotoTapRelay.asObservable() }
-
-    private let editSelectedColorTapRelay = PublishRelay<Void>()
-    var editSelectedColorTapObservable: Observable<Void> { editSelectedColorTapRelay.asObservable() }
 
     private lazy var descriptionLabel: UILabel = {
         let label = UILabel()
@@ -249,26 +239,12 @@ final class ImageAnalysisView: UIView {
     }
 
     private func bindActions() {
-        importPhotoButton.rx.tap.bind(to: importPhotoTapRelay).disposed(by: disposeBag)
-        capturePhotoButton.rx.tap.bind(to: capturePhotoTapRelay).disposed(by: disposeBag)
-        editSelectedColorButton.rx.tap
-            .bind(to: editSelectedColorTapRelay)
-            .disposed(by: disposeBag)
-        floatingImportMenuButton.rx.tap
-            .bind(with: self) { owner, _ in owner.toggleFloatingImportMenu() }
-            .disposed(by: disposeBag)
-        floatingImportPhotoButton.rx.tap
-            .bind(with: self) { owner, _ in
-                owner.collapseFloatingImportMenu()
-                owner.importPhotoTapRelay.accept(())
-            }
-            .disposed(by: disposeBag)
-        floatingCapturePhotoButton.rx.tap
-            .bind(with: self) { owner, _ in
-                owner.collapseFloatingImportMenu()
-                owner.capturePhotoTapRelay.accept(())
-            }
-            .disposed(by: disposeBag)
+        importPhotoButton.addTarget(self, action: #selector(didTapImportPhoto), for: .touchUpInside)
+        capturePhotoButton.addTarget(self, action: #selector(didTapCapturePhoto), for: .touchUpInside)
+        editSelectedColorButton.addTarget(self, action: #selector(didTapEditSelectedColor), for: .touchUpInside)
+        floatingImportMenuButton.addTarget(self, action: #selector(didTapFloatingImportMenu), for: .touchUpInside)
+        floatingImportPhotoButton.addTarget(self, action: #selector(didTapFloatingImportPhoto), for: .touchUpInside)
+        floatingCapturePhotoButton.addTarget(self, action: #selector(didTapFloatingCapturePhoto), for: .touchUpInside)
         floatingImportMenuContainerView.addGestureRecognizer(
             UIPanGestureRecognizer(target: self, action: #selector(didPanFloatingImportMenu(_:)))
         )
@@ -416,6 +392,32 @@ final class ImageAnalysisView: UIView {
 }
 
 private extension ImageAnalysisView {
+    @objc func didTapImportPhoto() {
+        delegate?.imageAnalysisViewDidTapImportPhoto(self)
+    }
+
+    @objc func didTapCapturePhoto() {
+        delegate?.imageAnalysisViewDidTapCapturePhoto(self)
+    }
+
+    @objc func didTapEditSelectedColor() {
+        delegate?.imageAnalysisViewDidTapEditSelectedColor(self)
+    }
+
+    @objc func didTapFloatingImportMenu() {
+        toggleFloatingImportMenu()
+    }
+
+    @objc func didTapFloatingImportPhoto() {
+        collapseFloatingImportMenu()
+        didTapImportPhoto()
+    }
+
+    @objc func didTapFloatingCapturePhoto() {
+        collapseFloatingImportMenu()
+        didTapCapturePhoto()
+    }
+
     func toggleFloatingImportMenu() {
         isFloatingImportMenuExpanded ? collapseFloatingImportMenu() : expandFloatingImportMenu()
     }

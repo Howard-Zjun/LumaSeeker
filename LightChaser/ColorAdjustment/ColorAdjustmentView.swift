@@ -9,7 +9,13 @@ import SnapKit
 import UIKit
 import MyBaseExtension
 
+protocol ColorAdjustmentViewDelegate: AnyObject {
+    func colorAdjustmentView(_ colorAdjustmentView: ColorAdjustmentView, didTapSaveColor color: ColorValue)
+}
+
 final class ColorAdjustmentView: UIView {
+
+    weak var delegate: ColorAdjustmentViewDelegate?
 
     private enum Layout {
         static let horizontalMargin: CGFloat = 24
@@ -35,9 +41,6 @@ final class ColorAdjustmentView: UIView {
         stackView.alignment = .leading
         return stackView
     }()
-
-    private let saveColorTapRelay = PublishRelay<ColorValue>()
-    var saveColorTapObservable: Observable<ColorValue> { saveColorTapRelay.asObservable() }
 
     private lazy var saveColorButton = makeActionButton(title: "保存")
 
@@ -239,9 +242,7 @@ final class ColorAdjustmentView: UIView {
     }
 
     private func bindActions() {
-        saveColorButton.rx.tap
-            .bind(with: self) { owner, _ in owner.saveColorTapRelay.accept(owner.currentColorValue) }
-            .disposed(by: disposeBag)
+        saveColorButton.addTarget(self, action: #selector(didTapSaveColor), for: .touchUpInside)
     }
 
     private func updateColorValue(_ value: ColorValue) {
@@ -280,6 +281,10 @@ final class ColorAdjustmentView: UIView {
 }
 
 extension ColorAdjustmentView {
+
+    @objc private func didTapSaveColor() {
+        delegate?.colorAdjustmentView(self, didTapSaveColor: currentColorValue)
+    }
 
     @objc private func didTapModeButton(_ sender: UIButton) {
         guard let mode = AdjustmentMode.allCases.first(where: { $0.title == sender.accessibilityIdentifier }) else { return }
