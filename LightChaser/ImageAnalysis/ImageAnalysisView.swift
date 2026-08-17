@@ -149,6 +149,7 @@ final class ImageAnalysisView: UIView {
         imageView.image = image
         importContainerView.isHidden = true
         imageView.isHidden = false
+        resultScrollView.isHidden = true
     }
 
     func displayAnalyzing() {
@@ -188,6 +189,7 @@ final class ImageAnalysisView: UIView {
 
         selectedColorSectionView.isHidden = true
         mainColorsSectionView.isHidden = true
+        resultScrollView.isHidden = true
         resultStackView.addArrangedSubview(selectedColorSectionView)
         resultStackView.addArrangedSubview(mainColorsSectionView)
     }

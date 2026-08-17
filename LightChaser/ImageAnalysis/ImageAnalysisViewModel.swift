@@ -63,11 +63,13 @@ extension ImageAnalysisViewModel {
                 guard let self else { return }
 
                 guard !colors.isEmpty else {
+                    self.eventRelay.accept(.init(activity: .failure, event: .analyzing))
                     return
                 }
 
                 self.setSelectedColor(colors[0])
                 self.analyzingColorResultRelay.accept(ImageAnalysisResult(mainColors: colors))
+                self.eventRelay.accept(.init(activity: .success, event: .analyzing))
             }
         }
     }

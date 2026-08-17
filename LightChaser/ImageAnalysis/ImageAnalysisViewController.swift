@@ -42,15 +42,21 @@ final class ImageAnalysisViewController: UIViewController {
 
         viewModel.analyzingColorResultObservable
             .observe(on: MainScheduler.instance)
-            .bind(with: self) { owner, result in
-                App.loadView.dismiss()
-                owner.imageAnalysisView.displayResult(result)
-            }
+            .bind(with: self) { owner, result in owner.imageAnalysisView.displayResult(result) }
             .disposed(by: disposeBag)
     }
 
     private func renderLoadView(activity: EventActivity<ImageAnalysisViewModel.ImageAnalysisEvent>) {
-        App.loadView.show()
+        switch (activity.event, activity.activity) {
+        case (.analyzing, .inProgress):
+            imageAnalysisView.displayAnalyzing()
+            App.loadView.show()
+        case (.analyzing, .success):
+            App.loadView.dismiss()
+        case (.analyzing, .failure):
+            App.loadView.dismiss()
+            imageAnalysisView.displayFailure()
+        }
     }
 }
 
