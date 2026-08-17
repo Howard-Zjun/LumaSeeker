@@ -20,6 +20,12 @@ final class ImageAnalysisViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            image: UIImage(systemName: "eyedropper"),
+            style: .plain,
+            target: self,
+            action: #selector(didTapImageColorPicker)
+        )
         imageAnalysisView.delegate = self
         bindViewModel()
     }
@@ -73,6 +79,15 @@ final class ImageAnalysisViewController: UIViewController {
 
     private func renderLoadView(activity: EventActivity<ImageAnalysisViewModel.ImageAnalysisEvent>) {
         App.loadView.show()
+    }
+}
+
+extension ImageAnalysisViewController {
+
+    @objc private func didTapImageColorPicker() {
+        let viewController = ImageColorPickerViewController()
+        viewController.hidesBottomBarWhenPushed = true
+        navigationController?.pushViewController(viewController, animated: true)
     }
 }
 
