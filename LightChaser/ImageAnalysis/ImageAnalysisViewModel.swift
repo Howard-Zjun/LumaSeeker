@@ -46,7 +46,7 @@ final class ImageAnalysisViewModel: NSObject {
     }
 
     func appendHistoryEditColor(_ color: ColorValue) {
-        colorEditHistoryStore.append([color])
+        colorEditHistoryStore.appendToFirst([color])
     }
 }
 

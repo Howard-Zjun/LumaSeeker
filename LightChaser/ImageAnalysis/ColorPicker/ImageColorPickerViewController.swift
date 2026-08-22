@@ -3,18 +3,31 @@
 //  LightChaser
 //
 
-import PhotosUI
 import RxSwift
 import UIKit
 import RxCocoa
 
 final class ImageColorPickerViewController: UIViewController {
 
+    var didSaveColor: ((ColorValue) -> Void)?
+
+    private let image: UIImage
+    private let colorEditHistoryStore: ColorEditHistoryStore = .default
     private let viewModel = ImageColorPickerViewModel()
     private let colorPickerView = ImageColorPickerView()
     private let disposeBag = DisposeBag()
-    private var sourceImageSize = CGSize.zero
+    private var sourceImageSize: CGSize { image.normalizedPixelSize }
     private var selectedImagePoint = CGPoint.zero
+    private var currentResult: ImageColorPickerViewModel.ColorPickingResult?
+
+    init(image: UIImage) {
+        self.image = image
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
 
     override func loadView() {
         view = colorPickerView
@@ -25,20 +38,31 @@ final class ImageColorPickerViewController: UIViewController {
         title = "局部取色"
         colorPickerView.delegate = self
         navigationItem.rightBarButtonItem = UIBarButtonItem(
-            image: UIImage(systemName: "photo.on.rectangle"),
-            style: .plain,
+            title: "保存",
+            style: .done,
             target: self,
-            action: #selector(didTapChoosePhoto)
+            action: #selector(didTapSave)
         )
+        navigationItem.rightBarButtonItem?.isEnabled = false
         bindViewModel()
-        presentPhotoPicker()
+        displaySelectedImage()
     }
 
     private func bindViewModel() {
         viewModel.resultObservable
             .observe(on: MainScheduler.instance)
-            .bind(with: self) { owner, result in owner.colorPickerView.display(result: result) }
+            .bind(with: self) { owner, result in
+                owner.currentResult = result
+                owner.colorPickerView.display(result: result)
+                owner.navigationItem.rightBarButtonItem?.isEnabled = true
+            }
             .disposed(by: disposeBag)
+    }
+
+    private func displaySelectedImage() {
+        selectedImagePoint = CGPoint(x: sourceImageSize.width / 2, y: sourceImageSize.height / 2)
+        colorPickerView.display(image: image)
+        viewModel.update(image: image)
     }
 }
 
@@ -56,48 +80,29 @@ extension ImageColorPickerViewController: ImageColorPickerViewDelegate {
     }
 }
 
-extension ImageColorPickerViewController: PHPickerViewControllerDelegate {
+extension ImageColorPickerViewController {
 
-    @objc private func didTapChoosePhoto() {
-        presentPhotoPicker()
-    }
-
-    private func presentPhotoPicker() {
-        var configuration = PHPickerConfiguration(photoLibrary: .shared())
-        configuration.filter = .images
-        configuration.selectionLimit = 1
-        let picker = PHPickerViewController(configuration: configuration)
-        picker.delegate = self
-        present(picker, animated: true)
-    }
-
-    func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
-        picker.dismiss(animated: true)
-        guard let itemProvider = results.first?.itemProvider,
-              itemProvider.canLoadObject(ofClass: UIImage.self) else {
-            return
-        }
-        itemProvider.loadObject(ofClass: UIImage.self) { [weak self] image, _ in
-            guard let self, let image = image as? UIImage else { return }
-            DispatchQueue.main.async {
-                self.sourceImageSize = image.normalizedPixelSize
-                self.selectedImagePoint = CGPoint(x: self.sourceImageSize.width / 2, y: self.sourceImageSize.height / 2)
-                self.colorPickerView.display(image: image)
-                self.viewModel.update(image: image)
-            }
-        }
+    @objc private func didTapSave() {
+        guard let currentResult else { return }
+        let color = ColorValue(colorPickingResult: currentResult)
+        colorEditHistoryStore.appendToFirst([color])
+        navigationController?.popViewController(animated: false)
+        didSaveColor?(color)
     }
 }
 
-private extension UIImage {
+private extension ColorValue {
 
-    var normalizedPixelSize: CGSize {
-        guard let cgImage else { return size }
-        switch imageOrientation {
-        case .left, .leftMirrored, .right, .rightMirrored:
-            return CGSize(width: CGFloat(cgImage.height), height: CGFloat(cgImage.width))
-        default:
-            return CGSize(width: CGFloat(cgImage.width), height: CGFloat(cgImage.height))
-        }
+    init(colorPickingResult: ImageColorPickerViewModel.ColorPickingResult) {
+        var hue: CGFloat = 0
+        var saturation: CGFloat = 0
+        var brightness: CGFloat = 0
+        colorPickingResult.color.getHue(
+            &hue,
+            saturation: &saturation,
+            brightness: &brightness,
+            alpha: nil
+        )
+        self.init(hue: hue, saturation: saturation, brightness: brightness)
     }
 }

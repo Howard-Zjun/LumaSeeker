@@ -262,6 +262,27 @@ final class ColorAdjustmentView: UIView {
         historyCollectionView.reloadData()
     }
 
+    func highlightHistoryItem(at index: Int) {
+        guard index >= 0,
+              let dataSource = historyCollectionView.dataSource,
+              dataSource.collectionView(historyCollectionView, numberOfItemsInSection: 0) > index else {
+            return
+        }
+        let indexPath = IndexPath(item: index, section: 0)
+        historyCollectionView.reloadData()
+        historyCollectionView.layoutIfNeeded()
+        historyCollectionView.scrollToItem(at: indexPath, at: .top, animated: false)
+        historyCollectionView.layoutIfNeeded()
+
+        DispatchQueue.main.async { [weak self] in
+            guard let self,
+                  let cell = self.historyCollectionView.cellForItem(at: indexPath) else {
+                return
+            }
+            self.showSpotlightHighlight(around: cell.contentView)
+        }
+    }
+
     func setHistoryDataSource(_ dataSource: UICollectionViewDataSource) {
         historyCollectionView.dataSource = dataSource
     }
