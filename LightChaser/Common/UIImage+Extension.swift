@@ -18,4 +18,15 @@ extension UIImage {
             return CGSize(width: CGFloat(cgImage.width), height: CGFloat(cgImage.height))
         }
     }
+
+    func normalizedImage() -> UIImage? {
+        guard cgImage != nil else { return nil }
+        guard imageOrientation != .up else { return self }
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let renderer = UIGraphicsImageRenderer(size: normalizedPixelSize, format: format)
+        return renderer.image { _ in
+            draw(in: CGRect(origin: .zero, size: normalizedPixelSize))
+        }
+    }
 }

@@ -26,14 +26,15 @@ final class ImageColorPickerViewModel {
     private let resultRelay = BehaviorRelay<ColorPickingResult?>(value: nil)
     var resultObservable: Observable<ColorPickingResult> { resultRelay.compactMap { $0 }.asObservable() }
 
+    private let colorEditHistoryStore: ColorEditHistoryStore = .default
     private var sourceImage: CGImage?
     private var sourceSize = CGSize.zero
     private var sampleSize: SampleSize = .five
 
     func update(image: UIImage) {
-        guard let normalizedImage = image.normalizedCGImage() else { return }
-        sourceImage = normalizedImage
-        sourceSize = CGSize(width: CGFloat(normalizedImage.width), height: CGFloat(normalizedImage.height))
+        guard let cgImage = image.cgImage else { return }
+        sourceImage = cgImage
+        sourceSize = CGSize(width: CGFloat(cgImage.width), height: CGFloat(cgImage.height))
         updateSelection(at: CGPoint(x: sourceSize.width / 2, y: sourceSize.height / 2))
     }
 
@@ -59,6 +60,10 @@ final class ImageColorPickerViewModel {
             rgbText: "RGB(\(red), \(green), \(blue))",
             hexText: String(format: "#%02X%02X%02X", red, green, blue)
         ))
+    }
+
+    func save(_ color: ColorValue) {
+        colorEditHistoryStore.appendToFirst([color])
     }
 
     private func sampleImage(from image: CGImage, centeredAt point: CGPoint) -> CGImage? {
@@ -128,17 +133,5 @@ final class ImageColorPickerViewModel {
             CGFloat(greenTotal) / CGFloat(pixelCount * 255),
             CGFloat(blueTotal) / CGFloat(pixelCount * 255)
         )
-    }
-}
-
-private extension UIImage {
-
-    func normalizedCGImage() -> CGImage? {
-        guard let cgImage else { return nil }
-        guard imageOrientation != .up else { return cgImage }
-
-        let size = CGSize(width: CGFloat(cgImage.width), height: CGFloat(cgImage.height))
-        let renderer = UIGraphicsImageRenderer(size: size)
-        return renderer.image { _ in draw(in: CGRect(origin: .zero, size: size)) }.cgImage
     }
 }

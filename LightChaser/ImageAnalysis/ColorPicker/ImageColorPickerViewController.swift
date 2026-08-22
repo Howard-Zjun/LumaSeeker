@@ -12,11 +12,10 @@ final class ImageColorPickerViewController: UIViewController {
     var didSaveColor: ((ColorValue) -> Void)?
 
     private let image: UIImage
-    private let colorEditHistoryStore: ColorEditHistoryStore = .default
     private let viewModel = ImageColorPickerViewModel()
     private let colorPickerView = ImageColorPickerView()
     private let disposeBag = DisposeBag()
-    private var sourceImageSize: CGSize { image.normalizedPixelSize }
+    private var sourceImageSize = CGSize.zero
     private var selectedImagePoint = CGPoint.zero
     private var currentResult: ImageColorPickerViewModel.ColorPickingResult?
 
@@ -60,9 +59,11 @@ final class ImageColorPickerViewController: UIViewController {
     }
 
     private func displaySelectedImage() {
+        guard let normalizedImage = image.normalizedImage(), let cgImage = normalizedImage.cgImage else { return }
+        sourceImageSize = CGSize(width: CGFloat(cgImage.width), height: CGFloat(cgImage.height))
         selectedImagePoint = CGPoint(x: sourceImageSize.width / 2, y: sourceImageSize.height / 2)
-        colorPickerView.display(image: image)
-        viewModel.update(image: image)
+        colorPickerView.display(image: normalizedImage)
+        viewModel.update(image: normalizedImage)
     }
 }
 
@@ -85,7 +86,7 @@ extension ImageColorPickerViewController {
     @objc private func didTapSave() {
         guard let currentResult else { return }
         let color = ColorValue(colorPickingResult: currentResult)
-        colorEditHistoryStore.appendToFirst([color])
+        viewModel.save(color)
         navigationController?.popViewController(animated: false)
         didSaveColor?(color)
     }
