@@ -13,6 +13,14 @@ final class ImageAnalysisViewController: UIViewController {
     private let viewModel = ImageAnalysisViewModel()
     private let imageAnalysisView = ImageAnalysisView()
     private let disposeBag = DisposeBag()
+    private var selectedImageForColorPicking: UIImage?
+
+    private lazy var imageColorPickerBarButtonItem = UIBarButtonItem(
+        image: UIImage(systemName: "eyedropper"),
+        style: .plain,
+        target: self,
+        action: #selector(didTapImageColorPicker)
+    )
 
     override func loadView() {
         view = imageAnalysisView
@@ -32,7 +40,11 @@ final class ImageAnalysisViewController: UIViewController {
 
         viewModel.selectedImageObservable
             .observe(on: MainScheduler.instance)
-            .bind(with: self) { owner, image in owner.imageAnalysisView.displaySelectedImage(image) }
+            .bind(with: self) { owner, image in
+                owner.selectedImageForColorPicking = image
+                owner.imageAnalysisView.displaySelectedImage(image)
+                owner.navigationItem.rightBarButtonItem = owner.imageColorPickerBarButtonItem
+            }
             .disposed(by: disposeBag)
 
         viewModel.eventObservable
@@ -57,6 +69,30 @@ final class ImageAnalysisViewController: UIViewController {
             App.loadView.dismiss()
             imageAnalysisView.displayFailure()
         }
+    }
+}
+
+extension ImageAnalysisViewController {
+
+    @objc private func didTapImageColorPicker() {
+        guard let image = selectedImageForColorPicking else { return }
+        let viewController = ImageColorPickerViewController(image: image)
+        viewController.hidesBottomBarWhenPushed = true
+        viewController.didSaveColor = { [weak self] color in
+            self?.displaySavedColorInAdjustmentHistory(color)
+        }
+        navigationController?.pushViewController(viewController, animated: true)
+    }
+
+    private func displaySavedColorInAdjustmentHistory(_ color: ColorValue) {
+        guard let tabBarController,
+              let navigationController = tabBarController.viewControllers?[1] as? UINavigationController,
+              let colorAdjustmentViewController = navigationController.viewControllers.first as? ColorAdjustmentViewController else {
+            return
+        }
+        _ = colorAdjustmentViewController.view
+        NotificationCenter.default.post(name: .highlightSavedColor, object: nil, userInfo: ["colorValue": color])
+        tabBarController.selectedIndex = 1
     }
 }
 

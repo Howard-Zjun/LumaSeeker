@@ -27,9 +27,16 @@ final class ColorEditHistoryStore: NSObject {
         historyRelay.accept(loadHistory())
     }
 
-    func append(_ colors: [ColorValue]) {
+    func appendToFirst(_ colors: [ColorValue]) {
         guard !colors.isEmpty else { return }
         let history = colors + historyRelay.value
+        historyRelay.accept(history)
+        save(history)
+    }
+    
+    func appendToLast(_ colors: [ColorValue]) {
+        guard !colors.isEmpty else { return }
+        let history =  historyRelay.value + colors
         historyRelay.accept(history)
         save(history)
     }

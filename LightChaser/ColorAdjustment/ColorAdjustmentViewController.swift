@@ -16,6 +16,7 @@ final class ColorAdjustmentViewController: UIViewController {
 
     private let disposeBag = DisposeBag()
     private var setColorToEditObserver: NSObjectProtocol?
+    private var highlightSavedColorObserver: NSObjectProtocol?
 
     override func loadView() {
         view = colorAdjustmentView
@@ -39,8 +40,12 @@ final class ColorAdjustmentViewController: UIViewController {
     }
 
     deinit {
-        guard let setColorToEditObserver else { return }
-        NotificationCenter.default.removeObserver(setColorToEditObserver)
+        if let setColorToEditObserver {
+            NotificationCenter.default.removeObserver(setColorToEditObserver)
+        }
+        if let highlightSavedColorObserver {
+            NotificationCenter.default.removeObserver(highlightSavedColorObserver)
+        }
     }
 
     private func bindViewModel() {
@@ -56,6 +61,14 @@ final class ColorAdjustmentViewController: UIViewController {
         ) { [weak self] notification in
             guard let color = notification.userInfo?["colorValue"] as? ColorValue else { return }
             self?.colorAdjustmentView.displayColor(color)
+        }
+
+        highlightSavedColorObserver = NotificationCenter.default.addObserver(
+            forName: .highlightSavedColor,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.colorAdjustmentView.highlightHistoryItem(at: 0)
         }
     }
 }
