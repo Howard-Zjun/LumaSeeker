@@ -46,7 +46,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		390B17C8302B324600B7136F /* LightChaser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LightChaser.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		390B17C8302B324600B7136F /* LumaSeeker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LumaSeeker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		390B17E0302B325C00B7136F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		390B17E1302B325C00B7136F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		390B17E2302B325C00B7136F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -103,7 +103,7 @@
 		390B17BF302B324600B7136F = {
 			isa = PBXGroup;
 			children = (
-				390B17E9302B325C00B7136F /* LightChaser */,
+				390B17E9302B325C00B7136F /* LumaSeeker */,
 				390B17C9302B324600B7136F /* Products */,
 				89F50EC7EC5E271F19E26193 /* Pods */,
 				A1005BA82E3A25651463A760 /* Frameworks */,
@@ -113,12 +113,12 @@
 		390B17C9302B324600B7136F /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				390B17C8302B324600B7136F /* LightChaser.app */,
+				390B17C8302B324600B7136F /* LumaSeeker.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		390B17E9302B325C00B7136F /* LightChaser */ = {
+		390B17E9302B325C00B7136F /* LumaSeeker */ = {
 			isa = PBXGroup;
 			children = (
 				390B17F8302B692A00B7136F /* Common */,
@@ -132,7 +132,7 @@
 				390B17E4302B325C00B7136F /* LaunchScreen.storyboard */,
 				390B17F1302B32A700B7136F /* HomeViewController.swift */,
 			);
-			path = LightChaser;
+			path = LumaSeeker;
 			sourceTree = "<group>";
 		};
 		390B17F7302B582700B7136F /* Resource */ = {
@@ -237,9 +237,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		390B17C7302B324600B7136F /* LightChaser */ = {
+		390B17C7302B324600B7136F /* LumaSeeker */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 390B17DB302B324700B7136F /* Build configuration list for PBXNativeTarget "LightChaser" */;
+			buildConfigurationList = 390B17DB302B324700B7136F /* Build configuration list for PBXNativeTarget "LumaSeeker" */;
 			buildPhases = (
 				E481F51BFC3DD5E22BE7C45F /* [CP] Check Pods Manifest.lock */,
 				390B17C4302B324600B7136F /* Sources */,
@@ -251,9 +251,9 @@
 			);
 			dependencies = (
 			);
-			name = LightChaser;
+			name = LumaSeeker;
 			productName = LightChaser;
-			productReference = 390B17C8302B324600B7136F /* LightChaser.app */;
+			productReference = 390B17C8302B324600B7136F /* LumaSeeker.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -271,7 +271,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 390B17C3302B324600B7136F /* Build configuration list for PBXProject "LightChaser" */;
+			buildConfigurationList = 390B17C3302B324600B7136F /* Build configuration list for PBXProject "LumaSeeker" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -286,7 +286,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				390B17C7302B324600B7136F /* LightChaser */,
+				390B17C7302B324600B7136F /* LumaSeeker */,
 			);
 		};
 /* End PBXProject section */
@@ -412,11 +412,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = C6TTF7VT5L;
+				DEVELOPMENT_TEAM = 43X9H5CSF2;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = LightChaser/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = LightGather;
+				INFOPLIST_FILE = LumaSeeker/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LumaSeeker;
 				INFOPLIST_KEY_NSCameraUsageDescription = "用于拍摄照片并进行色彩分析。";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -427,7 +427,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.HowardExplore.LightChaser;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ZJExplore.LumaSeeker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -449,11 +449,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = C6TTF7VT5L;
+				DEVELOPMENT_TEAM = 43X9H5CSF2;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = LightChaser/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = LightGather;
+				INFOPLIST_FILE = LumaSeeker/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LumaSeeker;
 				INFOPLIST_KEY_NSCameraUsageDescription = "用于拍摄照片并进行色彩分析。";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -464,7 +464,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.HowardExplore.LightChaser;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ZJExplore.LumaSeeker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -604,7 +604,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		390B17C3302B324600B7136F /* Build configuration list for PBXProject "LightChaser" */ = {
+		390B17C3302B324600B7136F /* Build configuration list for PBXProject "LumaSeeker" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				390B17DE302B324700B7136F /* Debug */,
@@ -613,7 +613,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		390B17DB302B324700B7136F /* Build configuration list for PBXNativeTarget "LightChaser" */ = {
+		390B17DB302B324700B7136F /* Build configuration list for PBXNativeTarget "LumaSeeker" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				390B17DC302B324700B7136F /* Debug */,

@@ -2,12 +2,12 @@
   "sourceLanguage" : "en",
   "strings" : {
     "CFBundleDisplayName" : {
-      "comment" : "LightChaser\n\n  Created by Howard-Zjun on 2026/8/11.",
+      "comment" : "LumaSeeker\n\n  Created by Howard-Zjun on 2026/8/11.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LightGather"
+            "value" : "LumaSeeker"
           }
         },
         "zh-Hans" : {
@@ -24,7 +24,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LightGather"
+            "value" : "LumaSeeker"
           }
         },
         "zh-Hans" : {
@@ -41,8 +41,14 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "用于拍摄照片并进行色彩分析。"
+            "state" : "translated",
+            "value" : "LumaSeeker uses your camera to capture photos for color analysis."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拾光机需要使用相机拍摄照片，以进行色彩分析。"
           }
         }
       }
