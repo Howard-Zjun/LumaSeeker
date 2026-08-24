@@ -38,6 +38,7 @@
 		3964BDC3302C703E006C980D /* SettingsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDC2302C703E006C980D /* SettingsCell.swift */; };
 		399B0618303A0899000DC210 /* UIImage+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B0617303A0899000DC210 /* UIImage+Extension.swift */; };
 		399B061A303A0E2F000DC210 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B0619303A0E2F000DC210 /* UIView+Extension.swift */; };
+		39BFDB97303C9419002C3838 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39BFDB96303C9419002C3838 /* SceneDelegate.swift */; };
 		A11900011900000000000001 /* ImageColorPickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11900021900000000000002 /* ImageColorPickerViewController.swift */; };
 		A11900031900000000000003 /* ImageColorPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11900041900000000000004 /* ImageColorPickerView.swift */; };
 		A11900051900000000000005 /* ImageColorPickerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11900061900000000000006 /* ImageColorPickerViewModel.swift */; };
@@ -78,6 +79,7 @@
 		3964BDC2302C703E006C980D /* SettingsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsCell.swift; sourceTree = "<group>"; };
 		399B0617303A0899000DC210 /* UIImage+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Extension.swift"; sourceTree = "<group>"; };
 		399B0619303A0E2F000DC210 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
+		39BFDB96303C9419002C3838 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.release.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.release.xcconfig"; sourceTree = "<group>"; };
 		A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LightChaser.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A11900021900000000000002 /* ImageColorPickerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageColorPickerViewController.swift; sourceTree = "<group>"; };
@@ -123,10 +125,10 @@
 				390B17F7302B582700B7136F /* Resource */,
 				390B17FB302B7A2500B7136F /* ImageAnalysis */,
 				3964BDB4302C54EC006C980D /* ColorAdjustment */,
-				390B17E0302B325C00B7136F /* AppDelegate.swift */,
-				3945D4AB302DDFAB00898893 /* ColorValue.swift */,
-				390B17E2302B325C00B7136F /* Info.plist */,
 				3964BDC1302C700C006C980D /* Settings */,
+				39BFDB96303C9419002C3838 /* SceneDelegate.swift */,
+				390B17E0302B325C00B7136F /* AppDelegate.swift */,
+				390B17E2302B325C00B7136F /* Info.plist */,
 				390B17E4302B325C00B7136F /* LaunchScreen.storyboard */,
 				390B17F1302B32A700B7136F /* HomeViewController.swift */,
 			);
@@ -146,17 +148,14 @@
 		390B17F8302B692A00B7136F /* Common */ = {
 			isa = PBXGroup;
 			children = (
+				39BFDB74303C939F002C3838 /* Extension */,
 				390B1800302B809400B7136F /* LoadView.swift */,
 				390B17FE302B7A4800B7136F /* AsyncActivity.swift */,
 				390B17F9302B693900B7136F /* Colors.swift */,
 				390B1802302B85D300B7136F /* Account.swift */,
 				3964BDB0302C17E4006C980D /* App.swift */,
 				3964BDBF302C659E006C980D /* WebViewController.swift */,
-				390E32B1302CD72400F89609 /* Int+Extension.swift */,
-				390E32B3302CD73A00F89609 /* CGFloat+Extension.swift */,
-				3945D4A7302DDD5F00898893 /* Notification+Extension.swift */,
-				399B0617303A0899000DC210 /* UIImage+Extension.swift */,
-				399B0619303A0E2F000DC210 /* UIView+Extension.swift */,
+				3945D4AB302DDFAB00898893 /* ColorValue.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -204,6 +203,18 @@
 				A11900061900000000000006 /* ImageColorPickerViewModel.swift */,
 			);
 			path = ColorPicker;
+			sourceTree = "<group>";
+		};
+		39BFDB74303C939F002C3838 /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				390E32B1302CD72400F89609 /* Int+Extension.swift */,
+				390E32B3302CD73A00F89609 /* CGFloat+Extension.swift */,
+				3945D4A7302DDD5F00898893 /* Notification+Extension.swift */,
+				399B0617303A0899000DC210 /* UIImage+Extension.swift */,
+				399B0619303A0E2F000DC210 /* UIView+Extension.swift */,
+			);
+			path = Extension;
 			sourceTree = "<group>";
 		};
 		89F50EC7EC5E271F19E26193 /* Pods */ = {
@@ -347,6 +358,7 @@
 			files = (
 				A11900011900000000000001 /* ImageColorPickerViewController.swift in Sources */,
 				A11900031900000000000003 /* ImageColorPickerView.swift in Sources */,
+				39BFDB97303C9419002C3838 /* SceneDelegate.swift in Sources */,
 				A11900051900000000000005 /* ImageColorPickerViewModel.swift in Sources */,
 				3964BDBC302C561D006C980D /* ColorBoxView.swift in Sources */,
 				3964BDC3302C703E006C980D /* SettingsCell.swift in Sources */,
