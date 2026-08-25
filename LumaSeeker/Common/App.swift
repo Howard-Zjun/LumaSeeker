@@ -13,9 +13,13 @@ struct App {
 
     static let account = Account()
     
-    static let resourceDomain: String = "https://howard-zjun.github.io/Zjun-Resource"
+    static let resourceDomain: String = "https://howard-zjun.github.io/Zjun-Resource/LumaSeeker"
 
-    static let privacyPolicyLink: String = "\(resourceDomain)/LightChaser_privacy_policy.html"
+    private static let agreementLanguageCode: String = {
+        Locale.preferredLanguages.first?.lowercased().hasPrefix("zh") == true ? "cn" : "en"
+    }()
+
+    static let privacyPolicyLink: String = "\(resourceDomain)/privacy_policy_\(agreementLanguageCode).html"
     
-    static let termsOfUseLink: String = "\(resourceDomain)/LightChaser_user_agreement.html"
+    static let termsOfUseLink: String = "\(resourceDomain)/user_agreement_\(agreementLanguageCode).html"
 }
