@@ -77,7 +77,6 @@ extension ColorAdjustmentViewController: ColorAdjustmentViewDelegate {
 
     func colorAdjustmentView(_ colorAdjustmentView: ColorAdjustmentView, didTapSaveColor color: ColorValue) {
         viewModel.save(color)
-        tabBarController?.selectedIndex = 0
     }
 
     func colorAdjustmentView(_ colorAdjustmentView: ColorAdjustmentView, didDeleteHistoryAt index: Int) {
