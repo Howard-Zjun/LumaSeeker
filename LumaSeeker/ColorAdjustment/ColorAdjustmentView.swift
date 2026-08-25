@@ -25,7 +25,7 @@ final class ColorAdjustmentView: UIView {
         static let trashDropZoneVisibleHeight = trashDropZoneRadius * 0.4
     }
 
-    private lazy var currentColorTitleLabel = makeLabel(text: "颜色效果", font: .preferredFont(forTextStyle: .title2))
+    private lazy var currentColorTitleLabel = makeLabel(text: NSLocalizedString("colorAdjustment.colorEffect", comment: "Color effect section title"), font: .preferredFont(forTextStyle: .title2))
 
     private lazy var colorPreviewView: UIView = {
         let view = UIView()
@@ -46,7 +46,7 @@ final class ColorAdjustmentView: UIView {
     }()
 
     private lazy var saveColorButton: UIButton = {
-        let button = makeActionButton(title: "保存")
+        let button = makeActionButton(title: NSLocalizedString("common.save", comment: "Save button"))
         button.addTarget(self, action: #selector(didTapSaveColor), for: .touchUpInside)
         return button
     }()
@@ -74,7 +74,7 @@ final class ColorAdjustmentView: UIView {
         return view
     }()
 
-    private lazy var historyTitleLabel = makeLabel(text: "编辑历史记录", font: .preferredFont(forTextStyle: .headline))
+    private lazy var historyTitleLabel = makeLabel(text: NSLocalizedString("colorAdjustment.history", comment: "Color edit history section title"), font: .preferredFont(forTextStyle: .headline))
 
     private lazy var historyCollectionView: UICollectionView = {
         let layout = UICollectionViewFlowLayout()
@@ -525,8 +525,8 @@ extension ColorAdjustmentView {
 
         var title: String {
             switch self {
-            case .wheel: "色盘"
-            case .box: "Box"
+            case .wheel: NSLocalizedString("colorAdjustment.mode.wheel", comment: "Color adjustment wheel mode")
+            case .box: NSLocalizedString("colorAdjustment.mode.box", comment: "Color adjustment box mode")
             case .rgb: "RGB"
             }
         }

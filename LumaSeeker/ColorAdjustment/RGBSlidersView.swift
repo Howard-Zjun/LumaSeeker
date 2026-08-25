@@ -27,7 +27,7 @@ final class RGBSlidersView: UIView {
     private lazy var greenSliderView = makeSliderView(title: "G", color: .systemGreen)
     private lazy var blueSliderView = makeSliderView(title: "B", color: .systemBlue)
     private lazy var brightnessSliderView = ColorValueSliderView(
-        title: "亮度",
+        title: NSLocalizedString("colorAdjustment.brightness", comment: "Brightness slider title"),
         minimumValue: 0,
         maximumValue: 1,
         value: 1,

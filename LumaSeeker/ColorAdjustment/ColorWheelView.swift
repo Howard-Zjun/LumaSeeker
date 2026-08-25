@@ -55,7 +55,7 @@ final class ColorWheelView: UIView {
     }()
 
     private lazy var brightnessSliderView = ColorValueSliderView(
-        title: "亮度",
+        title: NSLocalizedString("colorAdjustment.brightness", comment: "Brightness slider title"),
         minimumValue: 0,
         maximumValue: 1,
         value: 1,

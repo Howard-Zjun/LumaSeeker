@@ -19,7 +19,7 @@ final class ImageAnalysisView: UIView {
 
     private lazy var descriptionLabel: UILabel = {
         let label = UILabel()
-        label.text = "选择一张照片，汇总查看主要色系。"
+        label.text = NSLocalizedString("imageAnalysis.description", comment: "Image analysis screen description")
         label.font = .preferredFont(forTextStyle: .body)
         label.textColor = .detailTextColor
         label.numberOfLines = 0
@@ -36,12 +36,12 @@ final class ImageAnalysisView: UIView {
     }()
 
     private lazy var importPhotoButton = makeImportButton(
-        title: "照片导入",
+        title: NSLocalizedString("imageAnalysis.importPhoto", comment: "Import photo button"),
         imageName: "photo.on.rectangle",
         backgroundImageName: "Photo Import"
     )
     private lazy var capturePhotoButton = makeImportButton(
-        title: "拍摄导入",
+        title: NSLocalizedString("imageAnalysis.capturePhoto", comment: "Capture photo button"),
         imageName: "camera",
         backgroundImageName: "Camera Import"
     )
@@ -72,8 +72,8 @@ final class ImageAnalysisView: UIView {
         return stackView
     }()
 
-    private lazy var selectedColorSectionView = makeSection(title: "选中色块", content: selectedColorContentView)
-    private lazy var mainColorsSectionView = makeSection(title: "主要色系", content: mainColorsStackView)
+    private lazy var selectedColorSectionView = makeSection(title: NSLocalizedString("imageAnalysis.selectedColor", comment: "Selected color section title"), content: selectedColorContentView)
+    private lazy var mainColorsSectionView = makeSection(title: NSLocalizedString("imageAnalysis.mainColors", comment: "Main colors section title"), content: mainColorsStackView)
 
     private lazy var mainColorsStackView = makeColorStackView()
     private lazy var selectedColorSwatchView = makeSelectedColorSwatchView()
@@ -97,7 +97,7 @@ final class ImageAnalysisView: UIView {
     }()
 
     private lazy var editSelectedColorButton: UIButton = {
-        let button = makeActionButton(title: "编辑")
+        let button = makeActionButton(title: NSLocalizedString("common.edit", comment: "Edit button"))
         button.isHidden = true
         return button
     }()
@@ -116,14 +116,14 @@ final class ImageAnalysisView: UIView {
 
     private lazy var floatingImportMenuButton: UIButton = {
         let button = UIButton(type: .system)
-        button.setTitle("导入", for: .normal)
+        button.setTitle(NSLocalizedString("common.import", comment: "Import button"), for: .normal)
         button.setTitleColor(.label, for: .normal)
         button.titleLabel?.font = .preferredFont(forTextStyle: .subheadline)
         return button
     }()
 
-    private lazy var floatingImportPhotoButton = makeFloatingImportButton(title: "照片导入", imageName: "photo.on.rectangle")
-    private lazy var floatingCapturePhotoButton = makeFloatingImportButton(title: "拍摄导入", imageName: "camera")
+    private lazy var floatingImportPhotoButton = makeFloatingImportButton(title: NSLocalizedString("imageAnalysis.importPhoto", comment: "Import photo button"), imageName: "photo.on.rectangle")
+    private lazy var floatingCapturePhotoButton = makeFloatingImportButton(title: NSLocalizedString("imageAnalysis.capturePhoto", comment: "Capture photo button"), imageName: "camera")
 
     private lazy var floatingImportOptionsStackView: UIStackView = {
         let stackView = UIStackView(arrangedSubviews: [floatingImportPhotoButton, floatingCapturePhotoButton])
@@ -153,7 +153,7 @@ final class ImageAnalysisView: UIView {
     }
 
     func displayAnalyzing() {
-        statusLabel.text = "正在分析照片…"
+        statusLabel.text = NSLocalizedString("imageAnalysis.analyzing", comment: "Photo analysis progress")
     }
 
     func displayResult(_ result: ImageAnalysisViewModel.ImageAnalysisResult) {
@@ -163,7 +163,7 @@ final class ImageAnalysisView: UIView {
     }
 
     func displayFailure() {
-        statusLabel.text = "无法分析这张照片，请重新选择。"
+        statusLabel.text = NSLocalizedString("imageAnalysis.analysisFailure", comment: "Photo analysis failure")
     }
 
     func displaySelectedColor(_ color: ColorValue) {

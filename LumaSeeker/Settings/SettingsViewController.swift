@@ -21,13 +21,13 @@ final class SettingsViewController: UIViewController {
         var title: String {
             switch self {
             case .privacyPolicy:
-                "隐私协议"
+                NSLocalizedString("settings.privacyPolicy", comment: "Privacy policy setting")
             case .termsOfUse:
-                "用户协议"
+                NSLocalizedString("settings.termsOfUse", comment: "Terms of use setting")
             case .version:
-                "版本"
+                NSLocalizedString("settings.version", comment: "App version setting")
             case .feedback:
-                "反馈与建议"
+                NSLocalizedString("settings.feedback", comment: "Feedback setting")
             }
         }
     }
@@ -57,7 +57,7 @@ private extension SettingsViewController {
 
     func configureView() {
         view.backgroundColor = .mainBackground
-        navigationItem.title = "设置"
+        navigationItem.title = NSLocalizedString("settings.title", comment: "Settings screen title")
     }
 
     func configureHierarchy() {
@@ -78,11 +78,11 @@ private extension SettingsViewController {
 
     func showFeedbackEmail() {
         let alert = UIAlertController(
-            title: "反馈与建议",
+            title: NSLocalizedString("settings.feedback", comment: "Feedback alert title"),
             message: feedbackEmail,
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "知道了", style: .default))
+        alert.addAction(UIAlertAction(title: NSLocalizedString("common.ok", comment: "Confirmation button"), style: .default))
         present(alert, animated: true)
     }
 }

@@ -17,9 +17,9 @@ enum WebDocumentType {
     var title: String {
         switch self {
         case .privacyPolicy:
-            "隐私政策"
+            NSLocalizedString("web.privacyPolicy", comment: "Privacy policy page title")
         case .termsOfUse:
-            "用户协议"
+            NSLocalizedString("web.termsOfUse", comment: "Terms of use page title")
         case .custom(let title):
             title
         }
@@ -49,7 +49,7 @@ final class WebViewController: UIViewController {
     private lazy var errorLabel: UILabel = {
         let label = UILabel()
         label.font = .preferredFont(forTextStyle: .body)
-        label.text = "页面加载失败，请检查网络后重试。"
+        label.text = NSLocalizedString("web.loadFailure", comment: "Web page load failure message")
         label.textColor = .secondaryLabel
         label.textAlignment = .center
         label.numberOfLines = 0
@@ -58,7 +58,7 @@ final class WebViewController: UIViewController {
 
     private lazy var refreshButton: UIButton = {
         var configuration = UIButton.Configuration.filled()
-        configuration.title = "刷新"
+        configuration.title = NSLocalizedString("common.refresh", comment: "Refresh button")
         configuration.baseBackgroundColor = .systemBlue
         configuration.baseForegroundColor = .white
         configuration.cornerStyle = .capsule
@@ -106,7 +106,7 @@ private extension WebViewController {
             target: self,
             action: #selector(backButtonTapped)
         )
-        navigationItem.leftBarButtonItem?.accessibilityLabel = "返回"
+        navigationItem.leftBarButtonItem?.accessibilityLabel = NSLocalizedString("common.back", comment: "Back button accessibility label")
     }
 
     func setupView() {
