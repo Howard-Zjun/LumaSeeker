@@ -1,6 +1,0 @@
-framework module Pods_LightChaser {
-  umbrella header "Pods-LightChaser-umbrella.h"
-
-  export *
-  module * { export * }
-}

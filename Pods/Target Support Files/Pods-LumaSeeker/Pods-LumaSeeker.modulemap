@@ -1,0 +1,6 @@
+framework module Pods_LumaSeeker {
+  umbrella header "Pods-LumaSeeker-umbrella.h"
+
+  export *
+  module * { export * }
+}

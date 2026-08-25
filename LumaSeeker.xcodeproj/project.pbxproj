@@ -39,10 +39,10 @@
 		399B0618303A0899000DC210 /* UIImage+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B0617303A0899000DC210 /* UIImage+Extension.swift */; };
 		399B061A303A0E2F000DC210 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B0619303A0E2F000DC210 /* UIView+Extension.swift */; };
 		39BFDB97303C9419002C3838 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39BFDB96303C9419002C3838 /* SceneDelegate.swift */; };
+		4A642C7027E1465479D6576C /* Pods_LumaSeeker.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DACEE50339F4EB45C8006B2B /* Pods_LumaSeeker.framework */; };
 		A11900011900000000000001 /* ImageColorPickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11900021900000000000002 /* ImageColorPickerViewController.swift */; };
 		A11900031900000000000003 /* ImageColorPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11900041900000000000004 /* ImageColorPickerView.swift */; };
 		A11900051900000000000005 /* ImageColorPickerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11900061900000000000006 /* ImageColorPickerViewModel.swift */; };
-		B6FDFBF6661F8AAD87D58FE1 /* Pods_LightChaser.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -81,11 +81,13 @@
 		399B0619303A0E2F000DC210 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		39BFDB96303C9419002C3838 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.release.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.release.xcconfig"; sourceTree = "<group>"; };
-		A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LightChaser.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		47C929E4648CEFC3877AC197 /* Pods-LumaSeeker.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LumaSeeker.debug.xcconfig"; path = "Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker.debug.xcconfig"; sourceTree = "<group>"; };
 		A11900021900000000000002 /* ImageColorPickerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageColorPickerViewController.swift; sourceTree = "<group>"; };
 		A11900041900000000000004 /* ImageColorPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageColorPickerView.swift; sourceTree = "<group>"; };
 		A11900061900000000000006 /* ImageColorPickerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageColorPickerViewModel.swift; sourceTree = "<group>"; };
 		ABEDFF5F015EC15AB404A3DC /* Pods-LightChaser.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.debug.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.debug.xcconfig"; sourceTree = "<group>"; };
+		DACEE50339F4EB45C8006B2B /* Pods_LumaSeeker.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LumaSeeker.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED60E964A2B61627995C7C09 /* Pods-LumaSeeker.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LumaSeeker.release.xcconfig"; path = "Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -93,7 +95,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B6FDFBF6661F8AAD87D58FE1 /* Pods_LightChaser.framework in Frameworks */,
+				4A642C7027E1465479D6576C /* Pods_LumaSeeker.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -222,6 +224,8 @@
 			children = (
 				ABEDFF5F015EC15AB404A3DC /* Pods-LightChaser.debug.xcconfig */,
 				3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */,
+				47C929E4648CEFC3877AC197 /* Pods-LumaSeeker.debug.xcconfig */,
+				ED60E964A2B61627995C7C09 /* Pods-LumaSeeker.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -229,7 +233,7 @@
 		A1005BA82E3A25651463A760 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				A07EDC6EF6FD3FB7902C76CB /* Pods_LightChaser.framework */,
+				DACEE50339F4EB45C8006B2B /* Pods_LumaSeeker.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -312,19 +316,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-LightChaser/Pods-LightChaser-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-LightChaser/Pods-LightChaser-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-LightChaser/Pods-LightChaser-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		E481F51BFC3DD5E22BE7C45F /* [CP] Check Pods Manifest.lock */ = {
@@ -342,7 +342,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-LightChaser-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-LumaSeeker-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -406,7 +406,7 @@
 /* Begin XCBuildConfiguration section */
 		390B17DC302B324700B7136F /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = ABEDFF5F015EC15AB404A3DC /* Pods-LightChaser.debug.xcconfig */;
+			baseConfigurationReference = 47C929E4648CEFC3877AC197 /* Pods-LumaSeeker.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -443,7 +443,7 @@
 		};
 		390B17DD302B324700B7136F /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */;
+			baseConfigurationReference = ED60E964A2B61627995C7C09 /* Pods-LumaSeeker.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;

@@ -98,6 +98,7 @@
 		47CCFC28C40CC485183FFC3ACDE645D7 /* Using.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD893277CCA224015CAF00AAEDE00966 /* Using.swift */; };
 		4849027D59ABA7954660ED95CAB5F76A /* Range.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66580A03CDA2409BC8EFDCAE8F78E71F /* Range.swift */; };
 		48517DB2F7B4412950264856066BDC60 /* ShareReplayScope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4221C4FAB1C15B3D7EEDAB1B16E569A3 /* ShareReplayScope.swift */; };
+		49FDD2034D0A80B50238ED671DCF565B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
 		4B425F288FB872C6BE3315AE98BAE274 /* Disposables.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6EA5BB938F6B1C9E14C900681425F43 /* Disposables.swift */; };
 		4CFE1C0BF7FD332B810E42D2DA299F5F /* RxScrollViewDelegateProxy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22E8AB5D1AC4B93521677D1F805C8B1 /* RxScrollViewDelegateProxy.swift */; };
 		4DA8C358A666CA3352780CBB1D351A48 /* UISearchBar+Rx.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE5EDA65836BDEDFD8BAA1128E6C2FCB /* UISearchBar+Rx.swift */; };
@@ -150,7 +151,6 @@
 		6E98A042EB988DD10FC9FE33CA89DAC5 /* ScheduledItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ACE47FAA7B78B9677153C91AAE472F1 /* ScheduledItem.swift */; };
 		6ED1884ABC582008C2568402646A4C2E /* Merge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16B845E6B9FC2D9DF97400B82994E3DA /* Merge.swift */; };
 		6F3166D3442003BDDDFEE2E517F16BAE /* Scan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 394D955751C9B00EC919ED5A282207A3 /* Scan.swift */; };
-		71EC3DE970FF1279949D2DC656A61CAE /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
 		722679A517A32297ECC485024BE15058 /* LockOwnerType.swift in Sources */ = {isa = PBXBuildFile; fileRef = E75C9BE579B390592FC0C16A64127ED2 /* LockOwnerType.swift */; };
 		739EEE88268CBF09C7360F27E91E6AAE /* AtomicInt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A14237FA73FA917C97A24C55E435D29 /* AtomicInt.swift */; };
 		743D34D0DFEA436F0807159B76CAF039 /* RxCocoa.h in Headers */ = {isa = PBXBuildFile; fileRef = B3BDD25B3444E1BF1889F9A30E82C3C5 /* RxCocoa.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -161,7 +161,6 @@
 		7835057D36DA67BEE422DC82F5598510 /* RxCocoaRuntime.h in Headers */ = {isa = PBXBuildFile; fileRef = 1900110A67B672F25A81526D843E4A72 /* RxCocoaRuntime.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		78F5E64B3AA5CB7FEA89C94B49BF4EC9 /* Zip+arity.swift in Sources */ = {isa = PBXBuildFile; fileRef = F53F1C1A907459C1F4E637F59024CD9B /* Zip+arity.swift */; };
 		794B5464734B2EBECC30F8D29E476111 /* Enumerated.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E15A97366EDDE5706602C868106171E /* Enumerated.swift */; };
-		79514A725581C07A393ADA20CDBF56C3 /* Pods-LightChaser-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 98B341BBAE99D9DB226CA070559E6296 /* Pods-LightChaser-dummy.m */; };
 		7A785E29F104EFF95D94980A37FD6AF2 /* ReplaySubject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23BD861237DBF60C944F3FEDF44F3E6A /* ReplaySubject.swift */; };
 		7AF516B98D45391B909D507D0244104C /* ConstraintDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 647B1BDFDFFD109E96C6AE4D91A76EFA /* ConstraintDescription.swift */; };
 		7B02F11607469A3D3728780A829138C4 /* _RX.m in Sources */ = {isa = PBXBuildFile; fileRef = 9D06ABBD68F53A3C95346F064CF836FD /* _RX.m */; };
@@ -171,6 +170,7 @@
 		7D76C5A4BE2360D06B9E3652DA94B346 /* Infallible+Bind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33E1D7DD5AEE333C48CA556520F953C9 /* Infallible+Bind.swift */; };
 		7DDE96934D1CA5D63D7698C9E92E2D39 /* Decode.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC9ABBD25E268552558E01E13A2EE7A /* Decode.swift */; };
 		7E3AF0D11B1FA07DD372CEB52A963359 /* SwiftSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D390BD73EA9502B84F6AA304D3B324 /* SwiftSupport.swift */; };
+		7E457899939E94615C7B6D731011887D /* Pods-LumaSeeker-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = F030043CAFC81DAE5F7DC398AE5FFA57 /* Pods-LumaSeeker-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		7E64083176CD2F7AE44BC9F72C31B0D6 /* Observable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 069D33219CC5D56D7A9CCB65930B751F /* Observable.swift */; };
 		7ECBAF7FA4FA7C6D82BE38F135514996 /* ControlProperty.swift in Sources */ = {isa = PBXBuildFile; fileRef = D76EE4A019B9283DF1A14CB045837FCA /* ControlProperty.swift */; };
 		7F4639B8E649A55D4EB3476EFE5FECA8 /* SubscribeOn.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8BF0F9762F23CD23CA48DFE6F81BAAA /* SubscribeOn.swift */; };
@@ -232,7 +232,6 @@
 		A2AA661D1CF7B136745EE30A98F86A09 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 9F4B89DADA340E30C09D521ED6D7FB07 /* PrivacyInfo.xcprivacy */; };
 		A2FE52CC66063BA5884AB6DCC18D7BB5 /* Infallible+CombineLatest+Collection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52A21C21E2C8514004E6E83306E2A1A0 /* Infallible+CombineLatest+Collection.swift */; };
 		A4BB7F528E926BFE40832C13FEF9A76C /* ElementAt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5909FFFC6566F553A16E6CD7C65AEE01 /* ElementAt.swift */; };
-		A659DE1B7DF7A55A4CC6375570917801 /* Pods-LightChaser-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 81BE18367590AB9A928268E168A5D291 /* Pods-LightChaser-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A7C00D04670F2BBEAF8B187F70201AA6 /* Create.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD64F1F2A5744280FCDFE9C3C5C78A6A /* Create.swift */; };
 		A9148F1A43900CC2F92709355079A30F /* Driver+Subscription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 192B61DDB1D59AAEF55D1CEFB1329BE1 /* Driver+Subscription.swift */; };
 		A9D6AC5FE57F5C6AB6279D58F13EFDDA /* RetryWhen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247FA64A420BC189EC8BB3D841BED191 /* RetryWhen.swift */; };
@@ -316,6 +315,7 @@
 		D4BF83EF610BDEB3F15D095D94A44D7D /* Bag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9405426D69DAC5E642907A60CDC0F8 /* Bag.swift */; };
 		D4F5C37FC3D64648FEC360903AF1FDF4 /* RxCocoa.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DDD3E32844B42F4F4F2D1744CDF9AAE /* RxCocoa.swift */; };
 		D57CAC35CDC3B70B3F9F0DA7326D96FA /* InvocableScheduledItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C874F07113AE3AB05B5119990A52F52 /* InvocableScheduledItem.swift */; };
+		D85A1D60941703323FDA739A7036012E /* Pods-LumaSeeker-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 6B226F603D97E35DC7327C24B4E9F4FA /* Pods-LumaSeeker-dummy.m */; };
 		D8B6536224C8DEE6080C2602F81F789C /* String+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 457A0E106D982CE4B59336A3F3EA0B1E /* String+Extension.swift */; };
 		D8E9D3FB6A4706C0249541CB6FC31F75 /* VirtualTimeScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDDDA1A534BBF8C7AAAFBD6E15A028E6 /* VirtualTimeScheduler.swift */; };
 		DAEC2E2F152FAB589719CC460085DB00 /* RxPickerViewDataSourceProxy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49D398888E4CEE7BECFB1472E307043B /* RxPickerViewDataSourceProxy.swift */; };
@@ -377,33 +377,26 @@
 			remoteGlobalIDString = 39101A2B1096DFB129FCDE5490875054;
 			remoteInfo = "RxRelay-RxRelay_Privacy";
 		};
-		39EB52C1762097253D6610C0C80B0262 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 7AD0C6DCDC9CEC8A3C7C10C7FEE07BE6;
-			remoteInfo = RxCocoa;
-		};
-		3F59EE2E0740F97B2D098731198D6E91 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 19622742EBA51E823D6DAE3F8CDBFAD4;
-			remoteInfo = SnapKit;
-		};
-		4D5BE0D2F92F362FDE4ABDB259323DAE /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 4622BFEF3DC16E8BD15EEFC30D4D0084;
-			remoteInfo = RxRelay;
-		};
 		609A01AAF7E6884366D0DA3FECAF930B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 11779BD43CF8155A53E2C00B1566A19F;
 			remoteInfo = "RxSwift-RxSwift_Privacy";
+		};
+		7B3F7E70F0DD641DA95CDF01858DC531 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7AD0C6DCDC9CEC8A3C7C10C7FEE07BE6;
+			remoteInfo = RxCocoa;
+		};
+		7E25A1A467C784A279C0443A39C1F447 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4622BFEF3DC16E8BD15EEFC30D4D0084;
+			remoteInfo = RxRelay;
 		};
 		83CE8B455FCA3D6383C3D6E25307D112 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -426,19 +419,19 @@
 			remoteGlobalIDString = 4622BFEF3DC16E8BD15EEFC30D4D0084;
 			remoteInfo = RxRelay;
 		};
-		DBABEFBAD162A2EE388C6889A502D424 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 87A2F70BECF0B43B705EF24FE5D9E199;
-			remoteInfo = MyBaseExtension;
-		};
-		DCEAFF6EBCB12F395E1B94864C43E6A4 /* PBXContainerItemProxy */ = {
+		ACBE64DB69CFCE2229F417E836A36689 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = EA9EA43B3B503823EE36C60D9C8A865F;
 			remoteInfo = RxSwift;
+		};
+		B07AE17E3045CFAD594BC44390033BFB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 87A2F70BECF0B43B705EF24FE5D9E199;
+			remoteInfo = MyBaseExtension;
 		};
 		E44F090B61B5C86C29E9BF1FA7000622 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -453,6 +446,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 8A8DB685241263AFDF5E6B20FE67B93A;
 			remoteInfo = "SnapKit-SnapKit_Privacy";
+		};
+		EF2CE4BB0A24892388180FE8CF9669B5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 19622742EBA51E823D6DAE3F8CDBFAD4;
+			remoteInfo = SnapKit;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -471,10 +471,12 @@
 		05D5534857754C7AC070F21FC34829D2 /* ObservableConvertibleType+Infallible.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ObservableConvertibleType+Infallible.swift"; path = "RxSwift/Traits/Infallible/ObservableConvertibleType+Infallible.swift"; sourceTree = "<group>"; };
 		05FBEEBCCDD022C6A839E35CAC42EB44 /* ResourceBundle-SnapKit_Privacy-SnapKit-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "ResourceBundle-SnapKit_Privacy-SnapKit-Info.plist"; sourceTree = "<group>"; };
 		069D33219CC5D56D7A9CCB65930B751F /* Observable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Observable.swift; path = RxSwift/Observable.swift; sourceTree = "<group>"; };
+		06D5FF5A0350059EF41B4E5AEA0DF042 /* Pods-LumaSeeker */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-LumaSeeker"; path = Pods_LumaSeeker.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		088A3127B5807673EAF3429A1BD3B312 /* UIApplication+Rx.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UIApplication+Rx.swift"; path = "RxCocoa/iOS/UIApplication+Rx.swift"; sourceTree = "<group>"; };
 		0898CFA53B59B2CA5EFD52C6DD424126 /* First.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = First.swift; path = RxSwift/Observables/First.swift; sourceTree = "<group>"; };
 		08D30427ABC60C7E38414FEF55399A2C /* ToArray.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ToArray.swift; path = RxSwift/Observables/ToArray.swift; sourceTree = "<group>"; };
 		0B06FE4EB869890001614655A886414E /* RxRelay-RxRelay_Privacy */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; name = "RxRelay-RxRelay_Privacy"; path = RxRelay_Privacy.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		0D062F5A42A8B52F5B7497D88854542A /* Pods-LumaSeeker.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-LumaSeeker.debug.xcconfig"; sourceTree = "<group>"; };
 		0E15A97366EDDE5706602C868106171E /* Enumerated.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Enumerated.swift; path = RxSwift/Observables/Enumerated.swift; sourceTree = "<group>"; };
 		0FF981B49FCCBB74F9131E3034FD45D7 /* ConstraintMakerExtendable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintMakerExtendable.swift; path = Sources/ConstraintMakerExtendable.swift; sourceTree = "<group>"; };
 		104A86CCCAFF915BCC9286050DAA4E01 /* PublishSubject.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PublishSubject.swift; path = RxSwift/Subjects/PublishSubject.swift; sourceTree = "<group>"; };
@@ -495,6 +497,7 @@
 		18731AF1E8229EEA3D8CDF4184446AC2 /* MyBaseExtension */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = MyBaseExtension; path = MyBaseExtension.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		1900110A67B672F25A81526D843E4A72 /* RxCocoaRuntime.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = RxCocoaRuntime.h; path = RxCocoa/Runtime/include/RxCocoaRuntime.h; sourceTree = "<group>"; };
 		192B61DDB1D59AAEF55D1CEFB1329BE1 /* Driver+Subscription.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Driver+Subscription.swift"; path = "RxCocoa/Traits/Driver/Driver+Subscription.swift"; sourceTree = "<group>"; };
+		19983634CDA4335D4E68CFB2E9FA2191 /* Pods-LumaSeeker-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-LumaSeeker-acknowledgements.plist"; sourceTree = "<group>"; };
 		19B16AE029138903808B02F97200D61F /* PriorityQueue.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PriorityQueue.swift; path = Platform/DataStructures/PriorityQueue.swift; sourceTree = "<group>"; };
 		1AFE883CA46A22C433BE1170CD563EBB /* SubjectType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SubjectType.swift; path = RxSwift/Subjects/SubjectType.swift; sourceTree = "<group>"; };
 		1B69D11715117FA88396F070C962CBBA /* SerialDispatchQueueScheduler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SerialDispatchQueueScheduler.swift; path = RxSwift/Schedulers/SerialDispatchQueueScheduler.swift; sourceTree = "<group>"; };
@@ -511,7 +514,6 @@
 		20E62645CCF19C51467553CCD3E0246B /* ObservableConvertibleType+SharedSequence.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ObservableConvertibleType+SharedSequence.swift"; path = "RxCocoa/Traits/SharedSequence/ObservableConvertibleType+SharedSequence.swift"; sourceTree = "<group>"; };
 		216C13368123ACD2328DB0829DE3FC51 /* ConstraintRelation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintRelation.swift; path = Sources/ConstraintRelation.swift; sourceTree = "<group>"; };
 		21EADE9B7A94268F9A418B39EE1D54A8 /* RxRelay-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "RxRelay-Info.plist"; sourceTree = "<group>"; };
-		22520D1210F7B669224A30E94A61DDC6 /* Pods-LightChaser-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-LightChaser-acknowledgements.markdown"; sourceTree = "<group>"; };
 		23BD861237DBF60C944F3FEDF44F3E6A /* ReplaySubject.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ReplaySubject.swift; path = RxSwift/Subjects/ReplaySubject.swift; sourceTree = "<group>"; };
 		2457A2B6BE685EF3574766DC720AEECF /* RxRelay.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = RxRelay.modulemap; sourceTree = "<group>"; };
 		247FA64A420BC189EC8BB3D841BED191 /* RetryWhen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RetryWhen.swift; path = RxSwift/Observables/RetryWhen.swift; sourceTree = "<group>"; };
@@ -531,7 +533,6 @@
 		2C5E0A41B637C4C12F197CD429BFE41A /* _RXDelegateProxy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = _RXDelegateProxy.m; path = RxCocoa/Runtime/_RXDelegateProxy.m; sourceTree = "<group>"; };
 		2D9405426D69DAC5E642907A60CDC0F8 /* Bag.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Bag.swift; path = Platform/DataStructures/Bag.swift; sourceTree = "<group>"; };
 		2E1BC61CDFA89B85E78481E1171F9183 /* SharedSequence+Operators+arity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "SharedSequence+Operators+arity.swift"; path = "RxCocoa/Traits/SharedSequence/SharedSequence+Operators+arity.swift"; sourceTree = "<group>"; };
-		2E750ACEEDFBAD12AAD3C9CC25522CD5 /* Pods-LightChaser.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-LightChaser.debug.xcconfig"; sourceTree = "<group>"; };
 		2F2445C4493E04CFA0BD888ED3A9DB36 /* TakeWithPredicate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TakeWithPredicate.swift; path = RxSwift/Observables/TakeWithPredicate.swift; sourceTree = "<group>"; };
 		318705CADFFD0DA9BC1161C0A6C2436A /* RecursiveScheduler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RecursiveScheduler.swift; path = RxSwift/Schedulers/RecursiveScheduler.swift; sourceTree = "<group>"; };
 		33453E9626D55CB16C9EF026355DD925 /* ConstraintLayoutGuide+Extensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ConstraintLayoutGuide+Extensions.swift"; path = "Sources/ConstraintLayoutGuide+Extensions.swift"; sourceTree = "<group>"; };
@@ -545,7 +546,6 @@
 		3985954BD88B550D82E41764182C5EE1 /* UITabBarController+Rx.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UITabBarController+Rx.swift"; path = "RxCocoa/iOS/UITabBarController+Rx.swift"; sourceTree = "<group>"; };
 		3B54179481E387F07A501ADDA99EE1E5 /* Buffer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Buffer.swift; path = RxSwift/Observables/Buffer.swift; sourceTree = "<group>"; };
 		3C43DFB436B0317597129B7774EAB9D8 /* UITableView+Rx.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UITableView+Rx.swift"; path = "RxCocoa/iOS/UITableView+Rx.swift"; sourceTree = "<group>"; };
-		3C78011798883322292BF16EA77D78EE /* Pods-LightChaser-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-LightChaser-Info.plist"; sourceTree = "<group>"; };
 		3C9A4A81BABA501FA9157555ED51EBA1 /* InfiniteSequence.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InfiniteSequence.swift; path = Platform/DataStructures/InfiniteSequence.swift; sourceTree = "<group>"; };
 		3CB762105117CEE1C8EDC54801C4F453 /* RxCocoa.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = RxCocoa.modulemap; sourceTree = "<group>"; };
 		3E11FC6FA7FE2718CC38E2FCA55E3B0D /* KVORepresentable+CoreGraphics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "KVORepresentable+CoreGraphics.swift"; path = "RxCocoa/Foundation/KVORepresentable+CoreGraphics.swift"; sourceTree = "<group>"; };
@@ -571,6 +571,7 @@
 		4A14237FA73FA917C97A24C55E435D29 /* AtomicInt.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AtomicInt.swift; path = Platform/AtomicInt.swift; sourceTree = "<group>"; };
 		4ACDF38C888258D1D889F6FDFF7975E4 /* Date+Dispatch.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Date+Dispatch.swift"; path = "RxSwift/Date+Dispatch.swift"; sourceTree = "<group>"; };
 		4B68D3A7A8932435E204FB63FBD88375 /* Constraint.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Constraint.swift; path = Sources/Constraint.swift; sourceTree = "<group>"; };
+		4B9D88FAB6B356BFF0F6720DAAB13DA5 /* Pods-LumaSeeker-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-LumaSeeker-Info.plist"; sourceTree = "<group>"; };
 		4D332B928AC31BEF3C7F50786A5AF652 /* RxRelay.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = RxRelay.debug.xcconfig; sourceTree = "<group>"; };
 		4DA637803B70A2EFD3527555194BBDBD /* RxSearchBarDelegateProxy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RxSearchBarDelegateProxy.swift; path = RxCocoa/iOS/Proxies/RxSearchBarDelegateProxy.swift; sourceTree = "<group>"; };
 		4DD19CCB9A1DFB6C2E9178AC369528C2 /* CompositeDisposable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CompositeDisposable.swift; path = RxSwift/Disposables/CompositeDisposable.swift; sourceTree = "<group>"; };
@@ -622,6 +623,7 @@
 		686BE16E2D23E2BABCFF8FC008BA81E0 /* InvocableType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InvocableType.swift; path = RxSwift/Schedulers/Internal/InvocableType.swift; sourceTree = "<group>"; };
 		69D4CCBF4E948D679E5C12A5F7AB9901 /* SwitchIfEmpty.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SwitchIfEmpty.swift; path = RxSwift/Observables/SwitchIfEmpty.swift; sourceTree = "<group>"; };
 		69E1046654A6441731429E5AB19C0C99 /* PrimitiveSequence+Zip+arity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "PrimitiveSequence+Zip+arity.swift"; path = "RxSwift/Traits/PrimitiveSequence/PrimitiveSequence+Zip+arity.swift"; sourceTree = "<group>"; };
+		6B226F603D97E35DC7327C24B4E9F4FA /* Pods-LumaSeeker-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-LumaSeeker-dummy.m"; sourceTree = "<group>"; };
 		6C147728DD134C4CD9695F59E2EFD32B /* RxSwift.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = RxSwift.release.xcconfig; sourceTree = "<group>"; };
 		6C615EC99B0533A5CF457A959DDEF303 /* ControlEvent+Driver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ControlEvent+Driver.swift"; path = "RxCocoa/Traits/Driver/ControlEvent+Driver.swift"; sourceTree = "<group>"; };
 		6D79697328F411D00C6BEE656E0B13C3 /* Repeat.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Repeat.swift; path = RxSwift/Observables/Repeat.swift; sourceTree = "<group>"; };
@@ -651,13 +653,12 @@
 		7CF32C016E00B67A84509F517BAA0AE0 /* UITextView+Rx.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UITextView+Rx.swift"; path = "RxCocoa/iOS/UITextView+Rx.swift"; sourceTree = "<group>"; };
 		7DD6EC443CC0390DC7BA6B726027FB74 /* RxNavigationControllerDelegateProxy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RxNavigationControllerDelegateProxy.swift; path = RxCocoa/iOS/Proxies/RxNavigationControllerDelegateProxy.swift; sourceTree = "<group>"; };
 		7E99FBAC04A43DC954CBDFBCD1184C4B /* DelaySubscription.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DelaySubscription.swift; path = RxSwift/Observables/DelaySubscription.swift; sourceTree = "<group>"; };
-		7ED035A4C6CFFB405E133A12A7119F3E /* Pods-LightChaser */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-LightChaser"; path = Pods_LightChaser.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		7F3D10437BA64C7CEFFFBD9488FB797B /* Filter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Filter.swift; path = RxSwift/Observables/Filter.swift; sourceTree = "<group>"; };
 		7FA04FE4A173A38880823F028F441293 /* WithUnretained.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WithUnretained.swift; path = RxSwift/Observables/WithUnretained.swift; sourceTree = "<group>"; };
 		804C27ACE7FC2018DE09D2D163170BB8 /* SchedulerType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SchedulerType.swift; path = RxSwift/SchedulerType.swift; sourceTree = "<group>"; };
 		809C5FAB588354C9BA37DC3EAB8CB45C /* RxSwift */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = RxSwift; path = RxSwift.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		81529E24A2693F66E84B0B3AD873DBBD /* ControlEvent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ControlEvent.swift; path = RxCocoa/Traits/ControlEvent.swift; sourceTree = "<group>"; };
-		81BE18367590AB9A928268E168A5D291 /* Pods-LightChaser-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-LightChaser-umbrella.h"; sourceTree = "<group>"; };
+		8241760BB6E420E81FDB63306D9703C2 /* Pods-LumaSeeker.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-LumaSeeker.modulemap"; sourceTree = "<group>"; };
 		82479744FA714220E456CE3BE7350A54 /* Utils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Utils.swift; path = RxRelay/Utils.swift; sourceTree = "<group>"; };
 		82E004B4A81AEC0C5BB1FFBECE08EFEC /* ConstraintDirectionalInsetTarget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintDirectionalInsetTarget.swift; path = Sources/ConstraintDirectionalInsetTarget.swift; sourceTree = "<group>"; };
 		83076681385F194F40B3364A75763F88 /* DefaultIfEmpty.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DefaultIfEmpty.swift; path = RxSwift/Observables/DefaultIfEmpty.swift; sourceTree = "<group>"; };
@@ -686,7 +687,6 @@
 		96FEED5380E73A29367953D69BEE2B2E /* BehaviorRelay+Driver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "BehaviorRelay+Driver.swift"; path = "RxCocoa/Traits/Driver/BehaviorRelay+Driver.swift"; sourceTree = "<group>"; };
 		979486118B3E90C08386079D57962701 /* SnapKit */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = SnapKit; path = SnapKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		97DD3BD76E7741370C4B0F8308D25659 /* PriorityQueue.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PriorityQueue.swift; path = Platform/DataStructures/PriorityQueue.swift; sourceTree = "<group>"; };
-		98B341BBAE99D9DB226CA070559E6296 /* Pods-LightChaser-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-LightChaser-dummy.m"; sourceTree = "<group>"; };
 		996A3D86745AC6BF78392082F974BE7C /* Debug.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Debug.swift; path = RxSwift/Observables/Debug.swift; sourceTree = "<group>"; };
 		99AF419EA60067574D54F219943246E5 /* RxCollectionViewDataSourceProxy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RxCollectionViewDataSourceProxy.swift; path = RxCocoa/iOS/Proxies/RxCollectionViewDataSourceProxy.swift; sourceTree = "<group>"; };
 		9A3F06BEBBF0B3E30F8B802811747ECC /* RxCocoa-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "RxCocoa-prefix.pch"; sourceTree = "<group>"; };
@@ -717,7 +717,6 @@
 		A3E2FB3531AD10ADE7B6521E623EBEF2 /* RxTableViewDataSourcePrefetchingProxy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RxTableViewDataSourcePrefetchingProxy.swift; path = RxCocoa/iOS/Proxies/RxTableViewDataSourcePrefetchingProxy.swift; sourceTree = "<group>"; };
 		A50CF5340E5F74535772FFF87780CAF9 /* MyBaseExtension.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = MyBaseExtension.h; path = MyBaseExtension/MyBaseExtension.h; sourceTree = "<group>"; };
 		A615D1733908128303AC2C1643B0F5CB /* ConstraintMakerPrioritizable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintMakerPrioritizable.swift; path = Sources/ConstraintMakerPrioritizable.swift; sourceTree = "<group>"; };
-		A74907B3F01E234EFF0393BE6C0659BB /* Pods-LightChaser-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-LightChaser-acknowledgements.plist"; sourceTree = "<group>"; };
 		A7A4B146855255E44BA1373BE941DD5F /* UIButton+Rx.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UIButton+Rx.swift"; path = "RxCocoa/iOS/UIButton+Rx.swift"; sourceTree = "<group>"; };
 		A83C5A5BF290F27319DE55EDAB7511E9 /* PublishRelay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PublishRelay.swift; path = RxRelay/PublishRelay.swift; sourceTree = "<group>"; };
 		A8A272DB7036AC70C29FAC239FA7D8C9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Sources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -733,6 +732,7 @@
 		B0DCA0A6D076FBFB823F39346CAD1AAD /* MyBaseExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = MyBaseExtension.release.xcconfig; sourceTree = "<group>"; };
 		B19321033EC2EF5B52440E34929FEE9B /* RxTableViewDataSourceType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RxTableViewDataSourceType.swift; path = RxCocoa/iOS/Protocols/RxTableViewDataSourceType.swift; sourceTree = "<group>"; };
 		B1CC2AFCBAA778C9304EDBE82FCD861F /* UIStepper+Rx.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UIStepper+Rx.swift"; path = "RxCocoa/iOS/UIStepper+Rx.swift"; sourceTree = "<group>"; };
+		B2EA9009CA4A5A7F21D2DBEB727768E7 /* Pods-LumaSeeker.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-LumaSeeker.release.xcconfig"; sourceTree = "<group>"; };
 		B33CA32573380591DE40F1521DD3D6D5 /* ResourceBundle-RxRelay_Privacy-RxRelay-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "ResourceBundle-RxRelay_Privacy-RxRelay-Info.plist"; sourceTree = "<group>"; };
 		B3947B85145808238A5FD48ED57ECEA4 /* ReplayRelay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ReplayRelay.swift; path = RxRelay/ReplayRelay.swift; sourceTree = "<group>"; };
 		B3BDD25B3444E1BF1889F9A30E82C3C5 /* RxCocoa.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = RxCocoa.h; path = RxCocoa/RxCocoa.h; sourceTree = "<group>"; };
@@ -749,11 +749,11 @@
 		B9DCB5EC0B1CDADD221717CADDF62359 /* SnapKit-SnapKit_Privacy */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; name = "SnapKit-SnapKit_Privacy"; path = SnapKit_Privacy.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		BA9A6926CBA31A69A2814E18EB7692DC /* Bag+Rx.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Bag+Rx.swift"; path = "RxSwift/Extensions/Bag+Rx.swift"; sourceTree = "<group>"; };
 		BC432FD48A5932251F1CAFBC4BF74894 /* RxCocoa */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = RxCocoa; path = RxCocoa.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC64E21EAE8BAAA426FA4729B54E86EA /* Pods-LumaSeeker-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-LumaSeeker-acknowledgements.markdown"; sourceTree = "<group>"; };
 		BCE82C9D4829CACE0FAD4829E32AFCB9 /* UILayoutSupport+Extensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UILayoutSupport+Extensions.swift"; path = "Sources/UILayoutSupport+Extensions.swift"; sourceTree = "<group>"; };
 		BDB06FDD63225FCD4B536891EFF319BC /* MainScheduler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MainScheduler.swift; path = RxSwift/Schedulers/MainScheduler.swift; sourceTree = "<group>"; };
 		BE2360B757800E986A1C8E9B5C8630BC /* DisposeBag.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DisposeBag.swift; path = RxSwift/Disposables/DisposeBag.swift; sourceTree = "<group>"; };
 		C0C7D63E3194CD2CB64D173B016D4205 /* RxTableViewDataSourceProxy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RxTableViewDataSourceProxy.swift; path = RxCocoa/iOS/Proxies/RxTableViewDataSourceProxy.swift; sourceTree = "<group>"; };
-		C0F9E1BA838611E572633D2DC30501F2 /* Pods-LightChaser-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-LightChaser-frameworks.sh"; sourceTree = "<group>"; };
 		C103C5C440521577FA50A1EE2F53DC7D /* MyBaseExtension-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MyBaseExtension-umbrella.h"; sourceTree = "<group>"; };
 		C10C908E34938CB3D478245BDB0B0BAB /* UIImage+Extension.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = "UIImage+Extension.m"; path = "MyBaseExtension/UIImage+Extension.m"; sourceTree = "<group>"; };
 		C20F52E86414A4ADED74BE1DD9C62CAC /* MyBaseExtension-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "MyBaseExtension-prefix.pch"; sourceTree = "<group>"; };
@@ -803,7 +803,6 @@
 		E1F4D1C346FB097CBAAA01D67EBA7286 /* UISlider+Rx.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UISlider+Rx.swift"; path = "RxCocoa/iOS/UISlider+Rx.swift"; sourceTree = "<group>"; };
 		E29CAF9C1DC695AB82F04EA6A9FBF2A4 /* ObservableType+PrimitiveSequence.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ObservableType+PrimitiveSequence.swift"; path = "RxSwift/Traits/PrimitiveSequence/ObservableType+PrimitiveSequence.swift"; sourceTree = "<group>"; };
 		E2BFEF3E31F4F1286FD03E05CCEFEDFC /* Multicast.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Multicast.swift; path = RxSwift/Observables/Multicast.swift; sourceTree = "<group>"; };
-		E48FAAD8AE07F44A3B7FF6F3C48A20F8 /* Pods-LightChaser.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-LightChaser.release.xcconfig"; sourceTree = "<group>"; };
 		E4E95CEC7C3D63B5FA44A5734BCD118C /* RxCocoa-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "RxCocoa-Info.plist"; sourceTree = "<group>"; };
 		E57D84761AD852C020745F7A36966ECD /* Bag.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Bag.swift; path = Platform/DataStructures/Bag.swift; sourceTree = "<group>"; };
 		E60646DFB2F3015B3849A52EB1FAC6C8 /* NSObject+Rx.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "NSObject+Rx.swift"; path = "RxCocoa/Foundation/NSObject+Rx.swift"; sourceTree = "<group>"; };
@@ -824,6 +823,7 @@
 		ED997B6A8575BFBA3B49F9EA2F15364F /* SnapKit-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "SnapKit-prefix.pch"; sourceTree = "<group>"; };
 		EE3C1D45351C11D9F659A55B01F113D5 /* ConstraintPriority.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintPriority.swift; path = Sources/ConstraintPriority.swift; sourceTree = "<group>"; };
 		EEEA7BCF47FA9A0A7038B2C0170B7C0B /* Signal.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Signal.swift; path = RxCocoa/Traits/Signal/Signal.swift; sourceTree = "<group>"; };
+		F030043CAFC81DAE5F7DC398AE5FFA57 /* Pods-LumaSeeker-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-LumaSeeker-umbrella.h"; sourceTree = "<group>"; };
 		F0FE481F46F326B16CD1EC85961329AF /* BehaviorSubject.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = BehaviorSubject.swift; path = RxSwift/Subjects/BehaviorSubject.swift; sourceTree = "<group>"; };
 		F1A49F6FF7C7C79ECE4D6C0E0C944AEB /* DelegateProxy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DelegateProxy.swift; path = RxCocoa/Common/DelegateProxy.swift; sourceTree = "<group>"; };
 		F2122EF386CA341FB94EBBF7645CB80A /* KVORepresentable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KVORepresentable.swift; path = RxCocoa/Foundation/KVORepresentable.swift; sourceTree = "<group>"; };
@@ -833,10 +833,10 @@
 		F40EF82013763A067EB9BDA7B5C3ACB6 /* DispatchQueueConfiguration.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DispatchQueueConfiguration.swift; path = RxSwift/Schedulers/Internal/DispatchQueueConfiguration.swift; sourceTree = "<group>"; };
 		F451BBBF79277D968AC856432EA362F6 /* AnonymousObserver.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AnonymousObserver.swift; path = RxSwift/Observers/AnonymousObserver.swift; sourceTree = "<group>"; };
 		F4770A11111A2993160E37EB110B83E5 /* Timer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Timer.swift; path = RxSwift/Observables/Timer.swift; sourceTree = "<group>"; };
-		F4DBA00CD333DC8B21B7EC38E8CF7076 /* Pods-LightChaser.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-LightChaser.modulemap"; sourceTree = "<group>"; };
 		F53F1C1A907459C1F4E637F59024CD9B /* Zip+arity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Zip+arity.swift"; path = "RxSwift/Observables/Zip+arity.swift"; sourceTree = "<group>"; };
 		F55DE67C3BE5E94B61C3302293A7EBD9 /* Lock.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Lock.swift; path = RxSwift/Concurrency/Lock.swift; sourceTree = "<group>"; };
 		F593D08F9D0185E651A85A3D671FD5EE /* ConstraintDirectionalInsets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConstraintDirectionalInsets.swift; path = Sources/ConstraintDirectionalInsets.swift; sourceTree = "<group>"; };
+		F64178E722EB4BF3BF521DCC4B299584 /* Pods-LumaSeeker-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-LumaSeeker-frameworks.sh"; sourceTree = "<group>"; };
 		F6B3AA498D9C8CE4A74ADB7FD3CA084C /* NSObject+Rx+KVORepresentable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "NSObject+Rx+KVORepresentable.swift"; path = "RxCocoa/Foundation/NSObject+Rx+KVORepresentable.swift"; sourceTree = "<group>"; };
 		F7F9286EBAA2301E823A7B0A77C310E8 /* ConnectableObservableType.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ConnectableObservableType.swift; path = RxSwift/ConnectableObservableType.swift; sourceTree = "<group>"; };
 		F92D3C988A0C785AB2FE88C8187D296A /* RxCollectionViewDelegateProxy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RxCollectionViewDelegateProxy.swift; path = RxCocoa/iOS/Proxies/RxCollectionViewDelegateProxy.swift; sourceTree = "<group>"; };
@@ -881,14 +881,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		42378876C47F113FFE899380B22A17EB /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				71EC3DE970FF1279949D2DC656A61CAE /* Foundation.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		4C4AE2915C493C2B05F697F4C3EE1BF8 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -923,6 +915,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				6D7439D4CF0245AC4432B11BBF057250 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1E77586C5D6681666AFA86D57618996 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				49FDD2034D0A80B50238ED671DCF565B /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1081,21 +1081,46 @@
 			path = RxCocoa;
 			sourceTree = "<group>";
 		};
-		69479C95A2FD583B536EE35F89DED951 /* Pods-LightChaser */ = {
+		42E15A7678DA7D49E274F367F82BD369 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F4DBA00CD333DC8B21B7EC38E8CF7076 /* Pods-LightChaser.modulemap */,
-				22520D1210F7B669224A30E94A61DDC6 /* Pods-LightChaser-acknowledgements.markdown */,
-				A74907B3F01E234EFF0393BE6C0659BB /* Pods-LightChaser-acknowledgements.plist */,
-				98B341BBAE99D9DB226CA070559E6296 /* Pods-LightChaser-dummy.m */,
-				C0F9E1BA838611E572633D2DC30501F2 /* Pods-LightChaser-frameworks.sh */,
-				3C78011798883322292BF16EA77D78EE /* Pods-LightChaser-Info.plist */,
-				81BE18367590AB9A928268E168A5D291 /* Pods-LightChaser-umbrella.h */,
-				2E750ACEEDFBAD12AAD3C9CC25522CD5 /* Pods-LightChaser.debug.xcconfig */,
-				E48FAAD8AE07F44A3B7FF6F3C48A20F8 /* Pods-LightChaser.release.xcconfig */,
+				18731AF1E8229EEA3D8CDF4184446AC2 /* MyBaseExtension */,
+				06D5FF5A0350059EF41B4E5AEA0DF042 /* Pods-LumaSeeker */,
+				BC432FD48A5932251F1CAFBC4BF74894 /* RxCocoa */,
+				45528F89822ACD0BFE4789411E978828 /* RxCocoa-RxCocoa_Privacy */,
+				FF8B264DFE802855D5D67E7CDDABFC3C /* RxRelay */,
+				0B06FE4EB869890001614655A886414E /* RxRelay-RxRelay_Privacy */,
+				809C5FAB588354C9BA37DC3EAB8CB45C /* RxSwift */,
+				420D86B6DE49D1E1898C3A498E4F4195 /* RxSwift-RxSwift_Privacy */,
+				979486118B3E90C08386079D57962701 /* SnapKit */,
+				B9DCB5EC0B1CDADD221717CADDF62359 /* SnapKit-SnapKit_Privacy */,
 			);
-			name = "Pods-LightChaser";
-			path = "Target Support Files/Pods-LightChaser";
+			name = Products;
+			sourceTree = "<group>";
+		};
+		57C9082C891036C46BEBBFA1A395DA29 /* Targets Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				5E4374F984E03C5783D781BFC52EA074 /* Pods-LumaSeeker */,
+			);
+			name = "Targets Support Files";
+			sourceTree = "<group>";
+		};
+		5E4374F984E03C5783D781BFC52EA074 /* Pods-LumaSeeker */ = {
+			isa = PBXGroup;
+			children = (
+				8241760BB6E420E81FDB63306D9703C2 /* Pods-LumaSeeker.modulemap */,
+				BC64E21EAE8BAAA426FA4729B54E86EA /* Pods-LumaSeeker-acknowledgements.markdown */,
+				19983634CDA4335D4E68CFB2E9FA2191 /* Pods-LumaSeeker-acknowledgements.plist */,
+				6B226F603D97E35DC7327C24B4E9F4FA /* Pods-LumaSeeker-dummy.m */,
+				F64178E722EB4BF3BF521DCC4B299584 /* Pods-LumaSeeker-frameworks.sh */,
+				4B9D88FAB6B356BFF0F6720DAAB13DA5 /* Pods-LumaSeeker-Info.plist */,
+				F030043CAFC81DAE5F7DC398AE5FFA57 /* Pods-LumaSeeker-umbrella.h */,
+				0D062F5A42A8B52F5B7497D88854542A /* Pods-LumaSeeker.debug.xcconfig */,
+				B2EA9009CA4A5A7F21D2DBEB727768E7 /* Pods-LumaSeeker.release.xcconfig */,
+			);
+			name = "Pods-LumaSeeker";
+			path = "Target Support Files/Pods-LumaSeeker";
 			sourceTree = "<group>";
 		};
 		75EFD0AD65408F21E5B6ADD33B663120 /* Resources */ = {
@@ -1152,14 +1177,6 @@
 			);
 			name = "Support Files";
 			path = "../Target Support Files/RxRelay";
-			sourceTree = "<group>";
-		};
-		9B362116E9B0B06E24AD1FC56F88E730 /* Targets Support Files */ = {
-			isa = PBXGroup;
-			children = (
-				69479C95A2FD583B536EE35F89DED951 /* Pods-LightChaser */,
-			);
-			name = "Targets Support Files";
 			sourceTree = "<group>";
 		};
 		A6542B5833C04E720EA2CA3864B943A3 /* Pods */ = {
@@ -1396,8 +1413,8 @@
 				9D940727FF8FB9C785EB98E56350EF41 /* Podfile */,
 				D210D550F4EA176C3123ED886F8F87F5 /* Frameworks */,
 				A6542B5833C04E720EA2CA3864B943A3 /* Pods */,
-				DDDD6E9CE9D411CD979177B31FACAB2E /* Products */,
-				9B362116E9B0B06E24AD1FC56F88E730 /* Targets Support Files */,
+				42E15A7678DA7D49E274F367F82BD369 /* Products */,
+				57C9082C891036C46BEBBFA1A395DA29 /* Targets Support Files */,
 			);
 			sourceTree = "<group>";
 		};
@@ -1422,23 +1439,6 @@
 			);
 			name = "Support Files";
 			path = "../Target Support Files/MyBaseExtension";
-			sourceTree = "<group>";
-		};
-		DDDD6E9CE9D411CD979177B31FACAB2E /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				18731AF1E8229EEA3D8CDF4184446AC2 /* MyBaseExtension */,
-				7ED035A4C6CFFB405E133A12A7119F3E /* Pods-LightChaser */,
-				BC432FD48A5932251F1CAFBC4BF74894 /* RxCocoa */,
-				45528F89822ACD0BFE4789411E978828 /* RxCocoa-RxCocoa_Privacy */,
-				FF8B264DFE802855D5D67E7CDDABFC3C /* RxRelay */,
-				0B06FE4EB869890001614655A886414E /* RxRelay-RxRelay_Privacy */,
-				809C5FAB588354C9BA37DC3EAB8CB45C /* RxSwift */,
-				420D86B6DE49D1E1898C3A498E4F4195 /* RxSwift-RxSwift_Privacy */,
-				979486118B3E90C08386079D57962701 /* SnapKit */,
-				B9DCB5EC0B1CDADD221717CADDF62359 /* SnapKit-SnapKit_Privacy */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 		E4801F62A6B08CD9B5410329F1A18FDE /* iOS */ = {
@@ -1515,19 +1515,19 @@
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
-		5AC79229017BA01E640448D734BB9450 /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				A659DE1B7DF7A55A4CC6375570917801 /* Pods-LightChaser-umbrella.h in Headers */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		5B1500FE995B9224E0AF0B42CE93C03B /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				57C4F6EFB30DDD14E960AC2D6B34F904 /* SnapKit-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5EE949B25529535BAF9CFE49F12FFA80 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E457899939E94615C7B6D731011887D /* Pods-LumaSeeker-umbrella.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1720,27 +1720,27 @@
 			productReference = B9DCB5EC0B1CDADD221717CADDF62359 /* SnapKit-SnapKit_Privacy */;
 			productType = "com.apple.product-type.bundle";
 		};
-		9793460E2D30937371E3E033A1B1953C /* Pods-LightChaser */ = {
+		9D380E8F97F4D93E1D0FC25CEA25F897 /* Pods-LumaSeeker */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 6A84EB164A8E4FD2CC0ED58BD0C2ADC9 /* Build configuration list for PBXNativeTarget "Pods-LightChaser" */;
+			buildConfigurationList = F0E7B5D2D425EA544C56BDDBC8C070C0 /* Build configuration list for PBXNativeTarget "Pods-LumaSeeker" */;
 			buildPhases = (
-				5AC79229017BA01E640448D734BB9450 /* Headers */,
-				FD7644F2BD63E2AF983C0E00B2119DEA /* Sources */,
-				42378876C47F113FFE899380B22A17EB /* Frameworks */,
-				A045D60BC647845D18541A2B2B7ADA7C /* Resources */,
+				5EE949B25529535BAF9CFE49F12FFA80 /* Headers */,
+				5F1C8D27F372D001A30AA6FCCC14DBBD /* Sources */,
+				F1E77586C5D6681666AFA86D57618996 /* Frameworks */,
+				D741EDEFB170BE096F18827950C88FB6 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				FBE416B97119297E4FC6042A49F4D60F /* PBXTargetDependency */,
-				CA7DE8948DA37A82415A7AC67E4A8FA9 /* PBXTargetDependency */,
-				C51C172D7449E22AFECC27AC2ACC557B /* PBXTargetDependency */,
-				B673B6DD2C6A0AB72183F16EECC8A36E /* PBXTargetDependency */,
-				9A9162705B423CE9C5D8F5907AA216F2 /* PBXTargetDependency */,
+				9CFFE696DFFA03C9951753121C54D30A /* PBXTargetDependency */,
+				24C8779B3DD5301B33EBFB8BB4FE4988 /* PBXTargetDependency */,
+				5F5B05C77A3A616F0121C29C2CEE69A7 /* PBXTargetDependency */,
+				CD86D194BE91DF07E4F1AF296819B9FA /* PBXTargetDependency */,
+				FF5D3190630BC41B70136E977210DBAB /* PBXTargetDependency */,
 			);
-			name = "Pods-LightChaser";
-			productName = Pods_LightChaser;
-			productReference = 7ED035A4C6CFFB405E133A12A7119F3E /* Pods-LightChaser */;
+			name = "Pods-LumaSeeker";
+			productName = Pods_LumaSeeker;
+			productReference = 06D5FF5A0350059EF41B4E5AEA0DF042 /* Pods-LumaSeeker */;
 			productType = "com.apple.product-type.framework";
 		};
 		EA9EA43B3B503823EE36C60D9C8A865F /* RxSwift */ = {
@@ -1782,12 +1782,12 @@
 			mainGroup = CF1408CF629C7361332E53B88F7BD30C;
 			minimizedProjectReferenceProxies = 0;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = DDDD6E9CE9D411CD979177B31FACAB2E /* Products */;
+			productRefGroup = 42E15A7678DA7D49E274F367F82BD369 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				87A2F70BECF0B43B705EF24FE5D9E199 /* MyBaseExtension */,
-				9793460E2D30937371E3E033A1B1953C /* Pods-LightChaser */,
+				9D380E8F97F4D93E1D0FC25CEA25F897 /* Pods-LumaSeeker */,
 				7AD0C6DCDC9CEC8A3C7C10C7FEE07BE6 /* RxCocoa */,
 				5C92E047D2B317BFB31393F449A9EA0D /* RxCocoa-RxCocoa_Privacy */,
 				4622BFEF3DC16E8BD15EEFC30D4D0084 /* RxRelay */,
@@ -1825,13 +1825,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A045D60BC647845D18541A2B2B7ADA7C /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		ADB17F99F4DDBC7FA256350C992C27D8 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -1845,6 +1838,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				A2AA661D1CF7B136745EE30A98F86A09 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D741EDEFB170BE096F18827950C88FB6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2019,6 +2019,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5F1C8D27F372D001A30AA6FCCC14DBBD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D85A1D60941703323FDA739A7036012E /* Pods-LumaSeeker-dummy.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2276,14 +2284,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		FD7644F2BD63E2AF983C0E00B2119DEA /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				79514A725581C07A393ADA20CDBF56C3 /* Pods-LightChaser-dummy.m in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -2292,6 +2292,12 @@
 			name = "RxRelay-RxRelay_Privacy";
 			target = 39101A2B1096DFB129FCDE5490875054 /* RxRelay-RxRelay_Privacy */;
 			targetProxy = 00CCAB4B6F85CA298EDA3D091202A6E8 /* PBXContainerItemProxy */;
+		};
+		24C8779B3DD5301B33EBFB8BB4FE4988 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = RxCocoa;
+			target = 7AD0C6DCDC9CEC8A3C7C10C7FEE07BE6 /* RxCocoa */;
+			targetProxy = 7B3F7E70F0DD641DA95CDF01858DC531 /* PBXContainerItemProxy */;
 		};
 		292CE6B274FC8C7F486A9EFF8FBD5A75 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -2317,17 +2323,23 @@
 			target = 11779BD43CF8155A53E2C00B1566A19F /* RxSwift-RxSwift_Privacy */;
 			targetProxy = 609A01AAF7E6884366D0DA3FECAF930B /* PBXContainerItemProxy */;
 		};
+		5F5B05C77A3A616F0121C29C2CEE69A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = RxRelay;
+			target = 4622BFEF3DC16E8BD15EEFC30D4D0084 /* RxRelay */;
+			targetProxy = 7E25A1A467C784A279C0443A39C1F447 /* PBXContainerItemProxy */;
+		};
 		7EA472BC51F2D2752E92514A851C070A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = "SnapKit-SnapKit_Privacy";
 			target = 8A8DB685241263AFDF5E6B20FE67B93A /* SnapKit-SnapKit_Privacy */;
 			targetProxy = EC2B3DC54260E5B0A7EB5961FA66DE92 /* PBXContainerItemProxy */;
 		};
-		9A9162705B423CE9C5D8F5907AA216F2 /* PBXTargetDependency */ = {
+		9CFFE696DFFA03C9951753121C54D30A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = SnapKit;
-			target = 19622742EBA51E823D6DAE3F8CDBFAD4 /* SnapKit */;
-			targetProxy = 3F59EE2E0740F97B2D098731198D6E91 /* PBXContainerItemProxy */;
+			name = MyBaseExtension;
+			target = 87A2F70BECF0B43B705EF24FE5D9E199 /* MyBaseExtension */;
+			targetProxy = B07AE17E3045CFAD594BC44390033BFB /* PBXContainerItemProxy */;
 		};
 		B228959DFCA28C6CA508C388F02C59B6 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -2335,29 +2347,17 @@
 			target = EA9EA43B3B503823EE36C60D9C8A865F /* RxSwift */;
 			targetProxy = 8A7BE14A9D0AD2C9A544D1BAE29773DA /* PBXContainerItemProxy */;
 		};
-		B673B6DD2C6A0AB72183F16EECC8A36E /* PBXTargetDependency */ = {
+		CD86D194BE91DF07E4F1AF296819B9FA /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = RxSwift;
 			target = EA9EA43B3B503823EE36C60D9C8A865F /* RxSwift */;
-			targetProxy = DCEAFF6EBCB12F395E1B94864C43E6A4 /* PBXContainerItemProxy */;
+			targetProxy = ACBE64DB69CFCE2229F417E836A36689 /* PBXContainerItemProxy */;
 		};
-		C51C172D7449E22AFECC27AC2ACC557B /* PBXTargetDependency */ = {
+		FF5D3190630BC41B70136E977210DBAB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			name = RxRelay;
-			target = 4622BFEF3DC16E8BD15EEFC30D4D0084 /* RxRelay */;
-			targetProxy = 4D5BE0D2F92F362FDE4ABDB259323DAE /* PBXContainerItemProxy */;
-		};
-		CA7DE8948DA37A82415A7AC67E4A8FA9 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = RxCocoa;
-			target = 7AD0C6DCDC9CEC8A3C7C10C7FEE07BE6 /* RxCocoa */;
-			targetProxy = 39EB52C1762097253D6610C0C80B0262 /* PBXContainerItemProxy */;
-		};
-		FBE416B97119297E4FC6042A49F4D60F /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = MyBaseExtension;
-			target = 87A2F70BECF0B43B705EF24FE5D9E199 /* MyBaseExtension */;
-			targetProxy = DBABEFBAD162A2EE388C6889A502D424 /* PBXContainerItemProxy */;
+			name = SnapKit;
+			target = 19622742EBA51E823D6DAE3F8CDBFAD4 /* SnapKit */;
+			targetProxy = EF2CE4BB0A24892388180FE8CF9669B5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -2379,9 +2379,9 @@
 			};
 			name = Debug;
 		};
-		2E9B8AB36BA6B295DD1A10E54029AFA3 /* Debug */ = {
+		0911A38A201CCDEDD2FD175869CB6D5A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 2E750ACEEDFBAD12AAD3C9CC25522CD5 /* Pods-LightChaser.debug.xcconfig */;
+			baseConfigurationReference = 0D062F5A42A8B52F5B7497D88854542A /* Pods-LumaSeeker.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -2395,7 +2395,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				ENABLE_MODULE_VERIFIER = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				INFOPLIST_FILE = "Target Support Files/Pods-LightChaser/Pods-LightChaser-Info.plist";
+				INFOPLIST_FILE = "Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker-Info.plist";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -2404,7 +2404,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-LightChaser/Pods-LightChaser.modulemap";
+				MODULEMAP_FILE = "Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker.modulemap";
 				OTHER_LDFLAGS = "";
 				OTHER_LIBTOOLFLAGS = "";
 				PODS_ROOT = "$(SRCROOT)";
@@ -2690,9 +2690,9 @@
 			};
 			name = Release;
 		};
-		8B44A55375F442776E94BEB32CBB76A8 /* Release */ = {
+		8D98B02E783AEE4EEBB87F8C04E32EB9 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E48FAAD8AE07F44A3B7FF6F3C48A20F8 /* Pods-LightChaser.release.xcconfig */;
+			baseConfigurationReference = B2EA9009CA4A5A7F21D2DBEB727768E7 /* Pods-LumaSeeker.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				CLANG_ENABLE_OBJC_WEAK = NO;
@@ -2706,7 +2706,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				ENABLE_MODULE_VERIFIER = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				INFOPLIST_FILE = "Target Support Files/Pods-LightChaser/Pods-LightChaser-Info.plist";
+				INFOPLIST_FILE = "Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker-Info.plist";
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -2715,7 +2715,7 @@
 					"@loader_path/Frameworks",
 				);
 				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-LightChaser/Pods-LightChaser.modulemap";
+				MODULEMAP_FILE = "Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker.modulemap";
 				OTHER_LDFLAGS = "";
 				OTHER_LIBTOOLFLAGS = "";
 				PODS_ROOT = "$(SRCROOT)";
@@ -3106,15 +3106,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		6A84EB164A8E4FD2CC0ED58BD0C2ADC9 /* Build configuration list for PBXNativeTarget "Pods-LightChaser" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				2E9B8AB36BA6B295DD1A10E54029AFA3 /* Debug */,
-				8B44A55375F442776E94BEB32CBB76A8 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		79AAE035B83E8A6168531CA95E78C8B8 /* Build configuration list for PBXNativeTarget "RxSwift" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -3165,6 +3156,15 @@
 			buildConfigurations = (
 				D9848E2A6D102D60CD92ABDA31730266 /* Debug */,
 				EE33768FDDD948C56739BFDA9FEF008E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F0E7B5D2D425EA544C56BDDBC8C070C0 /* Build configuration list for PBXNativeTarget "Pods-LumaSeeker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0911A38A201CCDEDD2FD175869CB6D5A /* Debug */,
+				8D98B02E783AEE4EEBB87F8C04E32EB9 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

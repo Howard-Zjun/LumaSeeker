@@ -11,6 +11,6 @@
 #endif
 
 
-FOUNDATION_EXPORT double Pods_LightChaserVersionNumber;
-FOUNDATION_EXPORT const unsigned char Pods_LightChaserVersionString[];
+FOUNDATION_EXPORT double Pods_LumaSeekerVersionNumber;
+FOUNDATION_EXPORT const unsigned char Pods_LumaSeekerVersionString[];
 
