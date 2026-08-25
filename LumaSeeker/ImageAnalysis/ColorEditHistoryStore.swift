@@ -41,6 +41,14 @@ final class ColorEditHistoryStore: NSObject {
         save(history)
     }
 
+    func remove(at index: Int) {
+        var history = historyRelay.value
+        guard history.indices.contains(index) else { return }
+        history.remove(at: index)
+        historyRelay.accept(history)
+        save(history)
+    }
+
     private func loadHistory() -> [ColorValue] {
         if let data = try? Data(contentsOf: historyFileURL),
            let colors = try? JSONDecoder().decode([ColorValue].self, from: data) {

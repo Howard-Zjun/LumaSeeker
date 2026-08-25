@@ -24,4 +24,8 @@ final class ColorAdjustmentViewModel: NSObject {
         guard history.indices.contains(index) else { return nil }
         return history[index]
     }
+
+    func deleteColorEditHistory(at index: Int) {
+        colorEditHistoryStore.remove(at: index)
+    }
 }

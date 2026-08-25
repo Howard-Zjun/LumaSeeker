@@ -11,6 +11,7 @@ import MyBaseExtension
 
 protocol ColorAdjustmentViewDelegate: AnyObject {
     func colorAdjustmentView(_ colorAdjustmentView: ColorAdjustmentView, didTapSaveColor color: ColorValue)
+    func colorAdjustmentView(_ colorAdjustmentView: ColorAdjustmentView, didDeleteHistoryAt index: Int)
 }
 
 final class ColorAdjustmentView: UIView {
@@ -20,6 +21,8 @@ final class ColorAdjustmentView: UIView {
     private enum Layout {
         static let horizontalMargin: CGFloat = 24
         static let modeContainerWidth: CGFloat = 72
+        static let trashDropZoneRadius = UIScreen.main.bounds.width * 0.4
+        static let trashDropZoneVisibleHeight = trashDropZoneRadius * 0.4
     }
 
     private lazy var currentColorTitleLabel = makeLabel(text: "颜色效果", font: .preferredFont(forTextStyle: .title2))
@@ -42,7 +45,11 @@ final class ColorAdjustmentView: UIView {
         return stackView
     }()
 
-    private lazy var saveColorButton = makeActionButton(title: "保存")
+    private lazy var saveColorButton: UIButton = {
+        let button = makeActionButton(title: "保存")
+        button.addTarget(self, action: #selector(didTapSaveColor), for: .touchUpInside)
+        return button
+    }()
 
     private lazy var modeContainerView: UIView = {
         let view = UIView()
@@ -80,7 +87,30 @@ final class ColorAdjustmentView: UIView {
         collectionView.backgroundColor = .clear
         collectionView.showsVerticalScrollIndicator = false
         collectionView.register(UICollectionViewCell.self, forCellWithReuseIdentifier: "HistoryColorCell")
+        collectionView.addGestureRecognizer(
+            UILongPressGestureRecognizer(target: self, action: #selector(didLongPressHistoryColor(_:)))
+        )
         return collectionView
+    }()
+
+    private lazy var trashDropZoneView: UIView = {
+        let view = UIView()
+        view.isHidden = true
+        view.isUserInteractionEnabled = false
+        return view
+    }()
+
+    private lazy var trashDropZoneShapeLayer: CAShapeLayer = {
+        let layer = CAShapeLayer()
+        layer.fillColor = UIColor.systemGray.withAlphaComponent(0.9).cgColor
+        return layer
+    }()
+
+    private lazy var trashImageView: UIImageView = {
+        let imageView = UIImageView(image: UIImage(systemName: "trash.fill"))
+        imageView.tintColor = .white
+        imageView.contentMode = .scaleAspectFit
+        return imageView
     }()
 
     private lazy var colorWheelView = ColorWheelView()
@@ -93,18 +123,40 @@ final class ColorAdjustmentView: UIView {
     private var selectedMode: AdjustmentMode = .wheel {
         didSet { renderSelectedMode() }
     }
+    private var draggingHistoryIndexPath: IndexPath?
+    private var draggingHistorySnapshotView: UIView?
+    private var trashDropZonePath = UIBezierPath()
 
     override init(frame: CGRect = .zero) {
         super.init(frame: frame)
         setupView()
         setupConstraints()
         bindControlValues()
-        bindActions()
         updateColorValue(ColorValue(red: 128, green: 128, blue: 128))
         renderSelectedMode()
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let bounds = trashDropZoneView.bounds
+        let radius = bounds.width / 2
+        let path = UIBezierPath()
+        path.move(to: CGPoint(x: 0, y: bounds.height))
+        path.addLine(to: CGPoint(x: 0, y: radius))
+        path.addArc(
+            withCenter: CGPoint(x: bounds.midX, y: radius),
+            radius: radius,
+            startAngle: .pi,
+            endAngle: 0,
+            clockwise: true
+        )
+        path.addLine(to: CGPoint(x: bounds.width, y: bounds.height))
+        path.close()
+        trashDropZonePath = path
+        trashDropZoneShapeLayer.path = path.cgPath
+    }
 
     private func setupView() {
         backgroundColor = .mainBackground
@@ -116,10 +168,13 @@ final class ColorAdjustmentView: UIView {
         addSubview(contentContainerView)
         addSubview(historyTitleLabel)
         addSubview(historyCollectionView)
+        addSubview(trashDropZoneView)
         modeContainerView.addSubview(modeStackView)
         contentContainerView.addSubview(colorWheelView)
         contentContainerView.addSubview(colorBoxView)
         contentContainerView.addSubview(rgbSlidersView)
+        trashDropZoneView.layer.addSublayer(trashDropZoneShapeLayer)
+        trashDropZoneView.addSubview(trashImageView)
     }
 
     private func setupConstraints() {
@@ -170,6 +225,12 @@ final class ColorAdjustmentView: UIView {
             make.leading.trailing.equalToSuperview().inset(Layout.horizontalMargin)
             make.bottom.equalTo(safeAreaLayoutGuide).inset(24)
             make.height.greaterThanOrEqualTo(56)
+        }
+        configureTrashDropZone(in: self)
+        trashImageView.snp.makeConstraints { make in
+            make.centerX.equalToSuperview()
+            make.centerY.equalToSuperview().multipliedBy(0.5)
+            make.size.equalTo(28)
         }
         [colorWheelView, colorBoxView, rgbSlidersView].forEach { controlView in
             controlView.snp.makeConstraints { make in
@@ -241,10 +302,6 @@ final class ColorAdjustmentView: UIView {
             .disposed(by: disposeBag)
     }
 
-    private func bindActions() {
-        saveColorButton.addTarget(self, action: #selector(didTapSaveColor), for: .touchUpInside)
-    }
-
     private func updateColorValue(_ value: ColorValue) {
         currentColorValue = value
         colorPreviewView.backgroundColor = value.color
@@ -312,6 +369,151 @@ extension ColorAdjustmentView {
         selectedMode = mode
     }
 
+    @objc private func didLongPressHistoryColor(_ gesture: UILongPressGestureRecognizer) {
+        let location = gesture.location(in: historyCollectionView)
+
+        switch gesture.state {
+        case .began:
+            beginDraggingHistoryColor(at: location)
+        case .changed:
+            updateDraggingHistoryColor(at: gesture.location(in: draggingHistorySnapshotView?.superview))
+        case .ended:
+            finishDraggingHistoryColor(at: gesture.location(in: draggingHistorySnapshotView?.superview))
+        case .cancelled, .failed:
+            cancelDraggingHistoryColor()
+        default:
+            break
+        }
+    }
+}
+
+// MARK: - 删除历史色块
+private extension ColorAdjustmentView {
+
+    func beginDraggingHistoryColor(at location: CGPoint) {
+        guard let indexPath = historyCollectionView.indexPathForItem(at: location),
+              let cell = historyCollectionView.cellForItem(at: indexPath) else {
+            return
+        }
+
+        let presentationContainer = window ?? self
+        let snapshotView = cell.contentView.snapshotView(afterScreenUpdates: false) ?? UIView()
+        snapshotView.frame = historyCollectionView.convert(cell.frame, to: presentationContainer)
+        snapshotView.layer.cornerRadius = cell.contentView.layer.cornerRadius
+        snapshotView.layer.shadowColor = UIColor.black.cgColor
+        snapshotView.layer.shadowOpacity = 0.22
+        snapshotView.layer.shadowRadius = 8
+        snapshotView.layer.shadowOffset = CGSize(width: 0, height: 4)
+
+        presentationContainer.addSubview(snapshotView)
+        cell.isHidden = true
+        draggingHistoryIndexPath = indexPath
+        draggingHistorySnapshotView = snapshotView
+        showTrashDropZone()
+        presentationContainer.bringSubviewToFront(snapshotView)
+    }
+
+    func updateDraggingHistoryColor(at location: CGPoint) {
+        guard let snapshotView = draggingHistorySnapshotView else { return }
+        snapshotView.center = location
+        let isOverTrash = isDraggingOverTrash(at: location)
+        renderTrashDropZone(isHighlighted: isOverTrash)
+        snapshotView.transform = isOverTrash ? CGAffineTransform(scaleX: 0.82, y: 0.82) : .identity
+    }
+
+    func finishDraggingHistoryColor(at location: CGPoint) {
+        guard let indexPath = draggingHistoryIndexPath else {
+            cancelDraggingHistoryColor()
+            return
+        }
+
+        if isDraggingOverTrash(at: location) {
+            draggingHistorySnapshotView?.removeFromSuperview()
+            historyCollectionView.cellForItem(at: indexPath)?.isHidden = false
+            delegate?.colorAdjustmentView(self, didDeleteHistoryAt: indexPath.item)
+            resetHistoryDraggingState()
+        } else {
+            cancelDraggingHistoryColor()
+        }
+    }
+
+    func cancelDraggingHistoryColor() {
+        guard let snapshotView = draggingHistorySnapshotView,
+              let indexPath = draggingHistoryIndexPath,
+              let cell = historyCollectionView.cellForItem(at: indexPath) else {
+            resetHistoryDraggingState()
+            return
+        }
+
+        UIView.animate(withDuration: 0.2, animations: {
+            snapshotView.frame = self.historyCollectionView.convert(cell.frame, to: snapshotView.superview)
+            snapshotView.transform = .identity
+        }, completion: { _ in
+            cell.isHidden = false
+            snapshotView.removeFromSuperview()
+        })
+        resetHistoryDraggingState()
+    }
+
+    func showTrashDropZone() {
+        let presentationContainer = window ?? self
+        configureTrashDropZone(in: presentationContainer)
+        presentationContainer.layoutIfNeeded()
+        trashDropZoneView.alpha = 0
+        trashDropZoneView.transform = CGAffineTransform(
+            translationX: 0,
+            y: Layout.trashDropZoneVisibleHeight
+        )
+        trashDropZoneView.isHidden = false
+        renderTrashDropZone(isHighlighted: false)
+        UIView.animate(withDuration: 0.2) {
+            self.trashDropZoneView.alpha = 1
+            self.trashDropZoneView.transform = .identity
+        }
+    }
+
+    func resetHistoryDraggingState() {
+        draggingHistoryIndexPath = nil
+        draggingHistorySnapshotView = nil
+        UIView.animate(withDuration: 0.2, animations: {
+            self.trashDropZoneView.alpha = 0
+            self.trashDropZoneView.transform = CGAffineTransform(
+                translationX: 0,
+                y: Layout.trashDropZoneVisibleHeight
+            )
+        }, completion: { _ in
+            self.trashDropZoneView.isHidden = true
+            self.trashDropZoneView.alpha = 1
+            self.trashDropZoneView.transform = .identity
+            self.configureTrashDropZone(in: self)
+        })
+    }
+
+    func renderTrashDropZone(isHighlighted: Bool) {
+        let backgroundColor = isHighlighted ? UIColor.systemRed : .systemGray
+        trashDropZoneShapeLayer.fillColor = backgroundColor.withAlphaComponent(0.9).cgColor
+        trashImageView.transform = isHighlighted ? CGAffineTransform(scaleX: 1.15, y: 1.15) : .identity
+    }
+
+    func isDraggingOverTrash(at location: CGPoint) -> Bool {
+        guard let presentationContainer = draggingHistorySnapshotView?.superview else { return false }
+        let point = trashDropZoneView.convert(location, from: presentationContainer)
+        return trashDropZonePath.contains(point)
+    }
+
+    func configureTrashDropZone(in container: UIView) {
+        if trashDropZoneView.superview !== container {
+            container.addSubview(trashDropZoneView)
+        }
+        trashDropZoneView.snp.remakeConstraints { make in
+            make.centerX.equalToSuperview()
+            make.bottom.equalTo(container.safeAreaLayoutGuide).offset(
+                Layout.trashDropZoneRadius - Layout.trashDropZoneVisibleHeight
+            )
+            make.width.equalTo(Layout.trashDropZoneRadius * 2)
+            make.height.equalTo(Layout.trashDropZoneRadius)
+        }
+    }
 }
 
 extension ColorAdjustmentView {

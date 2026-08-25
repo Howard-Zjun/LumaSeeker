@@ -79,6 +79,10 @@ extension ColorAdjustmentViewController: ColorAdjustmentViewDelegate {
         viewModel.save(color)
         tabBarController?.selectedIndex = 0
     }
+
+    func colorAdjustmentView(_ colorAdjustmentView: ColorAdjustmentView, didDeleteHistoryAt index: Int) {
+        viewModel.deleteColorEditHistory(at: index)
+    }
 }
 
 extension ColorAdjustmentViewController: UICollectionViewDataSource {
@@ -92,6 +96,7 @@ extension ColorAdjustmentViewController: UICollectionViewDataSource {
         cellForItemAt indexPath: IndexPath
     ) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "HistoryColorCell", for: indexPath)
+        cell.isHidden = false
         guard let color = viewModel.colorEditHistory(at: indexPath.item) else { return cell }
         cell.contentView.backgroundColor = color.color
         cell.contentView.layer.cornerRadius = 10
