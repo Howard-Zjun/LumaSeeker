@@ -243,6 +243,7 @@ final class ColorAdjustmentView: UIView {
         let button = UIButton(type: .system)
         button.setTitle(mode.title, for: .normal)
         button.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        button.titleLabel?.adjustsFontSizeToFitWidth = true
         button.layer.cornerRadius = 10
         button.addTarget(self, action: #selector(didTapModeButton(_:)), for: .touchUpInside)
         button.accessibilityIdentifier = mode.title

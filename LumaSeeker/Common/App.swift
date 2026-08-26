@@ -13,7 +13,7 @@ struct App {
 
     static let account = Account()
     
-    static let resourceDomain: String = "https://howard-zjun.github.io/Zjun-Resource/LumaSeeker"
+    static let resourceDomain: String = "https://howard-zjun.github.io/LumaSeeker-Support"
 
     private static let agreementLanguageCode: String = {
         Locale.preferredLanguages.first?.lowercased().hasPrefix("zh") == true ? "cn" : "en"
@@ -22,4 +22,6 @@ struct App {
     static let privacyPolicyLink: String = "\(resourceDomain)/privacy_policy_\(agreementLanguageCode).html"
     
     static let termsOfUseLink: String = "\(resourceDomain)/user_agreement_\(agreementLanguageCode).html"
+    
+    static let feedbackEmail = "howard-zjun@zohomail.com"
 }

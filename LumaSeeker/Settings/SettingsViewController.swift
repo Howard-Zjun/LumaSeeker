@@ -32,8 +32,6 @@ final class SettingsViewController: UIViewController {
         }
     }
 
-    private let feedbackEmail = "howard-zjun@zohomail.com"
-
     private lazy var tableView: UITableView = {
         let tableView = UITableView(frame: .zero, style: .insetGrouped)
         tableView.backgroundColor = .clear
@@ -79,7 +77,7 @@ private extension SettingsViewController {
     func showFeedbackEmail() {
         let alert = UIAlertController(
             title: NSLocalizedString("settings.feedback", comment: "Feedback alert title"),
-            message: feedbackEmail,
+            message: App.feedbackEmail,
             preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: NSLocalizedString("common.ok", comment: "Confirmation button"), style: .default))
