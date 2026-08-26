@@ -323,7 +323,7 @@ final class ImageAnalysisView: UIView {
         return stackView
     }
 
-    private func renderMainColors(_ colors: [ColorValue]) {
+    private func renderMainColors(_ colors: [RGBColorValue]) {
         mainColorsStackView.arrangedSubviews.forEach {
             mainColorsStackView.removeArrangedSubview($0)
             $0.removeFromSuperview()

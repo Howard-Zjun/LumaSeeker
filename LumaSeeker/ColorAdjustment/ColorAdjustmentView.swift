@@ -132,7 +132,7 @@ final class ColorAdjustmentView: UIView {
         setupView()
         setupConstraints()
         bindControlValues()
-        updateColorValue(ColorValue(red: 128, green: 128, blue: 128))
+        updateColorValue(RGBColorValue(red: 128, green: 128, blue: 128))
         renderSelectedMode()
     }
 
@@ -277,28 +277,20 @@ final class ColorAdjustmentView: UIView {
         colorWheelView.colorValueObservable
             .subscribe(onNext: { [weak self] value in
                 guard let self else { return }
-                self.updateColorValue(ColorValue(
-                    hue: value.hue,
-                    saturation: value.saturation,
-                    brightness: value.brightness
-                ))
+                self.updateColorValue(value)
             })
             .disposed(by: disposeBag)
 
         colorBoxView.colorValueObservable
             .subscribe(onNext: { [weak self] value in
-                self?.updateColorValue(ColorValue(
-                    hue: value.hue,
-                    saturation: value.saturation,
-                    brightness: value.brightness
-                ))
+                self?.updateColorValue(value)
             })
             .disposed(by: disposeBag)
 
         rgbSlidersView.rgbValueObservable
             .subscribe(onNext: { [weak self] value in
                 guard let self else { return }
-                updateColorValue(ColorValue(rgbValue: value))
+                updateColorValue(value)
             })
             .disposed(by: disposeBag)
     }
@@ -308,9 +300,9 @@ final class ColorAdjustmentView: UIView {
         colorPreviewView.backgroundColor = value.color
         colorRGBLabel.text = value.rgbText
         colorHEXLabel.text = value.hexText
-        colorWheelView.updateColorWheelValue(value.colorWheelValue)
-        colorBoxView.updateColorBoxValue(value.colorBoxValue)
-        rgbSlidersView.updateRGBValue(value.rgbValue0_255)
+        colorWheelView.updateColorWheelValue(value)
+        colorBoxView.updateColorBoxValue(value)
+        rgbSlidersView.updateRGBValue(value)
     }
 
     func displayColor(_ color: ColorValue) {
@@ -356,7 +348,7 @@ final class ColorAdjustmentView: UIView {
         }
     }
 
-    private var currentColorValue = ColorValue(red: 128, green: 128, blue: 128)
+    private var currentColorValue: ColorValue = RGBColorValue(red: 128, green: 128, blue: 128)
 }
 
 extension ColorAdjustmentView {

@@ -26,7 +26,9 @@ final class ImageAnalysisViewModel: NSObject {
     var selectedColorObservable: Observable<ColorValue> { selectedColorRelay.compactMap { $0 }.asObservable() }
     var selectedColor: ColorValue? { selectedColorRelay.value }
 
-    var colorEditHistoryObservable: Observable<[ColorValue]> { colorEditHistoryStore.historyObservable }
+    var colorEditHistoryObservable: Observable<[ColorValue]> {
+        colorEditHistoryStore.historyObservable.map { $0.map { $0 as ColorValue } }
+    }
 
     enum ColorExtractionMethod {
         case fixedBuckets
@@ -46,7 +48,7 @@ final class ImageAnalysisViewModel: NSObject {
     }
 
     func appendHistoryEditColor(_ color: ColorValue) {
-        colorEditHistoryStore.appendToFirst([color])
+        colorEditHistoryStore.appendToFirst([color.rgbColorValue])
     }
 }
 
@@ -74,7 +76,7 @@ extension ImageAnalysisViewModel {
         }
     }
 
-    private func extractMainColors(from image: UIImage, method: ColorExtractionMethod) -> [ColorValue] {
+    private func extractMainColors(from image: UIImage, method: ColorExtractionMethod) -> [RGBColorValue] {
         let samples = makeColorSamples(from: image)
 
         switch method {
@@ -129,7 +131,7 @@ extension ImageAnalysisViewModel {
 
 private extension ImageAnalysisViewModel {
 
-    func extractBucketColors(from samples: [ColorSample]) -> [ColorValue] {
+    func extractBucketColors(from samples: [ColorSample]) -> [RGBColorValue] {
         var buckets: [ColorBucket: ColorAccumulator] = [:]
         for sample in samples {
             let bucket = ColorBucket(red: sample.red / 32, green: sample.green / 32, blue: sample.blue / 32)
@@ -146,7 +148,7 @@ private extension ImageAnalysisViewModel {
 }
 
 private extension ImageAnalysisViewModel {
-    func extractKMeansColors(from samples: [ColorSample]) -> [ColorValue] {
+    func extractKMeansColors(from samples: [ColorSample]) -> [RGBColorValue] {
         let clusterCount = min(Account.maxLevelDisplayAnalysisColorMaxCount, samples.count)
         guard clusterCount > 0 else { return [] }
 
@@ -211,7 +213,7 @@ extension ImageAnalysisViewModel {
     }
 
     struct ImageAnalysisResult {
-        let mainColors: [ColorValue]
+        let mainColors: [RGBColorValue]
     }
 }
 private struct ColorBucket: Hashable {
@@ -259,7 +261,7 @@ private struct ColorAccumulator {
         )
     }
 
-    var colorValue: ColorValue {
+    var colorValue: RGBColorValue {
         let sample = averageSample
         return .init(red: Int(sample.red),
                      green: Int(sample.green),

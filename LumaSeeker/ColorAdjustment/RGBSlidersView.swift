@@ -11,32 +11,16 @@ import MyBaseExtension
 
 final class RGBSlidersView: UIView {
 
-    struct RGBValue: Equatable {
-        let red: Int
-        let green: Int
-        let blue: Int
-        let brightness: CGFloat
-    }
-
-    private let rgbValueRelay = PublishRelay<RGBValue>()
     private let disposeBag = DisposeBag()
 
-    var rgbValueObservable: Observable<RGBValue> { rgbValueRelay.asObservable() }
+    private let rgbValueRelay = PublishRelay<ColorValue>()
+    var rgbValueObservable: Observable<ColorValue> { rgbValueRelay.asObservable() }
 
     private lazy var redSliderView = makeSliderView(title: "R", color: .systemRed)
     private lazy var greenSliderView = makeSliderView(title: "G", color: .systemGreen)
     private lazy var blueSliderView = makeSliderView(title: "B", color: .systemBlue)
-    private lazy var brightnessSliderView = ColorValueSliderView(
-        title: NSLocalizedString("colorAdjustment.brightness", comment: "Brightness slider title"),
-        minimumValue: 0,
-        maximumValue: 1,
-        value: 1,
-        tintColor: .label,
-        valueTextFormatter: { "\(Int(($0 * 100).rounded()))%" }
-    )
-
     private lazy var stackView: UIStackView = {
-        let stackView = UIStackView(arrangedSubviews: [redSliderView, greenSliderView, blueSliderView, brightnessSliderView])
+        let stackView = UIStackView(arrangedSubviews: [redSliderView, greenSliderView, blueSliderView])
         stackView.axis = .vertical
         stackView.distribution = .equalSpacing
         return stackView
@@ -47,7 +31,7 @@ final class RGBSlidersView: UIView {
         setupView()
         setupConstraints()
         bindSliderValues()
-        updateRGBValue(RGBValue(red: 128, green: 128, blue: 128, brightness: 1))
+        updateRGBValue(RGBColorValue(red: 128, green: 128, blue: 128))
     }
     
     private func setupView() {
@@ -68,15 +52,10 @@ final class RGBSlidersView: UIView {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func updateRGBValue(_ value: RGBValue) {
-        let constrainedRed = value.red.clamp0_255
-        let constrainedGreen = value.green.clamp0_255
-        let constrainedBlue = value.blue.clamp0_255
-        redSliderView.updateValue(Float(constrainedRed))
-        greenSliderView.updateValue(Float(constrainedGreen))
-        blueSliderView.updateValue(Float(constrainedBlue))
-        brightnessSliderView.updateValue(Float(value.brightness.clamp0_1))
-        brightnessSliderView.updateGradientColors([.black, .init(r: constrainedRed, g: constrainedGreen, b: constrainedBlue, a: 1)])
+    func updateRGBValue(_ value: ColorValue) {
+        redSliderView.updateValue(value.red)
+        greenSliderView.updateValue(value.green)
+        blueSliderView.updateValue(value.blue)
         updateSliderGradients()
     }
 
@@ -87,7 +66,8 @@ final class RGBSlidersView: UIView {
             maximumValue: 255,
             value: 128,
             tintColor: color,
-            valueTextFormatter: { String(Int($0.rounded())) }
+            valueStep: 1,
+            valueTextFormatter: { String($0) }
         )
     }
 
@@ -95,8 +75,7 @@ final class RGBSlidersView: UIView {
         Observable.merge(
             redSliderView.valueObservable,
             greenSliderView.valueObservable,
-            blueSliderView.valueObservable,
-            brightnessSliderView.valueObservable
+            blueSliderView.valueObservable
         )
             .subscribe(onNext: { [weak self] _ in
                 guard let self else { return }
@@ -106,12 +85,11 @@ final class RGBSlidersView: UIView {
             .disposed(by: disposeBag)
     }
 
-    private var currentRGBValue: RGBValue {
-        RGBValue(
-            red: Int(redSliderView.value.rounded()),
-            green: Int(greenSliderView.value.rounded()),
-            blue: Int(blueSliderView.value.rounded()),
-            brightness: CGFloat(brightnessSliderView.value)
+    private var currentRGBValue: RGBColorValue {
+        RGBColorValue(
+            red: redSliderView.value,
+            green: greenSliderView.value,
+            blue: blueSliderView.value
         )
     }
 

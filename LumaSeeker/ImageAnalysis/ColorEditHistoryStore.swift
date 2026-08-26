@@ -14,9 +14,9 @@ final class ColorEditHistoryStore: NSObject {
     private let fileManager: FileManager
     private let historyFileName = "color_edit_history.json"
 
-    private let historyRelay: BehaviorRelay<[ColorValue]>
-    var historyObservable: Observable<[ColorValue]> { historyRelay.asObservable() }
-    var history: [ColorValue] { historyRelay.value }
+    private let historyRelay: BehaviorRelay<[RGBColorValue]>
+    var historyObservable: Observable<[RGBColorValue]> { historyRelay.asObservable() }
+    var history: [RGBColorValue] { historyRelay.value }
 
     static var `default`: ColorEditHistoryStore = .init()
 
@@ -27,14 +27,14 @@ final class ColorEditHistoryStore: NSObject {
         historyRelay.accept(loadHistory())
     }
 
-    func appendToFirst(_ colors: [ColorValue]) {
+    func appendToFirst(_ colors: [RGBColorValue]) {
         guard !colors.isEmpty else { return }
         let history = colors + historyRelay.value
         historyRelay.accept(history)
         save(history)
     }
     
-    func appendToLast(_ colors: [ColorValue]) {
+    func appendToLast(_ colors: [RGBColorValue]) {
         guard !colors.isEmpty else { return }
         let history =  historyRelay.value + colors
         historyRelay.accept(history)
@@ -49,16 +49,16 @@ final class ColorEditHistoryStore: NSObject {
         save(history)
     }
 
-    private func loadHistory() -> [ColorValue] {
+    private func loadHistory() -> [RGBColorValue] {
         if let data = try? Data(contentsOf: historyFileURL),
-           let colors = try? JSONDecoder().decode([ColorValue].self, from: data) {
+           let colors = try? JSONDecoder().decode([RGBColorValue].self, from: data) {
             return colors
         }
 
         return []
     }
 
-    private func save(_ colors: [ColorValue]) {
+    private func save(_ colors: [RGBColorValue]) {
         guard let data = try? JSONEncoder().encode(colors) else { return }
         try? data.write(to: historyFileURL, options: .atomic)
     }

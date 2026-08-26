@@ -10,12 +10,6 @@ import UIKit
 
 final class ColorBoxView: UIView {
 
-    struct ColorBoxValue: Equatable {
-        let hue: CGFloat
-        let saturation: CGFloat
-        let brightness: CGFloat
-    }
-
     enum Layout {
         static let horizontalMargin: CGFloat = 15
         static let verticalMargin: CGFloat = 15
@@ -23,9 +17,8 @@ final class ColorBoxView: UIView {
         static let hueTouchContainerHeight: CGFloat = 20
     }
 
-    private let colorValueRelay = PublishRelay<ColorBoxValue>()
-
-    var colorValueObservable: Observable<ColorBoxValue> { colorValueRelay.asObservable() }
+    private let colorValueRelay = PublishRelay<ColorValue>()
+    var colorValueObservable: Observable<ColorValue> { colorValueRelay.asObservable() }
 
     private lazy var saturationBrightnessView: UIView = {
         let view = UIView()
@@ -84,9 +77,9 @@ final class ColorBoxView: UIView {
 
     private lazy var hueIndicatorView = makeIndicatorView(size: 28)
 
-    private var hue: CGFloat = 0.2
-    private var saturation: CGFloat = 1
-    private var brightness: CGFloat = 1
+    private var hue = 72
+    private var saturation = 100
+    private var brightness = 100
 
     override init(frame: CGRect = .zero) {
         super.init(frame: frame)
@@ -97,10 +90,10 @@ final class ColorBoxView: UIView {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func updateColorBoxValue(_ value: ColorBoxValue) {
-        hue = value.hue.clamp0_1
-        saturation = value.saturation.clamp0_1
-        brightness = value.brightness.clamp0_1
+    func updateColorBoxValue(_ value: ColorValue) {
+        hue = value.hue.clamp0_360
+        saturation = value.saturation.clamp0_100
+        brightness = value.brightness.clamp0_100
         updateAppearance()
     }
 
@@ -160,37 +153,23 @@ final class ColorBoxView: UIView {
         hueTouchContainerView.addGestureRecognizer(huePanGesture)
     }
 
-    private func updateColorArea(at location: CGPoint) {
-        let bounds = saturationBrightnessView.bounds
-        guard bounds.width > 0, bounds.height > 0 else { return }
-
-        saturation = (location.x / bounds.width).clamp0_1
-        brightness = (1 - location.y / bounds.height).clamp0_1
-        updateAppearance()
-        colorValueRelay.accept(currentValue)
-    }
-
-    private func updateHue(at location: CGPoint) {
-        let width = hueTouchContainerView.bounds.width
-        guard width > 0 else { return }
-
-        hue = (location.x / width).clamp0_1
-        updateAppearance()
-        colorValueRelay.accept(currentValue)
-    }
-
     private func updateAppearance() {
-        saturationBrightnessView.backgroundColor = UIColor(hue: hue, saturation: 1, brightness: 1, alpha: 1)
+        saturationBrightnessView.backgroundColor = UIColor(hue: normalizedHue, saturation: 1, brightness: 1, alpha: 1)
         let colorFrame = saturationBrightnessView.frame
         colorIndicatorView.center = CGPoint(
-            x: colorFrame.minX + saturation * colorFrame.width,
-            y: colorFrame.minY + (1 - brightness) * colorFrame.height
+            x: colorFrame.minX + normalizedSaturation * colorFrame.width,
+            y: colorFrame.minY + (1 - normalizedBrightness) * colorFrame.height
         )
-        colorIndicatorView.backgroundColor = UIColor(hue: hue, saturation: saturation, brightness: brightness, alpha: 1)
+        colorIndicatorView.backgroundColor = UIColor(
+            hue: normalizedHue,
+            saturation: normalizedSaturation,
+            brightness: normalizedBrightness,
+            alpha: 1
+        )
 
         let hueFrame = hueSliderView.frame
-        hueIndicatorView.center = CGPoint(x: hueFrame.minX + hue * hueFrame.width, y: hueFrame.midY)
-        hueIndicatorView.backgroundColor = UIColor(hue: hue, saturation: 1, brightness: 1, alpha: 1)
+        hueIndicatorView.center = CGPoint(x: hueFrame.minX + normalizedHue * hueFrame.width, y: hueFrame.midY)
+        hueIndicatorView.backgroundColor = UIColor(hue: normalizedHue, saturation: 1, brightness: 1, alpha: 1)
     }
 
     private func makeIndicatorView(size: CGFloat) -> UIView {
@@ -206,9 +185,17 @@ final class ColorBoxView: UIView {
         return view
     }
 
-    private var currentValue: ColorBoxValue {
-        ColorBoxValue(hue: hue, saturation: saturation, brightness: brightness)
+    private var currentValue: HSBColorValue {
+        HSBColorValue(
+            hue: hue,
+            saturation: saturation,
+            brightness: brightness
+        )
     }
+
+    private var normalizedHue: CGFloat { CGFloat(hue) / 360 }
+    private var normalizedSaturation: CGFloat { CGFloat(saturation) / 100 }
+    private var normalizedBrightness: CGFloat { CGFloat(brightness) / 100 }
 
 }
 
@@ -234,5 +221,24 @@ extension ColorBoxView {
         if gesture.state == .ended {
             colorValueRelay.accept(currentValue)
         }
+    }
+
+    private func updateColorArea(at location: CGPoint) {
+        let bounds = saturationBrightnessView.bounds
+        guard bounds.width > 0, bounds.height > 0 else { return }
+
+        saturation = Int(location.x / bounds.width * 100).clamp0_100
+        brightness = Int((1 - location.y / bounds.height) * 100).clamp0_100
+        updateAppearance()
+        colorValueRelay.accept(currentValue)
+    }
+
+    private func updateHue(at location: CGPoint) {
+        let width = hueTouchContainerView.bounds.width
+        guard width > 0 else { return }
+
+        hue = Int(location.x / width * 360).clamp0_360
+        updateAppearance()
+        colorValueRelay.accept(currentValue)
     }
 }

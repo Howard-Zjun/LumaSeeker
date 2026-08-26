@@ -85,25 +85,23 @@ extension ImageColorPickerViewController {
 
     @objc private func didTapSave() {
         guard let currentResult else { return }
-        let color = ColorValue(colorPickingResult: currentResult)
+        let color = RGBColorValue(colorPickingResult: currentResult)
         viewModel.save(color)
         navigationController?.popViewController(animated: false)
         didSaveColor?(color)
     }
 }
 
-private extension ColorValue {
+private extension RGBColorValue {
 
     init(colorPickingResult: ImageColorPickerViewModel.ColorPickingResult) {
-        var hue: CGFloat = 0
-        var saturation: CGFloat = 0
-        var brightness: CGFloat = 0
-        colorPickingResult.color.getHue(
-            &hue,
-            saturation: &saturation,
-            brightness: &brightness,
-            alpha: nil
-        )
-        self.init(hue: hue, saturation: saturation, brightness: brightness)
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        guard colorPickingResult.color.getRed(&red, green: &green, blue: &blue, alpha: nil) else {
+            self.init(red: 128, green: 128, blue: 128)
+            return
+        }
+        self.init(red: Int(red * 255), green: Int(green * 255), blue: Int(blue * 255))
     }
 }

@@ -11,12 +11,6 @@ import MyBaseExtension
 
 final class ColorWheelView: UIView {
 
-    struct ColorWheelValue: Equatable {
-        let hue: CGFloat
-        let saturation: CGFloat
-        let brightness: CGFloat
-    }
-
     enum Layout {
         static let horizontalMargin: CGFloat = 15
         static let verticalMargin: CGFloat = 15
@@ -24,8 +18,8 @@ final class ColorWheelView: UIView {
         static let brightnessSliderHeight: CGFloat = 24
     }
 
-    private let colorValueRelay = PublishRelay<ColorWheelValue>()
-    var colorValueObservable: Observable<ColorWheelValue> { colorValueRelay.asObservable() }
+    private let colorValueRelay = PublishRelay<ColorValue>()
+    var colorValueObservable: Observable<ColorValue> { colorValueRelay.asObservable() }
 
     private lazy var imageView: UIImageView = {
         let imageView = UIImageView(image: UIImage(named: "HSIBg"))
@@ -57,17 +51,17 @@ final class ColorWheelView: UIView {
     private lazy var brightnessSliderView = ColorValueSliderView(
         title: NSLocalizedString("colorAdjustment.brightness", comment: "Brightness slider title"),
         minimumValue: 0,
-        maximumValue: 1,
-        value: 1,
+        maximumValue: 100,
+        value: 100,
         tintColor: .label,
-        valueTextFormatter: { "\(Int(($0 * 100).rounded()))%" }
+        valueTextFormatter: { "\($0)%" }
     )
 
     private let disposeBag = DisposeBag()
 
-    private var hue: CGFloat = 0
-    private var saturation: CGFloat = 0
-    private var brightness: CGFloat = 1
+    private var hue = 0
+    private var saturation = 0
+    private var brightness = 100
 
     override init(frame: CGRect = .zero) {
         super.init(frame: frame)
@@ -107,12 +101,12 @@ final class ColorWheelView: UIView {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func updateColorWheelValue(_ value: ColorWheelValue) {
-        hue = min(max(value.hue, 0), 1)
-        saturation = min(max(value.saturation, 0), 1)
-        brightness = min(max(value.brightness, 0), 1)
-        brightnessSliderView.updateValue(Float(brightness))
-        brightnessSliderView.updateGradientColors([.black, .init(hue: hue, saturation: saturation, brightness: 1, alpha: 1)])
+    func updateColorWheelValue(_ value: ColorValue) {
+        hue = value.hue.clamp0_360
+        saturation = value.saturation.clamp0_100
+        brightness = value.brightness.clamp0_100
+        brightnessSliderView.updateValue(brightness)
+        brightnessSliderView.updateGradientColors([.black, .init(hue: normalizedHue, saturation: normalizedSaturation, brightness: 1, alpha: 1)])
         updateIndicatorPosition()
     }
 
@@ -133,7 +127,7 @@ final class ColorWheelView: UIView {
         brightnessSliderView.valueObservable
             .subscribe(onNext: { [weak self] value in
                 guard let self else { return }
-                brightness = CGFloat(value)
+                brightness = value
                 updateIndicatorPosition()
                 colorValueRelay.accept(currentValue)
             })
@@ -149,44 +143,39 @@ final class ColorWheelView: UIView {
         return maskLayer
     }
 
-    private func updateColor(at location: CGPoint) {
-        let wheelFrame = imageView.frame
-        guard wheelFrame.width > 0 else { return }
-
-        let center = CGPoint(x: wheelFrame.midX, y: wheelFrame.midY)
-        let radius = wheelFrame.width / 2
-        let deltaX = location.x - center.x
-        let deltaY = location.y - center.y
-        let distance = hypot(deltaX, deltaY)
-        let boundedDistance = min(distance, radius)
-        let angle = atan2(-deltaY, deltaX)
-
-        hue = angle < 0 ? angle / (2 * .pi) + 1 : angle / (2 * .pi)
-        saturation = boundedDistance / radius
-        updateIndicatorPosition()
-        colorValueRelay.accept(currentValue)
-    }
-
     private func updateIndicatorPosition() {
-        brightnessMaskView.alpha = 1 - brightness
+        brightnessMaskView.alpha = 1 - normalizedBrightness
         guard brightness > 0 else { return }
 
         let wheelFrame = imageView.frame
         guard wheelFrame.width > 0 else { return }
 
-        let radius = wheelFrame.width / 2 * saturation
+        let radius = wheelFrame.width / 2 * normalizedSaturation
         let center = CGPoint(x: wheelFrame.midX, y: wheelFrame.midY)
         let position = CGPoint(
-            x: center.x + radius * cos(hue * 2 * .pi),
-            y: center.y - radius * sin(hue * 2 * .pi)
+            x: center.x + radius * cos(normalizedHue * 2 * .pi),
+            y: center.y - radius * sin(normalizedHue * 2 * .pi)
         )
         indicatorView.center = position
-        indicatorView.backgroundColor = UIColor(hue: hue, saturation: saturation, brightness: brightness, alpha: 1)
+        indicatorView.backgroundColor = UIColor(
+            hue: normalizedHue,
+            saturation: normalizedSaturation,
+            brightness: normalizedBrightness,
+            alpha: 1
+        )
     }
 
-    private var currentValue: ColorWheelValue {
-        ColorWheelValue(hue: hue, saturation: saturation, brightness: brightness)
+    private var currentValue: HSBColorValue {
+        HSBColorValue(
+            hue: hue,
+            saturation: saturation,
+            brightness: brightness
+        )
     }
+
+    private var normalizedHue: CGFloat { CGFloat(hue) / 360 }
+    private var normalizedSaturation: CGFloat { CGFloat(saturation) / 100 }
+    private var normalizedBrightness: CGFloat { CGFloat(brightness) / 100 }
 }
 
 extension ColorWheelView {
@@ -200,6 +189,25 @@ extension ColorWheelView {
         if gesture.state == .ended {
             colorValueRelay.accept(currentValue)
         }
+    }
+
+    private func updateColor(at location: CGPoint) {
+        let wheelFrame = imageView.frame
+        guard wheelFrame.width > 0 else { return }
+
+        let center = CGPoint(x: wheelFrame.midX, y: wheelFrame.midY)
+        let radius = wheelFrame.width / 2
+        let deltaX = location.x - center.x
+        let deltaY = location.y - center.y
+        let distance = hypot(deltaX, deltaY)
+        let boundedDistance = min(distance, radius)
+        let angle = atan2(-deltaY, deltaX)
+
+        let normalizedHue = angle < 0 ? angle / (2 * .pi) + 1 : angle / (2 * .pi)
+        hue = Int(normalizedHue * 360).clamp0_360
+        saturation = Int(boundedDistance / radius * 100).clamp0_100
+        updateIndicatorPosition()
+        colorValueRelay.accept(currentValue)
     }
 
 }

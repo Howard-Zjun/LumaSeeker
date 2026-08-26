@@ -2,119 +2,167 @@
 //  ColorValue.swift
 //  LightChaser
 //
-//  Created by Howard-Zjun on 2026/8/13.
-//
 
 import UIKit
 
-struct ColorValue: Codable {
+protocol ColorValue {
 
-    let hue: CGFloat
-    let saturation: CGFloat
-    let brightness: CGFloat
+    var hue: Int { get }
+    var saturation: Int { get }
+    var brightness: Int { get }
+    var red: Int { get }
+    var green: Int { get }
+    var blue: Int { get }
+}
 
-    var color: UIColor {
-        UIColor(hue: hue, saturation: saturation, brightness: brightness, alpha: 1)
+struct HSBColorValue: ColorValue, Equatable {
+
+    let hue: Int
+    let saturation: Int
+    let brightness: Int
+
+    var red: Int { ColorConversion.rgb(fromHue: hue, saturation: saturation, brightness: brightness).red }
+    var green: Int { ColorConversion.rgb(fromHue: hue, saturation: saturation, brightness: brightness).green }
+    var blue: Int { ColorConversion.rgb(fromHue: hue, saturation: saturation, brightness: brightness).blue }
+
+    init(hue: Int, saturation: Int, brightness: Int) {
+        self.hue = hue.clamp0_360
+        self.saturation = saturation.clamp0_100
+        self.brightness = brightness.clamp0_100
     }
+}
 
-    init(hue: CGFloat, saturation: CGFloat, brightness: CGFloat) {
-        self.hue = hue.clamp0_1
-        self.saturation = saturation.clamp0_1
-        self.brightness = brightness.clamp0_1
-    }
+struct RGBColorValue: ColorValue, Codable, Equatable {
+
+    let red: Int
+    let green: Int
+    let blue: Int
+
+    var hue: Int { ColorConversion.hsb(fromRed: red, green: green, blue: blue).hue }
+    var saturation: Int { ColorConversion.hsb(fromRed: red, green: green, blue: blue).saturation }
+    var brightness: Int { ColorConversion.hsb(fromRed: red, green: green, blue: blue).brightness }
 
     init(red: Int, green: Int, blue: Int) {
-        self.init(rgbValue: RGBSlidersView.RGBValue(red: red, green: green, blue: blue, brightness: 1))
+        self.red = red.clamp0_255
+        self.green = green.clamp0_255
+        self.blue = blue.clamp0_255
     }
 
-    init(color: UIColor) {
-        var red: CGFloat = 0
-        var green: CGFloat = 0
-        var blue: CGFloat = 0
-        guard color.getRed(&red, green: &green, blue: &blue, alpha: nil) else {
-            self.init(red: 128, green: 128, blue: 128)
+    init(hsbColorValue: HSBColorValue) {
+        self.init(red: hsbColorValue.red, green: hsbColorValue.green, blue: hsbColorValue.blue)
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        if let red = try? container.decode(Int.self, forKey: .red),
+           let green = try? container.decode(Int.self, forKey: .green),
+           let blue = try? container.decode(Int.self, forKey: .blue) {
+            self.init(red: red, green: green, blue: blue)
             return
         }
-        self.init(
-            red: Int((red * 255).rounded()),
-            green: Int((green * 255).rounded()),
-            blue: Int((blue * 255).rounded())
-        )
+
+        if let hue = try? container.decode(Int.self, forKey: .hue),
+           let saturation = try? container.decode(Int.self, forKey: .saturation),
+           let brightness = try? container.decode(Int.self, forKey: .brightness) {
+            self.init(hsbColorValue: HSBColorValue(hue: hue, saturation: saturation, brightness: brightness))
+            return
+        }
+
+        self.init(hsbColorValue: HSBColorValue(
+            hue: Int(try container.decode(CGFloat.self, forKey: .hue) * 360),
+            saturation: Int(try container.decode(CGFloat.self, forKey: .saturation) * 100),
+            brightness: Int(try container.decode(CGFloat.self, forKey: .brightness) * 100)
+        ))
     }
 
-    init(rgbValue: RGBSlidersView.RGBValue) {
-        let color = UIColor(
-            red: CGFloat(rgbValue.red.clamp0_255) / 255,
-            green: CGFloat(rgbValue.green.clamp0_255) / 255,
-            blue: CGFloat(rgbValue.blue.clamp0_255) / 255,
-            alpha: 1
-        )
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(red, forKey: .red)
+        try container.encode(green, forKey: .green)
+        try container.encode(blue, forKey: .blue)
+    }
 
-        var convertedHue: CGFloat = 0
-        var convertedSaturation: CGFloat = 0
-        var ignoredBrightness: CGFloat = 0
-        var alpha: CGFloat = 0
-        color.getHue(
-            &convertedHue,
-            saturation: &convertedSaturation,
-            brightness: &ignoredBrightness,
-            alpha: &alpha
-        )
-
-        hue = convertedHue
-        saturation = convertedSaturation
-        brightness = rgbValue.brightness.clamp0_1
+    private enum CodingKeys: String, CodingKey {
+        case hue
+        case saturation
+        case brightness
+        case red
+        case green
+        case blue
     }
 }
 
 extension ColorValue {
 
-    var colorWheelValue: ColorWheelView.ColorWheelValue {
-        return ColorWheelView.ColorWheelValue(
-            hue: hue,
-            saturation: saturation,
-            brightness: brightness
+    var color: UIColor {
+        UIColor(red: CGFloat(red) / 255, green: CGFloat(green) / 255, blue: CGFloat(blue) / 255, alpha: 1)
+    }
+
+    var hsbColorValue: HSBColorValue {
+        guard let ret = self as? HSBColorValue else {
+            return HSBColorValue(hue: hue, saturation: saturation, brightness: brightness)
+        }
+        return ret
+    }
+
+    var rgbColorValue: RGBColorValue {
+        guard let ret = self as? RGBColorValue else {
+            return RGBColorValue(red: red, green: green, blue: blue)
+        }
+        return ret
+    }
+
+    var rgbText: String { "RGB(\(red), \(green), \(blue))" }
+
+    var hexText: String { String(format: "#%02X%02X%02X", red, green, blue) }
+}
+
+private enum ColorConversion {
+
+    static func hsb(fromRed red: Int, green: Int, blue: Int) -> (hue: Int, saturation: Int, brightness: Int) {
+        let maximum = max(red, green, blue)
+        let minimum = min(red, green, blue)
+        let difference = maximum - minimum
+
+        guard difference > 0 else { return (0, 0, Int(CGFloat(maximum) / 255 * 100)) }
+
+        let hue: Int
+        if maximum == red {
+            hue = Int(60 * (CGFloat(green - blue) / CGFloat(difference)))
+        } else if maximum == green {
+            hue = Int(60 * (CGFloat(blue - red) / CGFloat(difference) + 2))
+        } else {
+            hue = Int(60 * (CGFloat(red - green) / CGFloat(difference) + 4))
+        }
+
+        return (
+            hue < 0 ? hue + 360 : hue,
+            Int(CGFloat(difference) / CGFloat(maximum) * 100),
+            Int(CGFloat(maximum) / 255 * 100)
         )
     }
 
-    var colorBoxValue: ColorBoxView.ColorBoxValue {
-        return ColorBoxView.ColorBoxValue(
-            hue: hue,
-            saturation: saturation,
-            brightness: brightness
-        )
-    }
+    static func rgb(fromHue hue: Int, saturation: Int, brightness: Int) -> (red: Int, green: Int, blue: Int) {
+        let normalizedHue = hue.clamp0_360
+        let normalizedSaturation = CGFloat(saturation.clamp0_100) / 100
+        let normalizedBrightness = CGFloat(brightness.clamp0_100) / 100
+        let sector = normalizedHue / 60 % 6
+        let fraction = CGFloat(normalizedHue) / 60 - CGFloat(normalizedHue / 60)
+        let value = normalizedBrightness * 255
+        let p = value * (1 - normalizedSaturation)
+        let q = value * (1 - fraction * normalizedSaturation)
+        let t = value * (1 - (1 - fraction) * normalizedSaturation)
 
-    var rgbValue0_1: (red: CGFloat, green: CGFloat, blue: CGFloat, brightness: CGFloat)  {
-        var red: CGFloat = 0
-        var green: CGFloat = 0
-        var blue: CGFloat = 0
-        var alpha: CGFloat = 0
-        color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
-        return (red, green, blue, brightness)
-    }
+        let components: (CGFloat, CGFloat, CGFloat)
+        switch sector {
+        case 0: components = (value, t, p)
+        case 1: components = (q, value, p)
+        case 2: components = (p, value, t)
+        case 3: components = (p, q, value)
+        case 4: components = (t, p, value)
+        default: components = (value, p, q)
+        }
 
-    var rgbValue0_255: RGBSlidersView.RGBValue {
-        var red: CGFloat = 0
-        var green: CGFloat = 0
-        var blue: CGFloat = 0
-        var alpha: CGFloat = 0
-        color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
-        return RGBSlidersView.RGBValue(
-            red: Int((red * 255).rounded()),
-            green: Int((green * 255).rounded()),
-            blue: Int((blue * 255).rounded()),
-            brightness: brightness
-        )
-    }
-
-    var rgbText: String {
-        let value = rgbValue0_255
-        return "RGB(\(value.red), \(value.green), \(value.blue))"
-    }
-
-    var hexText: String {
-        let value = rgbValue0_255
-        return String(format: "#%02X%02X%02X", value.red, value.green, value.blue)
+        return (Int(components.0), Int(components.1), Int(components.2))
     }
 }

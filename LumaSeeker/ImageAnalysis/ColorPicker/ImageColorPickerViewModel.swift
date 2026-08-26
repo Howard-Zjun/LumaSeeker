@@ -63,7 +63,7 @@ final class ImageColorPickerViewModel {
     }
 
     func save(_ color: ColorValue) {
-        colorEditHistoryStore.appendToFirst([color])
+        colorEditHistoryStore.appendToFirst([color.rgbColorValue])
     }
 
     private func sampleImage(from image: CGImage, centeredAt point: CGPoint) -> CGImage? {

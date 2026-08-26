@@ -10,11 +10,12 @@ import UIKit
 
 final class ColorValueSliderView: UIView {
 
-    private let valueRelay = PublishRelay<Float>()
-    private let valueTextFormatter: (Float) -> String
+    private let valueTextFormatter: (Int) -> String
+    private let valueStep: Int?
 
-    var valueObservable: Observable<Float> { valueRelay.asObservable() }
-    var value: Float { slider.value }
+    private let valueRelay = PublishRelay<Int>()
+    var valueObservable: Observable<Int> { valueRelay.asObservable() }
+    var value: Int { Int(slider.value) }
 
     private lazy var titleLabel: UILabel = {
         let label = UILabel()
@@ -51,12 +52,21 @@ final class ColorValueSliderView: UIView {
         return label
     }()
 
-    init(title: String, minimumValue: Float, maximumValue: Float, value: Float, tintColor: UIColor, valueTextFormatter: @escaping (Float) -> String) {
+    init(
+        title: String,
+        minimumValue: Int,
+        maximumValue: Int,
+        value: Int,
+        tintColor: UIColor,
+        valueStep: Int? = nil,
+        valueTextFormatter: @escaping (Int) -> String
+    ) {
         self.valueTextFormatter = valueTextFormatter
+        self.valueStep = valueStep
         super.init(frame: .zero)
         titleLabel.text = title
-        slider.minimumValue = minimumValue
-        slider.maximumValue = maximumValue
+        slider.minimumValue = Float(minimumValue)
+        slider.maximumValue = Float(maximumValue)
         slider.tintColor = tintColor
         setupView()
         setupConstraints()
@@ -65,9 +75,10 @@ final class ColorValueSliderView: UIView {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func updateValue(_ value: Float) {
-        slider.value = min(max(value, slider.minimumValue), slider.maximumValue)
-        valueLabel.text = valueTextFormatter(slider.value)
+    func updateValue(_ value: Int) {
+        let normalizedValue = normalizedValue(value)
+        slider.value = Float(normalizedValue)
+        valueLabel.text = valueTextFormatter(normalizedValue)
     }
 
     func updateGradientColors(_ colors: [UIColor]) {
@@ -107,12 +118,22 @@ final class ColorValueSliderView: UIView {
             make.width.equalTo(36)
         }
     }
+
+    private func normalizedValue(_ value: Int) -> Int {
+        let minimumValue = Int(slider.minimumValue)
+        let maximumValue = Int(slider.maximumValue)
+        let clampedValue = min(max(value, minimumValue), maximumValue)
+        guard let valueStep, valueStep > 0 else { return clampedValue }
+        return ((clampedValue - minimumValue) / valueStep) * valueStep + minimumValue
+    }
 }
 
 extension ColorValueSliderView {
 
     @objc private func didChangeValue(_ sender: UISlider) {
-        valueLabel.text = valueTextFormatter(sender.value)
-        valueRelay.accept(sender.value)
+        let value = normalizedValue(Int(sender.value))
+        sender.value = Float(value)
+        valueLabel.text = valueTextFormatter(value)
+        valueRelay.accept(value)
     }
 }
