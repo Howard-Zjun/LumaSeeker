@@ -1,5 +1,5 @@
 PODS:
-  - MyBaseExtension (0.0.7)
+  - MyBaseExtension (0.0.8)
   - RxCocoa (6.9.0):
     - RxRelay (= 6.9.0)
     - RxSwift (= 6.9.0)
@@ -23,7 +23,7 @@ SPEC REPOS:
     - SnapKit
 
 SPEC CHECKSUMS:
-  MyBaseExtension: a987bd67255506938ad080743181a81eb25fc1f1
+  MyBaseExtension: 15d9b3ede7cfa3f83b5014ac6a9e0b7f970754f8
   RxCocoa: ac16414696ae706516be3e1ab00fcce5bdc9be8a
   RxRelay: 6b0c930e5cef57d5fe2032571e5e65b78e3cbdb1
   RxSwift: 31649ace6aceeb422e16ff71c60804f9c3281ed9
