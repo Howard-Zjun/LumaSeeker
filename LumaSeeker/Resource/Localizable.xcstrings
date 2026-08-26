@@ -341,6 +341,74 @@
         }
       }
     },
+    "permission.camera.denied.message" : {
+      "comment" : "Camera permission denied alert message",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera access is disabled. Enable it in Settings to take photos."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相机权限未开启，请前往设置允许访问相机后再拍照。"
+          }
+        }
+      }
+    },
+    "permission.camera.denied.title" : {
+      "comment" : "Camera permission denied alert title",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera Access Required"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要相机权限"
+          }
+        }
+      }
+    },
+    "permission.settings.cancel" : {
+      "comment" : "Permission settings alert cancel action",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        }
+      }
+    },
+    "permission.settings.open" : {
+      "comment" : "Permission settings alert open settings action",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前往设置"
+          }
+        }
+      }
+    },
     "settings.feedback" : {
       "comment" : "Feedback alert title\nFeedback setting",
       "localizations" : {

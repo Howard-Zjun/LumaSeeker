@@ -36,6 +36,7 @@
 		3964BDBE302C5626006C980D /* RGBSlidersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDBD302C5626006C980D /* RGBSlidersView.swift */; };
 		3964BDC0302C659E006C980D /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDBF302C659E006C980D /* WebViewController.swift */; };
 		3964BDC3302C703E006C980D /* SettingsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDC2302C703E006C980D /* SettingsCell.swift */; };
+		397582E6303ECDB0005F9BA6 /* Permission+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 397582E5303ECDB0005F9BA6 /* Permission+Extension.swift */; };
 		399B0618303A0899000DC210 /* UIImage+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B0617303A0899000DC210 /* UIImage+Extension.swift */; };
 		399B061A303A0E2F000DC210 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B0619303A0E2F000DC210 /* UIView+Extension.swift */; };
 		39BFDB97303C9419002C3838 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39BFDB96303C9419002C3838 /* SceneDelegate.swift */; };
@@ -77,6 +78,7 @@
 		3964BDBD302C5626006C980D /* RGBSlidersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RGBSlidersView.swift; sourceTree = "<group>"; };
 		3964BDBF302C659E006C980D /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
 		3964BDC2302C703E006C980D /* SettingsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsCell.swift; sourceTree = "<group>"; };
+		397582E5303ECDB0005F9BA6 /* Permission+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Permission+Extension.swift"; sourceTree = "<group>"; };
 		399B0617303A0899000DC210 /* UIImage+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Extension.swift"; sourceTree = "<group>"; };
 		399B0619303A0E2F000DC210 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		39BFDB96303C9419002C3838 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -215,6 +217,7 @@
 				3945D4A7302DDD5F00898893 /* Notification+Extension.swift */,
 				399B0617303A0899000DC210 /* UIImage+Extension.swift */,
 				399B0619303A0E2F000DC210 /* UIView+Extension.swift */,
+				397582E5303ECDB0005F9BA6 /* Permission+Extension.swift */,
 			);
 			path = Extension;
 			sourceTree = "<group>";
@@ -366,6 +369,7 @@
 				A11900051900000000000005 /* ImageColorPickerViewModel.swift in Sources */,
 				3964BDBC302C561D006C980D /* ColorBoxView.swift in Sources */,
 				3964BDC3302C703E006C980D /* SettingsCell.swift in Sources */,
+				397582E6303ECDB0005F9BA6 /* Permission+Extension.swift in Sources */,
 				390E32B2302CD72400F89609 /* Int+Extension.swift in Sources */,
 				3945D4A6302DBD5D00898893 /* ColorEditHistoryStore.swift in Sources */,
 				390B17EE302B325C00B7136F /* AppDelegate.swift in Sources */,

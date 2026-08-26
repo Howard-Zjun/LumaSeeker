@@ -103,7 +103,9 @@ extension ImageAnalysisViewController: ImageAnalysisViewDelegate {
     }
 
     func imageAnalysisViewDidTapCapturePhoto(_ imageAnalysisView: ImageAnalysisView) {
-        presentCameraPicker()
+        requestCameraPermissionWith { [weak self] in
+            self?.presentCameraPicker()
+        }
     }
 
     func imageAnalysisViewDidTapEditSelectedColor(_ imageAnalysisView: ImageAnalysisView) {
