@@ -35,10 +35,10 @@ final class ColorAdjustmentView: UIView {
     }()
 
     private lazy var colorRGBLabel = makeColorValueLabel()
-    private lazy var colorHEXLabel = makeColorValueLabel()
+    private lazy var colorHSBLabel = makeColorValueLabel()
 
     private lazy var colorInfoStackView: UIStackView = {
-        let stackView = UIStackView(arrangedSubviews: [colorRGBLabel, colorHEXLabel])
+        let stackView = UIStackView(arrangedSubviews: [colorRGBLabel, colorHSBLabel])
         stackView.axis = .vertical
         stackView.spacing = 4
         stackView.alignment = .leading
@@ -299,7 +299,7 @@ final class ColorAdjustmentView: UIView {
         currentColorValue = value
         colorPreviewView.backgroundColor = value.color
         colorRGBLabel.text = value.rgbText
-        colorHEXLabel.text = value.hexText
+        colorHSBLabel.text = value.hsbText
         colorWheelView.updateColorWheelValue(value)
         colorBoxView.updateColorBoxValue(value)
         rgbSlidersView.updateRGBValue(value)
@@ -336,6 +336,10 @@ final class ColorAdjustmentView: UIView {
 
     func setHistoryDataSource(_ dataSource: UICollectionViewDataSource) {
         historyCollectionView.dataSource = dataSource
+    }
+
+    func setHistoryDelegate(_ delegate: UICollectionViewDelegate) {
+        historyCollectionView.delegate = delegate
     }
 
     private func renderSelectedMode() {

@@ -78,10 +78,10 @@ final class ImageAnalysisView: UIView {
     private lazy var mainColorsStackView = makeColorStackView()
     private lazy var selectedColorSwatchView = makeSelectedColorSwatchView()
     private lazy var selectedColorRGBLabel = makeColorValueLabel(text: "")
-    private lazy var selectedColorHEXLabel = makeColorValueLabel(text: "")
+    private lazy var selectedColorHSBLabel = makeColorValueLabel(text: "")
 
     private lazy var selectedColorInfoStackView: UIStackView = {
-        let stackView = UIStackView(arrangedSubviews: [selectedColorRGBLabel, selectedColorHEXLabel])
+        let stackView = UIStackView(arrangedSubviews: [selectedColorRGBLabel, selectedColorHSBLabel])
         stackView.axis = .vertical
         stackView.spacing = 4
         stackView.alignment = .leading
@@ -169,7 +169,7 @@ final class ImageAnalysisView: UIView {
     func displaySelectedColor(_ color: ColorValue) {
         selectedColorSwatchView.backgroundColor = color.color
         selectedColorRGBLabel.text = color.rgbText
-        selectedColorHEXLabel.text = color.hexText
+        selectedColorHSBLabel.text = color.hsbText
         editSelectedColorButton.isHidden = false
     }
 

@@ -115,6 +115,8 @@ extension ColorValue {
     var rgbText: String { "RGB(\(red), \(green), \(blue))" }
 
     var hexText: String { String(format: "#%02X%02X%02X", red, green, blue) }
+
+    var hsbText: String { "HSB(\(hue)°, \(saturation)%, \(brightness)%)" }
 }
 
 private enum ColorConversion {

@@ -22,6 +22,7 @@ final class ColorAdjustmentViewController: UIViewController {
         view = colorAdjustmentView
         colorAdjustmentView.delegate = self
         colorAdjustmentView.setHistoryDataSource(self)
+        colorAdjustmentView.setHistoryDelegate(self)
     }
 
     override func viewDidLoad() {
@@ -103,5 +104,13 @@ extension ColorAdjustmentViewController: UICollectionViewDataSource {
         cell.contentView.layer.borderColor = UIColor.separator.cgColor
         cell.accessibilityLabel = "\(color.rgbText) \(color.hexText)"
         return cell
+    }
+}
+
+extension ColorAdjustmentViewController: UICollectionViewDelegate {
+
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        guard let color = viewModel.colorEditHistory(at: indexPath.item) else { return }
+        colorAdjustmentView.displayColor(color)
     }
 }
