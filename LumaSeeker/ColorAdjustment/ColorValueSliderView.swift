@@ -8,6 +8,14 @@ import RxSwift
 import SnapKit
 import UIKit
 
+struct ColorValueInputRequest {
+    let title: String
+    let initialValue: Int
+    let minimumValue: Int
+    let maximumValue: Int
+    let onConfirm: (Int) -> Void
+}
+
 final class ColorValueSliderView: UIView {
 
     private let valueTextFormatter: (Int) -> String
@@ -15,6 +23,10 @@ final class ColorValueSliderView: UIView {
 
     private let valueRelay = PublishRelay<Int>()
     var valueObservable: Observable<Int> { valueRelay.asObservable() }
+
+    private let inputRequestRelay = PublishRelay<ColorValueInputRequest>()
+    var inputRequestObservable: Observable<ColorValueInputRequest> { inputRequestRelay.asObservable() }
+
     var value: Int { Int(slider.value) }
 
     private lazy var titleLabel: UILabel = {
@@ -47,8 +59,12 @@ final class ColorValueSliderView: UIView {
         let label = UILabel()
         label.font = .preferredFont(forTextStyle: .subheadline)
         label.textColor = .detailTextColor
-        label.textAlignment = .right
+        label.textAlignment = .center
         label.adjustsFontSizeToFitWidth = true
+        label.isUserInteractionEnabled = true
+        label.backgroundColor = .systemGray4
+        label.layer.cornerRadius = 4
+        label.clipsToBounds = true
         return label
     }()
 
@@ -76,9 +92,7 @@ final class ColorValueSliderView: UIView {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     func updateValue(_ value: Int) {
-        let normalizedValue = normalizedValue(value)
-        slider.value = Float(normalizedValue)
-        valueLabel.text = valueTextFormatter(normalizedValue)
+        applyValue(value, emitsEvent: false)
     }
 
     func updateGradientColors(_ colors: [UIColor]) {
@@ -99,6 +113,7 @@ final class ColorValueSliderView: UIView {
         layer.addSublayer(gradientLayer)
         addSubview(slider)
         addSubview(valueLabel)
+        valueLabel.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(didTapValueLabel)))
     }
 
     private func setupConstraints() {
@@ -126,14 +141,40 @@ final class ColorValueSliderView: UIView {
         guard let valueStep, valueStep > 0 else { return clampedValue }
         return ((clampedValue - minimumValue) / valueStep) * valueStep + minimumValue
     }
+
+    private func applyValue(_ value: Int, emitsEvent: Bool) {
+        let normalizedValue = normalizedValue(value)
+        slider.value = Float(normalizedValue)
+        valueLabel.text = valueTextFormatter(normalizedValue)
+
+        if emitsEvent {
+            valueRelay.accept(normalizedValue)
+        }
+    }
+
+    private func requestValueInput() {
+        let request = ColorValueInputRequest(
+            title: titleLabel.text ?? NSLocalizedString(
+                "colorAdjustment.valueInput.defaultTitle",
+                comment: "Default manual value input title"
+            ),
+            initialValue: value,
+            minimumValue: Int(slider.minimumValue),
+            maximumValue: Int(slider.maximumValue)
+        ) { [weak self] value in
+            self?.applyValue(value, emitsEvent: true)
+        }
+        inputRequestRelay.accept(request)
+    }
 }
 
 extension ColorValueSliderView {
 
     @objc private func didChangeValue(_ sender: UISlider) {
-        let value = normalizedValue(Int(sender.value))
-        sender.value = Float(value)
-        valueLabel.text = valueTextFormatter(value)
-        valueRelay.accept(value)
+        applyValue(Int(sender.value), emitsEvent: true)
+    }
+
+    @objc private func didTapValueLabel() {
+        requestValueInput()
     }
 }

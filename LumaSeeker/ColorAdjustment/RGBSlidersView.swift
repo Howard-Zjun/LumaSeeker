@@ -15,6 +15,13 @@ final class RGBSlidersView: UIView {
 
     private let rgbValueRelay = PublishRelay<ColorValue>()
     var rgbValueObservable: Observable<ColorValue> { rgbValueRelay.asObservable() }
+    var inputRequestObservable: Observable<ColorValueInputRequest> {
+        Observable.merge(
+            redSliderView.inputRequestObservable,
+            greenSliderView.inputRequestObservable,
+            blueSliderView.inputRequestObservable
+        )
+    }
 
     private lazy var redSliderView = makeSliderView(title: "R", color: .systemRed)
     private lazy var greenSliderView = makeSliderView(title: "G", color: .systemGreen)

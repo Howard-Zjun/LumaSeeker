@@ -20,6 +20,7 @@ final class ColorWheelView: UIView {
 
     private let colorValueRelay = PublishRelay<ColorValue>()
     var colorValueObservable: Observable<ColorValue> { colorValueRelay.asObservable() }
+    var inputRequestObservable: Observable<ColorValueInputRequest> { brightnessSliderView.inputRequestObservable }
 
     private lazy var imageView: UIImageView = {
         let imageView = UIImageView(image: UIImage(named: "HSIBg"))

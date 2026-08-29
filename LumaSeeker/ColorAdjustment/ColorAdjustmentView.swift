@@ -18,6 +18,13 @@ final class ColorAdjustmentView: UIView {
 
     weak var delegate: ColorAdjustmentViewDelegate?
 
+    var inputRequestObservable: Observable<ColorValueInputRequest> {
+        Observable.merge(
+            colorWheelView.inputRequestObservable,
+            rgbSlidersView.inputRequestObservable
+        )
+    }
+
     private enum Layout {
         static let horizontalMargin: CGFloat = 24
         static let modeContainerWidth: CGFloat = 72

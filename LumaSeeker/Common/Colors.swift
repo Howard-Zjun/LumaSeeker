@@ -13,6 +13,8 @@ extension UIColor {
     static let mainBackground = hex_E6E6E6_100
     static let titleTextColor = hex_000000_100
     static let detailTextColor = hex_000000_060
+    static let confirmationButtonColor = UIColor.systemBlue
+    static let warningTextColor = UIColor.systemRed
     static let tabBarSelectedItemColor = hex_000000_080
     static let tabBarUnselectedItemColor = hex_000000_050
     static let loadBackground = hex_000000_050

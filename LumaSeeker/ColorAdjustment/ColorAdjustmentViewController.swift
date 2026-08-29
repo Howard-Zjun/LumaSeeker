@@ -55,6 +55,13 @@ final class ColorAdjustmentViewController: UIViewController {
             .bind(with: self) { owner, _ in owner.colorAdjustmentView.reloadHistory() }
             .disposed(by: disposeBag)
 
+        colorAdjustmentView.inputRequestObservable
+            .observe(on: MainScheduler.instance)
+            .subscribe(with: self) { owner, request in
+                owner.presentValueInput(for: request)
+            }
+            .disposed(by: disposeBag)
+
         setColorToEditObserver = NotificationCenter.default.addObserver(
             forName: .setColorToEdit,
             object: nil,
@@ -71,6 +78,20 @@ final class ColorAdjustmentViewController: UIViewController {
         ) { [weak self] _ in
             self?.colorAdjustmentView.highlightHistoryItem(at: 0)
         }
+    }
+}
+
+private extension ColorAdjustmentViewController {
+
+    func presentValueInput(for request: ColorValueInputRequest) {
+        let inputViewController = ColorValueInputViewController(
+            title: request.title,
+            initialValue: request.initialValue,
+            minimumValue: request.minimumValue,
+            maximumValue: request.maximumValue
+        )
+        inputViewController.onConfirm = request.onConfirm
+        present(inputViewController, animated: true)
     }
 }
 
