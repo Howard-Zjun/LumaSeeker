@@ -21,6 +21,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window?.backgroundColor = .systemBackground
         setWindowRootController()
         window?.makeKeyAndVisible()
+        handleSharedImageURL(connectionOptions.urlContexts.first?.url)
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
@@ -51,13 +52,58 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // to restore the scene back to its current state.
     }
 
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        handleSharedImageURL(URLContexts.first?.url)
+    }
+
 
 }
 
 extension SceneDelegate {
-    
+
     func setWindowRootController() {
         window?.rootViewController = HomeViewController()
     }
+
 }
 
+extension SceneDelegate {
+
+    private func handleSharedImageURL(_ url: URL?) {
+        guard let url,
+              url.scheme == "lumaseeker",
+              url.host == "analyze-shared-image",
+              let fileName = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?
+                .first(where: { $0.name == "fileName" })?
+                .value,
+              fileName == URL(fileURLWithPath: fileName).lastPathComponent,
+              let image = loadSharedImage(fileName: fileName),
+              let homeViewController = window?.rootViewController as? HomeViewController,
+              let navigationController = homeViewController.viewControllers?.first as? UINavigationController,
+              let imageAnalysisViewController = navigationController.viewControllers.first as? ImageAnalysisViewController else {
+            return
+        }
+
+        homeViewController.selectedIndex = 0
+        navigationController.popToRootViewController(animated: false)
+        imageAnalysisViewController.loadViewIfNeeded()
+        imageAnalysisViewController.analyzeSharedImage(image)
+    }
+
+    private func loadSharedImage(fileName: String) -> UIImage? {
+        guard let containerURL = FileManager.default.containerURL(
+            forSecurityApplicationGroupIdentifier: "group.com.ZJExplore.LumaSeeker"
+        ) else {
+            return nil
+        }
+
+        let fileURL = containerURL
+            .appendingPathComponent("SharedImages", isDirectory: true)
+            .appendingPathComponent(fileName)
+        defer { try? FileManager.default.removeItem(at: fileURL) }
+
+        guard let data = try? Data(contentsOf: fileURL) else { return nil }
+        return UIImage(data: data)
+    }
+}

@@ -36,6 +36,9 @@
 		3964BDBE302C5626006C980D /* RGBSlidersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDBD302C5626006C980D /* RGBSlidersView.swift */; };
 		3964BDC0302C659E006C980D /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDBF302C659E006C980D /* WebViewController.swift */; };
 		3964BDC3302C703E006C980D /* SettingsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDC2302C703E006C980D /* SettingsCell.swift */; };
+		3969F58E30445BA900C98681 /* LumaSeekerShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3969F58430445BA900C98681 /* LumaSeekerShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3969F5A430446A5600C98681 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3969F5A230446A5600C98681 /* ShareViewController.swift */; };
+		3969F5A630446A5600C98681 /* MainInterface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3969F5A130446A5600C98681 /* MainInterface.storyboard */; };
 		397582E6303ECDB0005F9BA6 /* Permission+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 397582E5303ECDB0005F9BA6 /* Permission+Extension.swift */; };
 		399B0618303A0899000DC210 /* UIImage+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B0617303A0899000DC210 /* UIImage+Extension.swift */; };
 		399B061A303A0E2F000DC210 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B0619303A0E2F000DC210 /* UIView+Extension.swift */; };
@@ -45,6 +48,30 @@
 		A11900031900000000000003 /* ImageColorPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11900041900000000000004 /* ImageColorPickerView.swift */; };
 		A11900051900000000000005 /* ImageColorPickerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11900061900000000000006 /* ImageColorPickerViewModel.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3969F58C30445BA900C98681 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 390B17C0302B324600B7136F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3969F58330445BA900C98681;
+			remoteInfo = LumaSeekerShareExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3969F59330445BA900C98681 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3969F58E30445BA900C98681 /* LumaSeekerShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		390B17C8302B324600B7136F /* LumaSeeker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LumaSeeker.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -78,6 +105,12 @@
 		3964BDBD302C5626006C980D /* RGBSlidersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RGBSlidersView.swift; sourceTree = "<group>"; };
 		3964BDBF302C659E006C980D /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
 		3964BDC2302C703E006C980D /* SettingsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsCell.swift; sourceTree = "<group>"; };
+		3969F58430445BA900C98681 /* LumaSeekerShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LumaSeekerShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3969F5943044676500C98681 /* LumaSeeker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LumaSeeker.entitlements; sourceTree = "<group>"; };
+		3969F59E30446A5600C98681 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3969F59F30446A5600C98681 /* LumaSeekerShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LumaSeekerShareExtension.entitlements; sourceTree = "<group>"; };
+		3969F5A030446A5600C98681 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/MainInterface.storyboard; sourceTree = "<group>"; };
+		3969F5A230446A5600C98681 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		397582E5303ECDB0005F9BA6 /* Permission+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Permission+Extension.swift"; sourceTree = "<group>"; };
 		399B0617303A0899000DC210 /* UIImage+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Extension.swift"; sourceTree = "<group>"; };
 		399B0619303A0E2F000DC210 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
@@ -101,6 +134,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		3969F58130445BA900C98681 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -108,6 +148,7 @@
 			isa = PBXGroup;
 			children = (
 				390B17E9302B325C00B7136F /* LumaSeeker */,
+				3969F5A330446A5600C98681 /* LumaSeekerShareExtension */,
 				390B17C9302B324600B7136F /* Products */,
 				89F50EC7EC5E271F19E26193 /* Pods */,
 				A1005BA82E3A25651463A760 /* Frameworks */,
@@ -118,6 +159,7 @@
 			isa = PBXGroup;
 			children = (
 				390B17C8302B324600B7136F /* LumaSeeker.app */,
+				3969F58430445BA900C98681 /* LumaSeekerShareExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -125,6 +167,7 @@
 		390B17E9302B325C00B7136F /* LumaSeeker */ = {
 			isa = PBXGroup;
 			children = (
+				3969F5943044676500C98681 /* LumaSeeker.entitlements */,
 				390B17F8302B692A00B7136F /* Common */,
 				390B17F7302B582700B7136F /* Resource */,
 				390B17FB302B7A2500B7136F /* ImageAnalysis */,
@@ -199,6 +242,17 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
+		3969F5A330446A5600C98681 /* LumaSeekerShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				3969F59E30446A5600C98681 /* Info.plist */,
+				3969F59F30446A5600C98681 /* LumaSeekerShareExtension.entitlements */,
+				3969F5A130446A5600C98681 /* MainInterface.storyboard */,
+				3969F5A230446A5600C98681 /* ShareViewController.swift */,
+			);
+			path = LumaSeekerShareExtension;
+			sourceTree = "<group>";
+		};
 		397AB146303364530076E3CB /* ColorPicker */ = {
 			isa = PBXGroup;
 			children = (
@@ -253,15 +307,36 @@
 				390B17C5302B324600B7136F /* Frameworks */,
 				390B17C6302B324600B7136F /* Resources */,
 				E182F03D3228025254D068C5 /* [CP] Embed Pods Frameworks */,
+				3969F59330445BA900C98681 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				3969F58D30445BA900C98681 /* PBXTargetDependency */,
 			);
 			name = LumaSeeker;
 			productName = LightChaser;
 			productReference = 390B17C8302B324600B7136F /* LumaSeeker.app */;
 			productType = "com.apple.product-type.application";
+		};
+		3969F58330445BA900C98681 /* LumaSeekerShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3969F59030445BA900C98681 /* Build configuration list for PBXNativeTarget "LumaSeekerShareExtension" */;
+			buildPhases = (
+				3969F58030445BA900C98681 /* Sources */,
+				3969F58130445BA900C98681 /* Frameworks */,
+				3969F58230445BA900C98681 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LumaSeekerShareExtension;
+			packageProductDependencies = (
+			);
+			productName = LumaSeekerShareExtension;
+			productReference = 3969F58430445BA900C98681 /* LumaSeekerShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -270,11 +345,14 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2640;
+				LastSwiftUpdateCheck = 2660;
 				LastUpgradeCheck = 2640;
 				TargetAttributes = {
 					390B17C7302B324600B7136F = {
 						CreatedOnToolsVersion = 26.4.1;
+					};
+					3969F58330445BA900C98681 = {
+						CreatedOnToolsVersion = 26.6;
 					};
 				};
 			};
@@ -294,6 +372,7 @@
 			projectRoot = "";
 			targets = (
 				390B17C7302B324600B7136F /* LumaSeeker */,
+				3969F58330445BA900C98681 /* LumaSeekerShareExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -307,6 +386,14 @@
 				390B17EC302B325C00B7136F /* LaunchScreen.storyboard in Resources */,
 				390B17F6302B582200B7136F /* InfoPlist.xcstrings in Resources */,
 				390B17F4302B580800B7136F /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3969F58230445BA900C98681 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3969F5A630446A5600C98681 /* MainInterface.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -398,7 +485,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		3969F58030445BA900C98681 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3969F5A430446A5600C98681 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3969F58D30445BA900C98681 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3969F58330445BA900C98681 /* LumaSeekerShareExtension */;
+			targetProxy = 3969F58C30445BA900C98681 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		390B17E4302B325C00B7136F /* LaunchScreen.storyboard */ = {
@@ -407,6 +510,14 @@
 				390B17E3302B325C00B7136F /* Base */,
 			);
 			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		3969F5A130446A5600C98681 /* MainInterface.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				3969F5A030446A5600C98681 /* Base */,
+			);
+			name = MainInterface.storyboard;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */
@@ -418,6 +529,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = LumaSeeker/LumaSeeker.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 43X9H5CSF2;
@@ -455,6 +567,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = LumaSeeker/LumaSeeker.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 43X9H5CSF2;
@@ -609,6 +722,70 @@
 			};
 			name = Release;
 		};
+		3969F59130445BA900C98681 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = LumaSeekerShareExtension/LumaSeekerShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 43X9H5CSF2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LumaSeekerShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LumaSeekerShareExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ZJExplore.LumaSeeker.LumaSeekerShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3969F59230445BA900C98681 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = LumaSeekerShareExtension/LumaSeekerShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 43X9H5CSF2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LumaSeekerShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LumaSeekerShareExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ZJExplore.LumaSeeker.LumaSeekerShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -626,6 +803,15 @@
 			buildConfigurations = (
 				390B17DC302B324700B7136F /* Debug */,
 				390B17DD302B324700B7136F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3969F59030445BA900C98681 /* Build configuration list for PBXNativeTarget "LumaSeekerShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3969F59130445BA900C98681 /* Debug */,
+				3969F59230445BA900C98681 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

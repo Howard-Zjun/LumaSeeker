@@ -32,6 +32,10 @@ final class ImageAnalysisViewController: UIViewController {
         bindViewModel()
     }
 
+    func analyzeSharedImage(_ image: UIImage) {
+        viewModel.analyze(image: image, method: App.account.controlFunctionResult.analysisColorAlgorithm)
+    }
+
     private func bindViewModel() {
         viewModel.selectedColorObservable
             .observe(on: MainScheduler.instance)
