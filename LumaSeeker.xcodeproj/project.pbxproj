@@ -36,13 +36,13 @@
 		3964BDBE302C5626006C980D /* RGBSlidersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDBD302C5626006C980D /* RGBSlidersView.swift */; };
 		3964BDC0302C659E006C980D /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDBF302C659E006C980D /* WebViewController.swift */; };
 		3964BDC3302C703E006C980D /* SettingsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3964BDC2302C703E006C980D /* SettingsCell.swift */; };
-		3969F5793043551900C98681 /* ColorValueInputViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3969F5783043551900C98681 /* ColorValueInputViewController.swift */; };
-		3969F57B3043552600C98681 /* ColorValueInputViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3969F57A3043552600C98681 /* ColorValueInputViewModel.swift */; };
 		3969F56F30433B4000C98681 /* ImageAnalysisHistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3969F56E30433B4000C98681 /* ImageAnalysisHistoryViewController.swift */; };
 		3969F57130433B5500C98681 /* ImageAnalysisHistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3969F57030433B5500C98681 /* ImageAnalysisHistoryViewModel.swift */; };
 		3969F57330433B6D00C98681 /* ImageAnalysisHistoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3969F57230433B6D00C98681 /* ImageAnalysisHistoryCell.swift */; };
 		3969F57530433B8F00C98681 /* ImageAnalysisHistoryRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3969F57430433B8F00C98681 /* ImageAnalysisHistoryRecord.swift */; };
 		3969F57730433B9700C98681 /* ImageAnalysisHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3969F57630433B9700C98681 /* ImageAnalysisHistoryStore.swift */; };
+		3969F5793043551900C98681 /* ColorValueInputViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3969F5783043551900C98681 /* ColorValueInputViewController.swift */; };
+		3969F57B3043552600C98681 /* ColorValueInputViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3969F57A3043552600C98681 /* ColorValueInputViewModel.swift */; };
 		397582E6303ECDB0005F9BA6 /* Permission+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 397582E5303ECDB0005F9BA6 /* Permission+Extension.swift */; };
 		399B0618303A0899000DC210 /* UIImage+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B0617303A0899000DC210 /* UIImage+Extension.swift */; };
 		399B061A303A0E2F000DC210 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B0619303A0E2F000DC210 /* UIView+Extension.swift */; };
@@ -85,13 +85,13 @@
 		3964BDBD302C5626006C980D /* RGBSlidersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RGBSlidersView.swift; sourceTree = "<group>"; };
 		3964BDBF302C659E006C980D /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
 		3964BDC2302C703E006C980D /* SettingsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsCell.swift; sourceTree = "<group>"; };
-		3969F5783043551900C98681 /* ColorValueInputViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorValueInputViewController.swift; sourceTree = "<group>"; };
-		3969F57A3043552600C98681 /* ColorValueInputViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorValueInputViewModel.swift; sourceTree = "<group>"; };
 		3969F56E30433B4000C98681 /* ImageAnalysisHistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisHistoryViewController.swift; sourceTree = "<group>"; };
 		3969F57030433B5500C98681 /* ImageAnalysisHistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisHistoryViewModel.swift; sourceTree = "<group>"; };
 		3969F57230433B6D00C98681 /* ImageAnalysisHistoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisHistoryCell.swift; sourceTree = "<group>"; };
 		3969F57430433B8F00C98681 /* ImageAnalysisHistoryRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisHistoryRecord.swift; sourceTree = "<group>"; };
 		3969F57630433B9700C98681 /* ImageAnalysisHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageAnalysisHistoryStore.swift; sourceTree = "<group>"; };
+		3969F5783043551900C98681 /* ColorValueInputViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorValueInputViewController.swift; sourceTree = "<group>"; };
+		3969F57A3043552600C98681 /* ColorValueInputViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorValueInputViewModel.swift; sourceTree = "<group>"; };
 		397582E5303ECDB0005F9BA6 /* Permission+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Permission+Extension.swift"; sourceTree = "<group>"; };
 		399B0617303A0899000DC210 /* UIImage+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Extension.swift"; sourceTree = "<group>"; };
 		399B0619303A0E2F000DC210 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
@@ -215,15 +215,6 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
-		3969F57C3043552A00C98681 /* ColorValueInput */ = {
-			isa = PBXGroup;
-			children = (
-				3969F5783043551900C98681 /* ColorValueInputViewController.swift */,
-				3969F57A3043552600C98681 /* ColorValueInputViewModel.swift */,
-			);
-			path = ColorValueInput;
-            sourceTree = "<group>";
-        };
 		3969F56D30433B0100C98681 /* History */ = {
 			isa = PBXGroup;
 			children = (
@@ -234,6 +225,15 @@
 				3969F57630433B9700C98681 /* ImageAnalysisHistoryStore.swift */,
 			);
 			path = History;
+			sourceTree = "<group>";
+		};
+		3969F57C3043552A00C98681 /* ColorValueInput */ = {
+			isa = PBXGroup;
+			children = (
+				3969F5783043551900C98681 /* ColorValueInputViewController.swift */,
+				3969F57A3043552600C98681 /* ColorValueInputViewModel.swift */,
+			);
+			path = ColorValueInput;
 			sourceTree = "<group>";
 		};
 		397AB146303364530076E3CB /* ColorPicker */ = {
@@ -463,7 +463,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 43X9H5CSF2;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -478,7 +478,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ZJExplore.LumaSeeker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -500,7 +500,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 43X9H5CSF2;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -515,7 +515,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ZJExplore.LumaSeeker;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
