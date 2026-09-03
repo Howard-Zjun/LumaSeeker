@@ -409,6 +409,91 @@
         }
       }
     },
+    "imageAnalysis.history.actions.title" : {
+      "comment" : "Image analysis history action title",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "History Result"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "历史解析结果"
+          }
+        }
+      }
+    },
+    "imageAnalysis.history.apply" : {
+      "comment" : "Apply history record action",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply Result"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "应用结果"
+          }
+        }
+      }
+    },
+    "imageAnalysis.history.empty" : {
+      "comment" : "Image analysis history empty state",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No analysis results yet."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂时没有历史解析结果。"
+          }
+        }
+      }
+    },
+    "imageAnalysis.history.reanalyze" : {
+      "comment" : "Reanalyze history record action",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reanalyze"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新解析"
+          }
+        }
+      }
+    },
+    "imageAnalysis.history.title" : {
+      "comment" : "Image analysis history screen title",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysis History"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解析历史"
+          }
+        }
+      }
+    },
     "imageAnalysis.mainColors" : {
       "comment" : "Main colors section title",
       "localizations" : {

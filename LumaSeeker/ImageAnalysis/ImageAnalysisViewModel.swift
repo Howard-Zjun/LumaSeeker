@@ -12,6 +12,7 @@ import UIKit
 final class ImageAnalysisViewModel: NSObject {
 
     private let colorEditHistoryStore: ColorEditHistoryStore = .default
+    private let imageAnalysisHistoryStore: ImageAnalysisHistoryStore = .default
 
     private let selectedImageRelay = PublishRelay<UIImage>()
     var selectedImageObservable: Observable<UIImage> { selectedImageRelay.asObservable() }
@@ -54,7 +55,7 @@ final class ImageAnalysisViewModel: NSObject {
 
 extension ImageAnalysisViewModel {
 
-    func analyze(image: UIImage, method: ColorExtractionMethod) {
+    func analyze(image: UIImage, method: ColorExtractionMethod, updatingHistoryRecordID: UUID? = nil) {
         selectedImageRelay.accept(image)
         eventRelay.accept(.init(activity: .inProgress, event: .analyzing))
 
@@ -71,9 +72,25 @@ extension ImageAnalysisViewModel {
 
                 self.setSelectedColor(colors[0])
                 self.analyzingColorResultRelay.accept(ImageAnalysisResult(mainColors: colors))
+                if let updatingHistoryRecordID {
+                    self.imageAnalysisHistoryStore.replaceWithNewResultAtTop(
+                        id: updatingHistoryRecordID,
+                        image: image,
+                        mainColors: colors
+                    )
+                } else {
+                    self.imageAnalysisHistoryStore.append(image: image, mainColors: colors)
+                }
                 self.eventRelay.accept(.init(activity: .success, event: .analyzing))
             }
         }
+    }
+
+    func apply(historyRecord: ImageAnalysisHistoryRecord) {
+        guard let image = historyRecord.image, !historyRecord.mainColors.isEmpty else { return }
+        selectedImageRelay.accept(image)
+        setSelectedColor(historyRecord.mainColors[0])
+        analyzingColorResultRelay.accept(ImageAnalysisResult(mainColors: historyRecord.mainColors))
     }
 
     private func extractMainColors(from image: UIImage, method: ColorExtractionMethod) -> [RGBColorValue] {

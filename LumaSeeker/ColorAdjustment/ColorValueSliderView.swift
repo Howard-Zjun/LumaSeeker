@@ -62,7 +62,7 @@ final class ColorValueSliderView: UIView {
         label.textAlignment = .center
         label.adjustsFontSizeToFitWidth = true
         label.isUserInteractionEnabled = true
-        label.backgroundColor = .systemGray4
+        label.backgroundColor = .systemBackground
         label.layer.cornerRadius = 4
         label.clipsToBounds = true
         return label

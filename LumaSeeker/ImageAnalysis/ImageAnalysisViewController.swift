@@ -22,6 +22,13 @@ final class ImageAnalysisViewController: UIViewController {
         action: #selector(didTapImageColorPicker)
     )
 
+    private lazy var historyBarButtonItem = UIBarButtonItem(
+        image: UIImage(systemName: "clock.arrow.circlepath"),
+        style: .plain,
+        target: self,
+        action: #selector(didTapHistory)
+    )
+
     override func loadView() {
         view = imageAnalysisView
         imageAnalysisView.delegate = self
@@ -29,6 +36,7 @@ final class ImageAnalysisViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationItem.rightBarButtonItem = historyBarButtonItem
         bindViewModel()
     }
 
@@ -43,7 +51,7 @@ final class ImageAnalysisViewController: UIViewController {
             .bind(with: self) { owner, image in
                 owner.selectedImageForColorPicking = image
                 owner.imageAnalysisView.displaySelectedImage(image)
-                owner.navigationItem.rightBarButtonItem = owner.imageColorPickerBarButtonItem
+                owner.navigationItem.rightBarButtonItems = [owner.historyBarButtonItem, owner.imageColorPickerBarButtonItem]
             }
             .disposed(by: disposeBag)
 
@@ -73,6 +81,24 @@ final class ImageAnalysisViewController: UIViewController {
 }
 
 extension ImageAnalysisViewController {
+
+    @objc private func didTapHistory() {
+        let historyViewController = ImageAnalysisHistoryViewController()
+        historyViewController.onApplyRecord = { [weak self] record in
+            self?.viewModel.apply(historyRecord: record)
+            self?.navigationController?.popViewController(animated: true)
+        }
+        historyViewController.onReanalyzeRecord = { [weak self] record in
+            guard let self, let image = record.image else { return }
+            self.viewModel.analyze(
+                image: image,
+                method: App.account.controlFunctionResult.analysisColorAlgorithm,
+                updatingHistoryRecordID: record.id
+            )
+            self.navigationController?.popViewController(animated: true)
+        }
+        navigationController?.pushViewController(historyViewController, animated: true)
+    }
 
     @objc private func didTapImageColorPicker() {
         guard let image = selectedImageForColorPicking else { return }

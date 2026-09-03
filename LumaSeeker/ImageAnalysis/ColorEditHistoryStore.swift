@@ -11,18 +11,16 @@ import UIKit
 
 final class ColorEditHistoryStore: NSObject {
 
-    private let fileManager: FileManager
+    private let fileManager: FileManager = .default
     private let historyFileName = "color_edit_history.json"
 
-    private let historyRelay: BehaviorRelay<[RGBColorValue]>
+    private let historyRelay: BehaviorRelay<[RGBColorValue]> = .init(value: [])
     var historyObservable: Observable<[RGBColorValue]> { historyRelay.asObservable() }
     var history: [RGBColorValue] { historyRelay.value }
 
     static var `default`: ColorEditHistoryStore = .init()
 
     private override init() {
-        fileManager = .default
-        historyRelay = BehaviorRelay(value: [])
         super.init()
         historyRelay.accept(loadHistory())
     }
