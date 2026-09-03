@@ -34,10 +34,10 @@ final class ImageColorPickerViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = NSLocalizedString("colorPicker.title", comment: "Color picker screen title")
+        title = LocaleKeys.ColorPicker.title
         colorPickerView.delegate = self
         navigationItem.rightBarButtonItem = UIBarButtonItem(
-            title: NSLocalizedString("common.save", comment: "Save button"),
+            title: LocaleKeys.Common.save,
             style: .done,
             target: self,
             action: #selector(didTapSave)

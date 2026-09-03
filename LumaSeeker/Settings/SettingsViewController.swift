@@ -21,13 +21,13 @@ final class SettingsViewController: UIViewController {
         var title: String {
             switch self {
             case .privacyPolicy:
-                NSLocalizedString("settings.privacyPolicy", comment: "Privacy policy setting")
+                LocaleKeys.Settings.privacyPolicy
             case .termsOfUse:
-                NSLocalizedString("settings.termsOfUse", comment: "Terms of use setting")
+                LocaleKeys.Settings.termsOfUse
             case .version:
-                NSLocalizedString("settings.version", comment: "App version setting")
+                LocaleKeys.Settings.version
             case .feedback:
-                NSLocalizedString("settings.feedback", comment: "Feedback setting")
+                LocaleKeys.Settings.feedback
             }
         }
     }
@@ -55,7 +55,7 @@ private extension SettingsViewController {
 
     func configureView() {
         view.backgroundColor = .mainBackground
-        navigationItem.title = NSLocalizedString("settings.title", comment: "Settings screen title")
+        navigationItem.title = LocaleKeys.Settings.title
     }
 
     func configureHierarchy() {
@@ -76,11 +76,11 @@ private extension SettingsViewController {
 
     func showFeedbackEmail() {
         let alert = UIAlertController(
-            title: NSLocalizedString("settings.feedback", comment: "Feedback alert title"),
+            title: LocaleKeys.Settings.feedback,
             message: App.feedbackEmail,
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: NSLocalizedString("common.ok", comment: "Confirmation button"), style: .default))
+        alert.addAction(UIAlertAction(title: LocaleKeys.Common.ok, style: .default))
         present(alert, animated: true)
     }
 }

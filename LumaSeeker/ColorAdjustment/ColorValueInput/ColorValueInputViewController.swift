@@ -34,10 +34,7 @@ final class ColorValueInputViewController: UIViewController {
     private lazy var titleLabel: UILabel = {
         let label = UILabel()
         label.font = .preferredFont(forTextStyle: .headline)
-        label.text = String(
-            format: NSLocalizedString("colorAdjustment.valueInput.title", comment: "Manual value input dialog title"),
-            titleText
-        )
+        label.text = LocaleKeys.ColorAdjustment.ValueInput.title(titleText)
         label.textAlignment = .center
         return label
     }()
@@ -63,11 +60,11 @@ final class ColorValueInputViewController: UIViewController {
     }()
 
     private lazy var cancelButton: UIButton = makeButton(
-        title: NSLocalizedString("common.cancel", comment: "Cancel button"),
+        title: LocaleKeys.Common.cancel,
         backgroundColor: .systemGray
     )
     private lazy var confirmButton: UIButton = makeButton(
-        title: NSLocalizedString("common.confirm", comment: "Confirm button"),
+        title: LocaleKeys.Common.confirm,
         backgroundColor: .confirmationButtonColor
     )
 

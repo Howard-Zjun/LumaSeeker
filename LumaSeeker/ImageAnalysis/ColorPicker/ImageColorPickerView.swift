@@ -87,7 +87,7 @@ final class ImageColorPickerView: UIView {
 
     private lazy var emptyStateLabel: UILabel = {
         let label = UILabel()
-        label.text = NSLocalizedString("colorPicker.selectImage", comment: "Color picker empty state")
+        label.text = LocaleKeys.ColorPicker.selectImage
         label.font = .preferredFont(forTextStyle: .body)
         label.textColor = .detailTextColor
         return label

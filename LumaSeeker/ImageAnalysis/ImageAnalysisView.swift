@@ -19,7 +19,7 @@ final class ImageAnalysisView: UIView {
 
     private lazy var descriptionLabel: UILabel = {
         let label = UILabel()
-        label.text = NSLocalizedString("imageAnalysis.description", comment: "Image analysis screen description")
+        label.text = LocaleKeys.ImageAnalysis.description
         label.font = .preferredFont(forTextStyle: .body)
         label.textColor = .detailTextColor
         label.numberOfLines = 0
@@ -36,12 +36,12 @@ final class ImageAnalysisView: UIView {
     }()
 
     private lazy var importPhotoButton = makeImportButton(
-        title: NSLocalizedString("imageAnalysis.importPhoto", comment: "Import photo button"),
+        title: LocaleKeys.ImageAnalysis.importPhoto,
         imageName: "photo.on.rectangle",
         backgroundImageName: "Photo Import"
     )
     private lazy var capturePhotoButton = makeImportButton(
-        title: NSLocalizedString("imageAnalysis.capturePhoto", comment: "Capture photo button"),
+        title: LocaleKeys.ImageAnalysis.capturePhoto,
         imageName: "camera",
         backgroundImageName: "Camera Import"
     )
@@ -72,8 +72,8 @@ final class ImageAnalysisView: UIView {
         return stackView
     }()
 
-    private lazy var selectedColorSectionView = makeSection(title: NSLocalizedString("imageAnalysis.selectedColor", comment: "Selected color section title"), content: selectedColorContentView)
-    private lazy var mainColorsSectionView = makeSection(title: NSLocalizedString("imageAnalysis.mainColors", comment: "Main colors section title"), content: mainColorsStackView)
+    private lazy var selectedColorSectionView = makeSection(title: LocaleKeys.ImageAnalysis.selectedColor, content: selectedColorContentView)
+    private lazy var mainColorsSectionView = makeSection(title: LocaleKeys.ImageAnalysis.mainColors, content: mainColorsStackView)
 
     private lazy var mainColorsStackView = makeColorStackView()
     private lazy var selectedColorSwatchView = makeSelectedColorSwatchView()
@@ -97,7 +97,7 @@ final class ImageAnalysisView: UIView {
     }()
 
     private lazy var editSelectedColorButton: UIButton = {
-        let button = makeActionButton(title: NSLocalizedString("common.edit", comment: "Edit button"))
+        let button = makeActionButton(title: LocaleKeys.Common.edit)
         button.isHidden = true
         return button
     }()
@@ -116,14 +116,14 @@ final class ImageAnalysisView: UIView {
 
     private lazy var floatingImportMenuButton: UIButton = {
         let button = UIButton(type: .system)
-        button.setTitle(NSLocalizedString("common.import", comment: "Import button"), for: .normal)
+        button.setTitle(LocaleKeys.Common.import, for: .normal)
         button.setTitleColor(.label, for: .normal)
         button.titleLabel?.font = .preferredFont(forTextStyle: .subheadline)
         return button
     }()
 
-    private lazy var floatingImportPhotoButton = makeFloatingImportButton(title: NSLocalizedString("imageAnalysis.importPhoto", comment: "Import photo button"), imageName: "photo.on.rectangle")
-    private lazy var floatingCapturePhotoButton = makeFloatingImportButton(title: NSLocalizedString("imageAnalysis.capturePhoto", comment: "Capture photo button"), imageName: "camera")
+    private lazy var floatingImportPhotoButton = makeFloatingImportButton(title: LocaleKeys.ImageAnalysis.importPhoto, imageName: "photo.on.rectangle")
+    private lazy var floatingCapturePhotoButton = makeFloatingImportButton(title: LocaleKeys.ImageAnalysis.capturePhoto, imageName: "camera")
 
     private lazy var floatingImportOptionsStackView: UIStackView = {
         let stackView = UIStackView(arrangedSubviews: [floatingImportPhotoButton, floatingCapturePhotoButton])
@@ -153,7 +153,7 @@ final class ImageAnalysisView: UIView {
     }
 
     func displayAnalyzing() {
-        statusLabel.text = NSLocalizedString("imageAnalysis.analyzing", comment: "Photo analysis progress")
+        statusLabel.text = LocaleKeys.ImageAnalysis.analyzing
     }
 
     func displayResult(_ result: ImageAnalysisViewModel.ImageAnalysisResult) {
@@ -163,7 +163,7 @@ final class ImageAnalysisView: UIView {
     }
 
     func displayFailure() {
-        statusLabel.text = NSLocalizedString("imageAnalysis.analysisFailure", comment: "Photo analysis failure")
+        statusLabel.text = LocaleKeys.ImageAnalysis.analysisFailure
     }
 
     func displaySelectedColor(_ color: ColorValue) {

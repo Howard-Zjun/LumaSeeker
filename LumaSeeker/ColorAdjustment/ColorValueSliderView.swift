@@ -154,10 +154,7 @@ final class ColorValueSliderView: UIView {
 
     private func requestValueInput() {
         let request = ColorValueInputRequest(
-            title: titleLabel.text ?? NSLocalizedString(
-                "colorAdjustment.valueInput.defaultTitle",
-                comment: "Default manual value input title"
-            ),
+            title: titleLabel.text ?? LocaleKeys.ColorAdjustment.ValueInput.defaultTitle,
             initialValue: value,
             minimumValue: Int(slider.minimumValue),
             maximumValue: Int(slider.maximumValue)

@@ -32,7 +32,7 @@ final class ColorAdjustmentView: UIView {
         static let trashDropZoneVisibleHeight = trashDropZoneRadius * 0.4
     }
 
-    private lazy var currentColorTitleLabel = makeLabel(text: NSLocalizedString("colorAdjustment.colorEffect", comment: "Color effect section title"), font: .preferredFont(forTextStyle: .title2))
+    private lazy var currentColorTitleLabel = makeLabel(text: LocaleKeys.ColorAdjustment.colorEffect, font: .preferredFont(forTextStyle: .title2))
 
     private lazy var colorPreviewView: UIView = {
         let view = UIView()
@@ -53,7 +53,7 @@ final class ColorAdjustmentView: UIView {
     }()
 
     private lazy var saveColorButton: UIButton = {
-        let button = makeActionButton(title: NSLocalizedString("common.save", comment: "Save button"))
+        let button = makeActionButton(title: LocaleKeys.Common.save)
         button.addTarget(self, action: #selector(didTapSaveColor), for: .touchUpInside)
         return button
     }()
@@ -81,7 +81,7 @@ final class ColorAdjustmentView: UIView {
         return view
     }()
 
-    private lazy var historyTitleLabel = makeLabel(text: NSLocalizedString("colorAdjustment.history", comment: "Color edit history section title"), font: .preferredFont(forTextStyle: .headline))
+    private lazy var historyTitleLabel = makeLabel(text: LocaleKeys.ColorAdjustment.history, font: .preferredFont(forTextStyle: .headline))
 
     private lazy var historyCollectionView: UICollectionView = {
         let layout = UICollectionViewFlowLayout()
@@ -529,8 +529,8 @@ extension ColorAdjustmentView {
 
         var title: String {
             switch self {
-            case .wheel: NSLocalizedString("colorAdjustment.mode.wheel", comment: "Color adjustment wheel mode")
-            case .box: NSLocalizedString("colorAdjustment.mode.box", comment: "Color adjustment box mode")
+            case .wheel: LocaleKeys.ColorAdjustment.Mode.wheel
+            case .box: LocaleKeys.ColorAdjustment.Mode.box
             case .rgb: "RGB"
             }
         }

@@ -46,6 +46,7 @@
 		397582E6303ECDB0005F9BA6 /* Permission+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 397582E5303ECDB0005F9BA6 /* Permission+Extension.swift */; };
 		399B0618303A0899000DC210 /* UIImage+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B0617303A0899000DC210 /* UIImage+Extension.swift */; };
 		399B061A303A0E2F000DC210 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399B0619303A0E2F000DC210 /* UIView+Extension.swift */; };
+		39A7BD8F30493144008B1292 /* LocaleKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39A7BD8E30493144008B1292 /* LocaleKeys.swift */; };
 		39BFDB97303C9419002C3838 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39BFDB96303C9419002C3838 /* SceneDelegate.swift */; };
 		4A642C7027E1465479D6576C /* Pods_LumaSeeker.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DACEE50339F4EB45C8006B2B /* Pods_LumaSeeker.framework */; };
 		A11900011900000000000001 /* ImageColorPickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11900021900000000000002 /* ImageColorPickerViewController.swift */; };
@@ -95,6 +96,7 @@
 		397582E5303ECDB0005F9BA6 /* Permission+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Permission+Extension.swift"; sourceTree = "<group>"; };
 		399B0617303A0899000DC210 /* UIImage+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Extension.swift"; sourceTree = "<group>"; };
 		399B0619303A0E2F000DC210 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
+		39A7BD8E30493144008B1292 /* LocaleKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocaleKeys.swift; sourceTree = "<group>"; };
 		39BFDB96303C9419002C3838 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.release.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.release.xcconfig"; sourceTree = "<group>"; };
 		47C929E4648CEFC3877AC197 /* Pods-LumaSeeker.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LumaSeeker.debug.xcconfig"; path = "Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker.debug.xcconfig"; sourceTree = "<group>"; };
@@ -141,6 +143,7 @@
 			children = (
 				390B17F8302B692A00B7136F /* Common */,
 				390B17F7302B582700B7136F /* Resource */,
+				39A7BD8D30493132008B1292 /* Local */,
 				390B17FB302B7A2500B7136F /* ImageAnalysis */,
 				3964BDB4302C54EC006C980D /* ColorAdjustment */,
 				3964BDC1302C700C006C980D /* Settings */,
@@ -244,6 +247,14 @@
 				A11900061900000000000006 /* ImageColorPickerViewModel.swift */,
 			);
 			path = ColorPicker;
+			sourceTree = "<group>";
+		};
+		39A7BD8D30493132008B1292 /* Local */ = {
+			isa = PBXGroup;
+			children = (
+				39A7BD8E30493144008B1292 /* LocaleKeys.swift */,
+			);
+			path = Local;
 			sourceTree = "<group>";
 		};
 		39BFDB74303C939F002C3838 /* Extension */ = {
@@ -439,6 +450,7 @@
 				3964BDC0302C659E006C980D /* WebViewController.swift in Sources */,
 				390B1805302B700000B7136F /* SettingsViewController.swift in Sources */,
 				3969F57B3043552600C98681 /* ColorValueInputViewModel.swift in Sources */,
+				39A7BD8F30493144008B1292 /* LocaleKeys.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -473,7 +485,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -510,7 +522,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

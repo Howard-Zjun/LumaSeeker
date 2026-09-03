@@ -32,7 +32,7 @@ final class ImageAnalysisHistoryViewController: UIViewController {
 
     private lazy var emptyLabel: UILabel = {
         let label = UILabel()
-        label.text = NSLocalizedString("imageAnalysis.history.empty", comment: "Image analysis history empty state")
+        label.text = LocaleKeys.ImageAnalysis.History.empty
         label.font = .preferredFont(forTextStyle: .body)
         label.textColor = .detailTextColor
         label.textAlignment = .center
@@ -41,7 +41,7 @@ final class ImageAnalysisHistoryViewController: UIViewController {
     }()
 
     private lazy var editBarButtonItem = UIBarButtonItem(
-        title: NSLocalizedString("common.edit", comment: "Edit button"),
+        title: LocaleKeys.Common.edit,
         style: .plain,
         target: self,
         action: #selector(didTapEdit)
@@ -72,7 +72,7 @@ private extension ImageAnalysisHistoryViewController {
 
     func configureView() {
         view.backgroundColor = .mainBackground
-        navigationItem.title = NSLocalizedString("imageAnalysis.history.title", comment: "Image analysis history screen title")
+        navigationItem.title = LocaleKeys.ImageAnalysis.History.title
         navigationItem.rightBarButtonItem = editBarButtonItem
         deleteBarButtonItem.isEnabled = false
         view.addSubview(tableView)
@@ -162,23 +162,23 @@ extension ImageAnalysisHistoryViewController: UITableViewDelegate {
 
     func presentActions(for record: ImageAnalysisHistoryRecord) {
         let alert = UIAlertController(
-            title: NSLocalizedString("imageAnalysis.history.actions.title", comment: "Image analysis history action title"),
+            title: LocaleKeys.ImageAnalysis.History.actionsTitle,
             message: nil,
             preferredStyle: .actionSheet
         )
         alert.addAction(UIAlertAction(
-            title: NSLocalizedString("imageAnalysis.history.reanalyze", comment: "Reanalyze history record action"),
+            title: LocaleKeys.ImageAnalysis.History.reanalyze,
             style: .default
         ) { [weak self] _ in
             self?.onReanalyzeRecord?(record)
         })
         alert.addAction(UIAlertAction(
-            title: NSLocalizedString("imageAnalysis.history.apply", comment: "Apply history record action"),
+            title: LocaleKeys.ImageAnalysis.History.apply,
             style: .default
         ) { [weak self] _ in
             self?.onApplyRecord?(record)
         })
-        alert.addAction(UIAlertAction(title: NSLocalizedString("common.cancel", comment: "Cancel button"), style: .cancel))
+        alert.addAction(UIAlertAction(title: LocaleKeys.Common.cancel, style: .cancel))
         if let popoverPresentationController = alert.popoverPresentationController {
             popoverPresentationController.sourceView = tableView
             popoverPresentationController.sourceRect = tableView.bounds

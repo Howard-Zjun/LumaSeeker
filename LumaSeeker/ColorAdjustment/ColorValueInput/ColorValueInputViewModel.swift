@@ -56,22 +56,15 @@ final class ColorValueInputViewModel {
               let value = Int(trimmedText) else {
             return .init(
                 value: nil,
-                message: NSLocalizedString(
-                    "colorAdjustment.valueInput.invalidFormat",
-                    comment: "Invalid manual value format"
-                )
+                message: LocaleKeys.ColorAdjustment.ValueInput.invalidFormat
             )
         }
         guard (minimumValue ... maximumValue).contains(value) else {
             return .init(
                 value: nil,
-                message: String(
-                    format: NSLocalizedString(
-                        "colorAdjustment.valueInput.outOfRange",
-                        comment: "Manual value out of range"
-                    ),
-                    minimumValue,
-                    maximumValue
+                message: LocaleKeys.ColorAdjustment.ValueInput.outOfRange(
+                    minimumValue: minimumValue,
+                    maximumValue: maximumValue
                 )
             )
         }

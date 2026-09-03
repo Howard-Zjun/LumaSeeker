@@ -34,17 +34,17 @@ final class HomeViewController: UITabBarController {
         viewControllers = [
             makeNavigationController(
                 rootViewController: ImageAnalysisViewController(),
-                title: NSLocalizedString("tab.imageAnalysis", comment: "Image analysis tab title"),
+                title: LocaleKeys.Tab.imageAnalysis,
                 imageName: "photo.on.rectangle.angled"
             ),
             makeNavigationController(
                 rootViewController: ColorAdjustmentViewController(),
-                title: NSLocalizedString("tab.colorAdjustment", comment: "Color adjustment tab title"),
+                title: LocaleKeys.Tab.colorAdjustment,
                 imageName: "slider.horizontal.3"
             ),
             makeNavigationController(
                 rootViewController: SettingsViewController(),
-                title: NSLocalizedString("tab.settings", comment: "Settings tab title"),
+                title: LocaleKeys.Tab.settings,
                 imageName: "gearshape"
             )
         ]
