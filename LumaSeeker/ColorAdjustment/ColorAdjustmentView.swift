@@ -139,7 +139,7 @@ final class ColorAdjustmentView: UIView {
         setupView()
         setupConstraints()
         bindControlValues()
-        updateColorValue(RGBColorValue(red: 128, green: 128, blue: 128))
+        updateColorValue(RGBColorValue(red: 255, green: 255, blue: 255))
         renderSelectedMode()
     }
 
@@ -359,7 +359,7 @@ final class ColorAdjustmentView: UIView {
         }
     }
 
-    private var currentColorValue: ColorValue = RGBColorValue(red: 128, green: 128, blue: 128)
+    private var currentColorValue: ColorValue = RGBColorValue(red: 255, green: 255, blue: 255)
 }
 
 extension ColorAdjustmentView {

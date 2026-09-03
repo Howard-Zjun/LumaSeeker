@@ -38,7 +38,7 @@ final class RGBSlidersView: UIView {
         setupView()
         setupConstraints()
         bindSliderValues()
-        updateRGBValue(RGBColorValue(red: 128, green: 128, blue: 128))
+        updateRGBValue(RGBColorValue(red: 255, green: 255, blue: 255))
     }
     
     private func setupView() {
@@ -71,7 +71,7 @@ final class RGBSlidersView: UIView {
             title: title,
             minimumValue: 0,
             maximumValue: 255,
-            value: 128,
+            value: 255,
             tintColor: color,
             valueStep: 1,
             valueTextFormatter: { String($0) }
