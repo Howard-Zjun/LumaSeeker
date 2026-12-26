@@ -13,6 +13,10 @@ target 'LumaSeeker' do
   pod 'RxCocoa'
   pod 'MyBaseExtension'
 
+  target 'LumaSeekerTests' do
+    inherit! :search_paths
+  end
+
 end
 
 post_install do |installer|

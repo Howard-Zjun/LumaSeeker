@@ -49,12 +49,25 @@
 		39A7BD8F30493144008B1292 /* LocaleKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39A7BD8E30493144008B1292 /* LocaleKeys.swift */; };
 		39BFDB97303C9419002C3838 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39BFDB96303C9419002C3838 /* SceneDelegate.swift */; };
 		4A642C7027E1465479D6576C /* Pods_LumaSeeker.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DACEE50339F4EB45C8006B2B /* Pods_LumaSeeker.framework */; };
+		5722ECC575B47DD4C425DDB6 /* Pods_LumaSeekerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ACA925A1273D930F4F1B15CA /* Pods_LumaSeekerTests.framework */; };
 		A11900011900000000000001 /* ImageColorPickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11900021900000000000002 /* ImageColorPickerViewController.swift */; };
 		A11900031900000000000003 /* ImageColorPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11900041900000000000004 /* ImageColorPickerView.swift */; };
 		A11900051900000000000005 /* ImageColorPickerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11900061900000000000006 /* ImageColorPickerViewModel.swift */; };
+		C10000000000000000000001 /* ColorValueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000002 /* ColorValueTests.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		C1000000000000000000000B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 390B17C0302B324600B7136F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 390B17C7302B324600B7136F;
+			remoteInfo = LumaSeeker;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		068EA086B01850B3074D2068 /* Pods-LumaSeekerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LumaSeekerTests.debug.xcconfig"; path = "Target Support Files/Pods-LumaSeekerTests/Pods-LumaSeekerTests.debug.xcconfig"; sourceTree = "<group>"; };
 		390B17C8302B324600B7136F /* LumaSeeker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LumaSeeker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		390B17E0302B325C00B7136F /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		390B17E1302B325C00B7136F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -99,11 +112,15 @@
 		39A7BD8E30493144008B1292 /* LocaleKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocaleKeys.swift; sourceTree = "<group>"; };
 		39BFDB96303C9419002C3838 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.release.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.release.xcconfig"; sourceTree = "<group>"; };
+		3B193ACC049AFE2FC6DE8B12 /* Pods-LumaSeekerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LumaSeekerTests.release.xcconfig"; path = "Target Support Files/Pods-LumaSeekerTests/Pods-LumaSeekerTests.release.xcconfig"; sourceTree = "<group>"; };
 		47C929E4648CEFC3877AC197 /* Pods-LumaSeeker.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LumaSeeker.debug.xcconfig"; path = "Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker.debug.xcconfig"; sourceTree = "<group>"; };
 		A11900021900000000000002 /* ImageColorPickerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageColorPickerViewController.swift; sourceTree = "<group>"; };
 		A11900041900000000000004 /* ImageColorPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageColorPickerView.swift; sourceTree = "<group>"; };
 		A11900061900000000000006 /* ImageColorPickerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageColorPickerViewModel.swift; sourceTree = "<group>"; };
 		ABEDFF5F015EC15AB404A3DC /* Pods-LightChaser.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LightChaser.debug.xcconfig"; path = "Target Support Files/Pods-LightChaser/Pods-LightChaser.debug.xcconfig"; sourceTree = "<group>"; };
+		ACA925A1273D930F4F1B15CA /* Pods_LumaSeekerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LumaSeekerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		C10000000000000000000002 /* ColorValueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorValueTests.swift; sourceTree = "<group>"; };
+		C10000000000000000000003 /* LumaSeekerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LumaSeekerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DACEE50339F4EB45C8006B2B /* Pods_LumaSeeker.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_LumaSeeker.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED60E964A2B61627995C7C09 /* Pods-LumaSeeker.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-LumaSeeker.release.xcconfig"; path = "Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -117,6 +134,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C10000000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5722ECC575B47DD4C425DDB6 /* Pods_LumaSeekerTests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -124,6 +149,7 @@
 			isa = PBXGroup;
 			children = (
 				390B17E9302B325C00B7136F /* LumaSeeker */,
+				C10000000000000000000005 /* LumaSeekerTests */,
 				390B17C9302B324600B7136F /* Products */,
 				89F50EC7EC5E271F19E26193 /* Pods */,
 				A1005BA82E3A25651463A760 /* Frameworks */,
@@ -134,6 +160,7 @@
 			isa = PBXGroup;
 			children = (
 				390B17C8302B324600B7136F /* LumaSeeker.app */,
+				C10000000000000000000003 /* LumaSeekerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -277,6 +304,8 @@
 				3B127BBCEDD1DD6519504D9D /* Pods-LightChaser.release.xcconfig */,
 				47C929E4648CEFC3877AC197 /* Pods-LumaSeeker.debug.xcconfig */,
 				ED60E964A2B61627995C7C09 /* Pods-LumaSeeker.release.xcconfig */,
+				068EA086B01850B3074D2068 /* Pods-LumaSeekerTests.debug.xcconfig */,
+				3B193ACC049AFE2FC6DE8B12 /* Pods-LumaSeekerTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -285,8 +314,17 @@
 			isa = PBXGroup;
 			children = (
 				DACEE50339F4EB45C8006B2B /* Pods_LumaSeeker.framework */,
+				ACA925A1273D930F4F1B15CA /* Pods_LumaSeekerTests.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000005 /* LumaSeekerTests */ = {
+			isa = PBXGroup;
+			children = (
+				C10000000000000000000002 /* ColorValueTests.swift */,
+			);
+			path = LumaSeekerTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -310,6 +348,25 @@
 			productName = LightChaser;
 			productReference = 390B17C8302B324600B7136F /* LumaSeeker.app */;
 			productType = "com.apple.product-type.application";
+		};
+		C10000000000000000000006 /* LumaSeekerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C10000000000000000000007 /* Build configuration list for PBXNativeTarget "LumaSeekerTests" */;
+			buildPhases = (
+				CECEBD753F1F4FA6D20AAC34 /* [CP] Check Pods Manifest.lock */,
+				C10000000000000000000008 /* Sources */,
+				C10000000000000000000004 /* Frameworks */,
+				C10000000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C1000000000000000000000A /* PBXTargetDependency */,
+			);
+			name = LumaSeekerTests;
+			productName = LumaSeekerTests;
+			productReference = C10000000000000000000003 /* LumaSeekerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -342,6 +399,7 @@
 			projectRoot = "";
 			targets = (
 				390B17C7302B324600B7136F /* LumaSeeker */,
+				C10000000000000000000006 /* LumaSeekerTests */,
 			);
 		};
 /* End PBXProject section */
@@ -358,9 +416,38 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C10000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		CECEBD753F1F4FA6D20AAC34 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-LumaSeekerTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
 		E182F03D3228025254D068C5 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -369,9 +456,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-LumaSeeker/Pods-LumaSeeker-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -450,7 +541,23 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C10000000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10000000000000000000001 /* ColorValueTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C1000000000000000000000A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 390B17C7302B324600B7136F /* LumaSeeker */;
+			targetProxy = C1000000000000000000000B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		390B17E4302B325C00B7136F /* LaunchScreen.storyboard */ = {
@@ -661,6 +768,54 @@
 			};
 			name = Release;
 		};
+		C1000000000000000000000C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 068EA086B01850B3074D2068 /* Pods-LumaSeekerTests.debug.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 43X9H5CSF2;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ZJExplore.LumaSeekerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LumaSeeker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LumaSeeker";
+			};
+			name = Debug;
+		};
+		C1000000000000000000000D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3B193ACC049AFE2FC6DE8B12 /* Pods-LumaSeekerTests.release.xcconfig */;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 43X9H5CSF2;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ZJExplore.LumaSeekerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LumaSeeker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/LumaSeeker";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -678,6 +833,15 @@
 			buildConfigurations = (
 				390B17DC302B324700B7136F /* Debug */,
 				390B17DD302B324700B7136F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C10000000000000000000007 /* Build configuration list for PBXNativeTarget "LumaSeekerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C1000000000000000000000C /* Debug */,
+				C1000000000000000000000D /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

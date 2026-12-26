@@ -1,4 +1,4 @@
-# GitHub Actions 工作流：拉取代码 → 安装依赖 → 编译模拟器 App → 保存构建结果。
+# GitHub Actions 工作流：拉取代码 → 安装依赖 → 编译并运行单元测试 → 保存测试结果。
 # 此名称会显示在 GitHub 仓库的 Actions 页面。
 name: LumaSeeker CI
 
@@ -25,7 +25,7 @@ concurrency:
 # jobs 定义任务；这里目前只有一个 build 任务。
 jobs:
   build:
-    name: Build iOS Simulator
+    name: Test iOS Simulator
     # 使用 GitHub 提供的 macOS 26 云端构建机器，不在你的 Mac 上运行。
     runs-on: macos-26
     # 整个任务最多执行 30 分钟，超时后停止。
@@ -63,8 +63,41 @@ jobs:
         # 此步骤还会生成后续编译使用的 LumaSeeker.xcworkspace。
         run: pod _1.17.0_ install --deployment
 
-      # 工程目前没有测试 Target，因此这里只编译，不执行 XCTest。
-      - name: Build simulator app
+      - name: Select iOS Simulator
+        # 自动选择系统版本不高于当前 SDK 的可用 iPhone，避免依赖固定设备名称。
+        # 这里只选择设备，xcodebuild test 会负责启动模拟器。
+        shell: bash
+        run: |
+          xcrun simctl list devices available --json > "$RUNNER_TEMP/simulators.json"
+          export SIMULATOR_SDK_VERSION="$(xcrun --sdk iphonesimulator --show-sdk-version)"
+          simulator_id=$(python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          sdk = tuple(map(int, os.environ["SIMULATOR_SDK_VERSION"].split(".")))
+          candidates = []
+          devices = json.loads((Path(os.environ["RUNNER_TEMP"]) / "simulators.json").read_text())["devices"]
+          for runtime, entries in devices.items():
+              prefix = "com.apple.CoreSimulator.SimRuntime.iOS-"
+              if not runtime.startswith(prefix):
+                  continue
+              version = tuple(map(int, runtime.removeprefix(prefix).split("-")))
+              if version > sdk:
+                  continue
+              for device in entries:
+                  if device.get("isAvailable") and device["name"].startswith("iPhone"):
+                      candidates.append((version, device["name"], device["udid"]))
+          if not candidates:
+              raise SystemExit("没有找到当前 Xcode SDK 支持的可用 iPhone 模拟器")
+          print(max(candidates)[2])
+          PY
+          )
+          # 写入 GITHUB_ENV 后，后续步骤就可以读取该设备标识。
+          echo "SIMULATOR_UDID=$simulator_id" >> "$GITHUB_ENV"
+
+      # 构建 App 和测试 Target，并在选定的模拟器上执行测试。
+      - name: Run unit tests
         shell: bash
         # run: | 表示下面的多行内容是一段 Shell 脚本。
         # set -o pipefail：即使后面的 tee 成功，xcodebuild 失败仍会使步骤失败。
@@ -72,13 +105,14 @@ jobs:
         # -workspace：同时加载 App 和 CocoaPods 依赖工程。
         # -scheme：选择共享的 LumaSeeker 构建方案。
         # -configuration：使用 Debug 配置编译。
-        # -sdk / -destination：构建模拟器版本，不指定具体设备，也不启动模拟器。
+        # -sdk / -destination：编译模拟器版本，并在前一步选定的设备上运行测试。
+        # -only-testing：执行 LumaSeekerTests Target 中的全部测试。
         # -derivedDataPath：指定编译中间文件和产物的保存目录。
         # -resultBundlePath：保存可在 Xcode 中查看的 .xcresult 结果包。
         # CODE_SIGNING_ALLOWED=NO：本次模拟器编译不进行代码签名。
         # IPHONEOS_DEPLOYMENT_TARGET=15.6：统一本次构建的最低 iOS 版本，
         # 避免依赖中旧的部署版本被新版 Xcode 拒绝；不修改工程文件。
-        # build：执行编译；2>&1 合并错误输出，tee 同时输出到控制台并保存日志。
+        # test：执行编译和测试；2>&1 合并错误输出，tee 同时输出并保存日志。
         # $RUNNER_TEMP 是构建机器的临时目录，与本机目录无关。
         run: |
           set -o pipefail
@@ -87,25 +121,27 @@ jobs:
             -scheme LumaSeeker \
             -configuration Debug \
             -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_UDID" \
+            -destination-timeout 120 \
+            -only-testing:LumaSeekerTests \
             -derivedDataPath "$RUNNER_TEMP/LumaSeekerDerivedData" \
-            -resultBundlePath "$RUNNER_TEMP/LumaSeekerBuild.xcresult" \
+            -resultBundlePath "$RUNNER_TEMP/LumaSeekerTests.xcresult" \
             CODE_SIGNING_ALLOWED=NO \
             IPHONEOS_DEPLOYMENT_TARGET=15.6 \
-            build 2>&1 | tee "$RUNNER_TEMP/LumaSeekerBuild.log"
+            test 2>&1 | tee "$RUNNER_TEMP/LumaSeekerTests.log"
 
-      - name: Upload build diagnostics
+      - name: Upload test diagnostics
         # 即使前面的步骤失败，也尝试保存诊断资料。
         if: always()
         # 将指定文件保存为可从本次 Actions 运行页面下载的附件。
         uses: actions/upload-artifact@v7
         with:
-          # 附件在 GitHub 页面上的名称。
-          name: LumaSeeker-build-diagnostics
+          # 附件在 GitHub 页面上的名称，包含测试通过/失败及具体断言信息。
+          name: LumaSeeker-test-diagnostics
           # path: | 表示每行一个上传路径；这里只保存日志和结果包，不上传 App。
           path: |
-            ${{ runner.temp }}/LumaSeekerBuild.log
-            ${{ runner.temp }}/LumaSeekerBuild.xcresult
+            ${{ runner.temp }}/LumaSeekerTests.log
+            ${{ runner.temp }}/LumaSeekerTests.xcresult
           # 若前面的安装等步骤提前失败，可能没有这些文件，此时仅显示警告。
           if-no-files-found: warn
           # 附件保留 7 天，之后自动删除。
