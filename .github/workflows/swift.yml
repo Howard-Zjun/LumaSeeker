@@ -1,0 +1,112 @@
+# GitHub Actions 工作流：拉取代码 → 安装依赖 → 编译模拟器 App → 保存构建结果。
+# 此名称会显示在 GitHub 仓库的 Actions 页面。
+name: LumaSeeker CI
+
+# 触发条件：以下任意一种事件发生时，都可以启动整个工作流。
+on:
+  push:
+    # 仅 master 分支收到提交时触发；其他分支提交不会触发此项。
+    branches: [master]
+  # PR 创建、重新打开或更新代码时触发，便于合并前检查编译。
+  pull_request:
+  # 在 GitHub Actions 页面提供手动运行入口。
+  workflow_dispatch:
+
+# 工作流使用的 GitHub 自动令牌只需要读取仓库内容。
+permissions:
+  contents: read
+
+# 同一个 PR 或分支重复触发时，取消尚未完成的旧运行，优先检查最新代码。
+concurrency:
+  # ${{ ... }} 是 GitHub 表达式：这里用工作流名称和 PR 编号或分支引用分组。
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+# jobs 定义任务；这里目前只有一个 build 任务。
+jobs:
+  build:
+    name: Build iOS Simulator
+    # 使用 GitHub 提供的 macOS 26 云端构建机器，不在你的 Mac 上运行。
+    runs-on: macos-26
+    # 整个任务最多执行 30 分钟，超时后停止。
+    timeout-minutes: 30
+    # env 定义环境变量，该任务中的所有步骤都能读取。
+    env:
+      # 指定 Xcode 安装路径，避免使用构建机器默认选择的其他版本。
+      DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
+
+    # steps 按从上到下的顺序执行；默认在拉取后的仓库根目录运行。
+    # name 是步骤显示名称；uses 调用已有 Action，run 执行命令。
+    steps:
+      - name: Checkout
+        # 将当前需要检查的代码下载到构建机器；@v7 是 Action 的版本。
+        uses: actions/checkout@v7
+
+      - name: Check Xcode
+        # 输出实际使用的 Xcode 版本，方便排查云端环境问题。
+        run: xcodebuild -version
+
+      - name: Set up Ruby
+        # CocoaPods 是 Ruby 工具，先准备指定版本的 Ruby。
+        uses: ruby/setup-ruby@v1
+        # with 为上面的 Action 传入参数。
+        with:
+          ruby-version: '3.3'
+
+      - name: Install CocoaPods
+        # 安装与 Podfile.lock 记录一致的 CocoaPods 版本，跳过工具说明文档。
+        run: gem install cocoapods --version 1.16.2 --no-document
+
+      - name: Install locked dependencies
+        # 明确使用 1.16.2 执行安装；按 Podfile.lock 安装依赖，不主动升级。
+        # --deployment 不允许安装过程改写 Podfile 或锁文件；需要改动时直接报错。
+        # 此步骤还会生成后续编译使用的 LumaSeeker.xcworkspace。
+        run: pod _1.16.2_ install --deployment
+
+      # 工程目前没有测试 Target，因此这里只编译，不执行 XCTest。
+      - name: Build simulator app
+        shell: bash
+        # run: | 表示下面的多行内容是一段 Shell 脚本。
+        # set -o pipefail：即使后面的 tee 成功，xcodebuild 失败仍会使步骤失败。
+        # 每行末尾的反斜杠将多行参数连接成同一条 xcodebuild 命令。
+        # -workspace：同时加载 App 和 CocoaPods 依赖工程。
+        # -scheme：选择共享的 LumaSeeker 构建方案。
+        # -configuration：使用 Debug 配置编译。
+        # -sdk / -destination：构建模拟器版本，不指定具体设备，也不启动模拟器。
+        # -derivedDataPath：指定编译中间文件和产物的保存目录。
+        # -resultBundlePath：保存可在 Xcode 中查看的 .xcresult 结果包。
+        # CODE_SIGNING_ALLOWED=NO：本次模拟器编译不进行代码签名。
+        # IPHONEOS_DEPLOYMENT_TARGET=15.6：统一本次构建的最低 iOS 版本，
+        # 避免依赖中旧的部署版本被新版 Xcode 拒绝；不修改工程文件。
+        # build：执行编译；2>&1 合并错误输出，tee 同时输出到控制台并保存日志。
+        # $RUNNER_TEMP 是构建机器的临时目录，与本机目录无关。
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace LumaSeeker.xcworkspace \
+            -scheme LumaSeeker \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/LumaSeekerDerivedData" \
+            -resultBundlePath "$RUNNER_TEMP/LumaSeekerBuild.xcresult" \
+            CODE_SIGNING_ALLOWED=NO \
+            IPHONEOS_DEPLOYMENT_TARGET=15.6 \
+            build 2>&1 | tee "$RUNNER_TEMP/LumaSeekerBuild.log"
+
+      - name: Upload build diagnostics
+        # 即使前面的步骤失败，也尝试保存诊断资料。
+        if: always()
+        # 将指定文件保存为可从本次 Actions 运行页面下载的附件。
+        uses: actions/upload-artifact@v7
+        with:
+          # 附件在 GitHub 页面上的名称。
+          name: LumaSeeker-build-diagnostics
+          # path: | 表示每行一个上传路径；这里只保存日志和结果包，不上传 App。
+          path: |
+            ${{ runner.temp }}/LumaSeekerBuild.log
+            ${{ runner.temp }}/LumaSeekerBuild.xcresult
+          # 若前面的安装等步骤提前失败，可能没有这些文件，此时仅显示警告。
+          if-no-files-found: warn
+          # 附件保留 7 天，之后自动删除。
+          retention-days: 7
