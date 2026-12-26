@@ -55,13 +55,13 @@ jobs:
 
       - name: Install CocoaPods
         # 安装与 Podfile.lock 记录一致的 CocoaPods 版本，跳过工具说明文档。
-        run: gem install cocoapods --version 1.16.2 --no-document
+        run: gem install cocoapods --version 1.17.0 --no-document
 
       - name: Install locked dependencies
-        # 明确使用 1.16.2 执行安装；按 Podfile.lock 安装依赖，不主动升级。
+        # 明确使用 1.17.0 执行安装；按 Podfile.lock 安装依赖，不主动升级。
         # --deployment 不允许安装过程改写 Podfile 或锁文件；需要改动时直接报错。
         # 此步骤还会生成后续编译使用的 LumaSeeker.xcworkspace。
-        run: pod _1.16.2_ install --deployment
+        run: pod _1.17.0_ install --deployment
 
       # 工程目前没有测试 Target，因此这里只编译，不执行 XCTest。
       - name: Build simulator app
