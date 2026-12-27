@@ -3,20 +3,29 @@ project 'LumaSeeker.xcodeproj'
 # Uncomment the next line to define a global platform for your project
 platform :ios, '15.6'
 
-target 'LumaSeeker' do
-  # Comment the next line if you don't want to use dynamic frameworks
+def common_pods
   use_frameworks!
-
-  # Pods for LightChaser
+  
   pod 'SnapKit'
   pod 'RxSwift'
   pod 'RxCocoa'
   pod 'MyBaseExtension'
+end
+
+target 'LumaSeeker' do
+  common_pods
 
   target 'LumaSeekerTests' do
     inherit! :search_paths
   end
+end
 
+target 'LumaSeeker_Dev' do
+  common_pods
+end
+
+target 'LumaSeeker_UAT' do
+  common_pods
 end
 
 post_install do |installer|
