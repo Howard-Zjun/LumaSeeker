@@ -7,8 +7,6 @@ on:
   push:
     # 仅 master 分支收到提交时触发；其他分支提交不会触发此项。
     branches: [master]
-  # PR 创建、重新打开或更新代码时触发，便于合并前检查编译。
-  pull_request:
   # 在 GitHub Actions 页面提供手动运行入口。
   workflow_dispatch:
 
@@ -16,10 +14,10 @@ on:
 permissions:
   contents: read
 
-# 同一个 PR 或分支重复触发时，取消尚未完成的旧运行，优先检查最新代码。
+# 同一个分支重复触发时，取消尚未完成的旧运行，优先检查最新代码。
 concurrency:
-  # ${{ ... }} 是 GitHub 表达式：这里用工作流名称和 PR 编号或分支引用分组。
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # 按工作流名称和分支引用分组。
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 # jobs 定义任务；这里目前只有一个 build 任务。

@@ -7,6 +7,23 @@
 
 import UIKit
 
+enum Environment {
+    case dev
+    case uat
+    case production
+    
+    var isDev: Bool { self == .dev }
+    var isUAT: Bool { self == .uat }
+}
+
+#if LUMASEEKER_DEV
+let environment: Environment = .dev
+#elseif LUMASEEKER_UAT
+let environment: Environment = .uat
+#else
+let environment: Environment = .production
+#endif
+
 struct App {
 
     static let loadView = LoadView()
